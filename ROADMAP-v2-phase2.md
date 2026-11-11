@@ -444,13 +444,15 @@
 ### PR 3-18 · Science Subject Button in Child UI
 **Branch:** `feature/science-subject-button`
 
-- [ ] Add Science button to the subject picker in the child UI:
+- [x] Add Science button to the subject picker in the child UI:
   - Label: "Science 🔬" (or a simple leaf/atom icon)
   - Minimum 48px height, rounded-2xl, matches existing button style
   - Position: alongside Math and Reading buttons
-- [ ] Update subject picker to pass `'science'` to session start
-- [ ] Verify subject picker looks correct on 375px with three options
-- [ ] Commit: `feat(child-ui): add science subject button to subject picker`
+- [x] Update subject picker to pass `'science'` to session start
+- [x] Verify subject picker looks correct on 375px with three options
+- [x] Commit: `feat(child-ui): add science subject button to subject picker`
+
+> **Note (11 Nov 2026):** Commit `bd70df6` on `feature/science-subject-button`. Emerald Science button with 🔬 sits under Math and Reading. `SUBJECTS` includes science. At 375px all three buttons showed with scrollWidth 375 (no sideways scroll). Temp preview page was deleted before commit. Math path untouched.
 
 ---
 
@@ -750,7 +752,7 @@
 - [x] Grades 2-3 Math + Reading chunks ingested (CK-12/EngageNY)
 - [x] Science K-3 chunks ingested
 - [x] Science topic map has real topic names (no placeholders)
-- [ ] Science subject button in child UI
+- [x] Science subject button in child UI
 - [ ] Grade promotion on approve when topic crosses grade boundary
 - [ ] Same-grade approve does NOT change `currentGrade`
 - [ ] Read-only grade/subject badge in child UI

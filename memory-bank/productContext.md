@@ -12,7 +12,7 @@ v1 shipped for K-1. v2 extends the same product to Grades 2–3 with grade-tuned
 | Parents don't know what their child worked on | Automatic AI-generated session summaries appear on the parent dashboard after every session |
 | Generic AI tutors aren't safe for young children | Claude is constrained by BASE_TUTOR_RULES plus a grade-band layer so language stays age-appropriate |
 | One voice for every age | Grade-band prompts: K uses 2 short sentences; Grade 3 can use 5 sentences and multi-step questions |
-| AI answers aren't grounded in real curriculum | RAG layer retrieves OER curriculum chunks before every Claude response (corpus now includes K–3 Math, Reading, and Science; Science subject button is a later PR) |
+| AI answers aren't grounded in real curriculum | RAG layer retrieves OER curriculum chunks before every Claude response (corpus includes K–3 Math, Reading, and Science) |
 | Child jumps topics with no memory | v2 learning path stores current topic, mastery scores, and a parent-approved next step |
 
 ## The Spark Squad (8 Mascot Characters)
@@ -34,7 +34,7 @@ Bram and Stella both have SVG avatars. Their idle, thinking, and celebrate motio
 ## How a Session Works
 1. Parent logs in and opens the app on a tablet/device
 2. Child picks a Spark Squad character and gives it a name
-3. Child selects a subject (Math or Reading today; Science API is ready, button is a later PR)
+3. Child selects a subject (Math, Reading, or Science)
 4. Child chats with their named mascot — mascot uses Socratic questions to guide learning
 5. Stars are awarded when the child reaches correct answers
 6. While that session has no end time, the parent dashboard shows a live card with the topic, grade, stars, message count, and mastery ring

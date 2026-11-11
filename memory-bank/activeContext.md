@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-17 is done: Science works in session start, chat, RAG, evaluate, and approve/reject. Layer 3 has a Science branch. Corpus stays **6570**. Child picker still has no Science button. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-18, Science subject button in the child UI.
+**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-18 is done: the child subject picker shows Math, Reading, and Science. Corpus stays **6570**. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-19, grade promotion on approve.
 
 Do not force-push.
 
@@ -358,9 +358,15 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
   - RAG science filter verified (3 hits, all `subject: 'science'`)
   - Commit `a0aeea8`. No Science UI button. Math path unchanged
 
+- [x] PR 3-18 · Science Subject Button in Child UI (`feature/science-subject-button`)
+  - Emerald Science 🔬 button under Math and Reading in `SubjectSelector`
+  - `SUBJECTS` is `['math', 'reading', 'science']`
+  - 375px check: three buttons, scrollWidth 375, no sideways scroll
+  - Commit `bd70df6`. Math path unchanged
+
 ## Up Next
-- Next work is Phase 2 PR 3-18, Science subject button in the child UI, on `feature/science-subject-button` from local `dev`.
-- The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false.
+- Next work is Phase 2 PR 3-19, grade promotion on approve, on `feature/grade-promotion` from local `dev`.
+- The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false. PR 3-19 must keep same-grade approve (Shapes) from changing `currentGrade`.
 - Do not redo the 6-message test. Do not redo PR 2-25 to close the live 429 box. Do not force-push.
 
 ---
@@ -448,7 +454,7 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 ---
 
 ## Active Branch
-Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-17 (`a0aeea8`) after merge. Confirm with `git merge-base --is-ancestor a0aeea8 HEAD`. Next branch is `feature/science-subject-button` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
+Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-18 (`bd70df6`) after merge. Confirm with `git merge-base --is-ancestor bd70df6 HEAD`. Next branch is `feature/grade-promotion` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.

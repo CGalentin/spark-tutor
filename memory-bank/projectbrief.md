@@ -1,7 +1,7 @@
 # Project Brief — Spark Tutor
 
 ## What We Are Building
-Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. Children pick and name a mascot character (the "Spark Squad"), then learn Math and Reading/ELA through Socratic AI conversations. Parents receive automatic session summaries after each session.
+Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. Children pick and name a mascot character (the "Spark Squad"), then learn Math, Reading/ELA, and Science through Socratic AI conversations. Parents receive automatic session summaries after each session.
 
 **v1 (shipped):** K-1 chat, RAG, parent dashboard, MCP math problems — live at https://spark-tutor-app.vercel.app  
 **v2 (in progress):** AI Intelligence Layer — grade-band prompts (K–3), agentic learning path, evaluator agent, parent topic approval.
@@ -17,7 +17,7 @@ Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. 
 ## Users
 | User | What They Do |
 |---|---|
-| Child (K–3) | Picks a character, names it, chats to learn Math or Reading |
+| Child (K–3) | Picks a character, names it, chats to learn Math, Reading, or Science |
 | Parent | Creates account, views dashboard, reads session summaries, sees a live session card while one is open, can approve or keep the current topic, and can open a learning-path timeline of scores |
 
 ## COPPA Rules (Non-Negotiable)

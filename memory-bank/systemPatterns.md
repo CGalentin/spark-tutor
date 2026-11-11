@@ -67,7 +67,7 @@ Offline (ingestion scripts — run once, not in the app):
 Online (per child message in /api/chat):
   child message → embedText() → queryByEmbedding(subject, top 3) → inject into Layer 6
 ```
-Corpus (after PR 3-16): 264 math + 3543 reading + 2763 science = **6570** total in `curriculum_chunks` (was 3807 before Science). Science K–3 ingested; K and 1 share `rag-sources/science/k-1/` with `gradeBand` `K` or `1`. API session flow accepts science (PR 3-17); child UI still has no Science button (PR 3-18).
+Corpus (after PR 3-16): 264 math + 3543 reading + 2763 science = **6570** total in `curriculum_chunks` (was 3807 before Science). Science K–3 ingested; K and 1 share `rag-sources/science/k-1/` with `gradeBand` `K` or `1`. API session flow accepts science (PR 3-17); child subject picker includes Science (PR 3-18).
 Cosine similarity is computed in-memory (all subject-filtered chunks fetched, ranked, top-3 returned).
 Why not Firebase Vector Search extension? Started under 1 000 chunks; still workable at ~6.5k — upgrade later if query latency grows.
 
@@ -113,12 +113,12 @@ The reading quiz generator is a separate route, `POST /api/mcp/reading-quiz`:
   - Reading quiz only when the subject is reading. Phrases include quiz, test me, and comprehension
   - Spelling in any subject. Phrases include spell and spelling
   - Math "give me a problem" still uses the direct generator, not an HTTP route
-  - Science is accepted by chat APIs (PR 3-17) but has no child subject button yet (PR 3-18), so quiz trigger is still reading-only
+  - Science is a child subject (PR 3-18); reading-quiz trigger is still reading-only until a later tweak
   - The prompt gets the passage and choices, or the clues and letter counts. The reply is character voice, not raw JSON
 - Child UI activity buttons (`ActivityButtons` above `ChatInput`) send those same phrases through the existing chat send path:
   - Math: "Practice Problem 🔢" → `practice problem`
   - Reading: "Reading Quiz 📖" → `give me a quiz`
-  - Math and reading: "Spelling Practice ✏️" → `practice spelling`
+  - Math, reading, and science: "Spelling Practice ✏️" → `practice spelling`
   - All three hide while the mascot is responding (`isChatLoading`)
 - Client security rules deny all reads and writes on `quiz_sessions`
 
