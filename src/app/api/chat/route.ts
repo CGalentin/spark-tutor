@@ -123,13 +123,13 @@ export async function POST(request: NextRequest) {
     message.trim().length === 0 ||
     typeof characterId !== 'string' ||
     characterId.trim().length === 0 ||
-    (subject !== 'math' && subject !== 'reading')
+    (subject !== 'math' && subject !== 'reading' && subject !== 'science')
   ) {
     return Response.json(
       {
         success: false,
         error:
-          'Required fields: message (string), characterId (string), subject ("math"|"reading").',
+          'Required fields: message (string), characterId (string), subject ("math"|"reading"|"science").',
       },
       { status: 400 },
     );

@@ -13,7 +13,7 @@ import type { ApiResult, RejectTopicRequest, RejectTopicResponse, Subject } from
 
 /** True when the value is a tutoring subject we store a learning path for. */
 function isLearningSubject(value: unknown): value is Subject {
-  return value === 'math' || value === 'reading';
+  return value === 'math' || value === 'reading' || value === 'science';
 }
 
 export async function POST(request: NextRequest): Promise<Response> {
@@ -63,7 +63,10 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   if (!isLearningSubject(subject)) {
     return Response.json(
-      { success: false, error: 'subject must be "math" or "reading".' } satisfies ApiResult<never>,
+      {
+        success: false,
+        error: 'subject must be "math", "reading", or "science".',
+      } satisfies ApiResult<never>,
       { status: 400 },
     );
   }

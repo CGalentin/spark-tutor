@@ -109,13 +109,13 @@ export async function POST(request: NextRequest): Promise<Response> {
     typeof characterType !== 'string' ||
     characterType.trim().length === 0 ||
     typeof characterName !== 'string' ||
-    (subject !== 'math' && subject !== 'reading')
+    (subject !== 'math' && subject !== 'reading' && subject !== 'science')
   ) {
     return Response.json(
       {
         success: false,
         error:
-          'Required fields: characterType (string), characterName (string), subject ("math"|"reading").',
+          'Required fields: characterType (string), characterName (string), subject ("math"|"reading"|"science").',
       } satisfies ApiResult<never>,
       { status: 400 },
     );

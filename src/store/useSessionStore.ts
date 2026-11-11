@@ -10,7 +10,7 @@ import type { Subject } from '@/types';
 interface SessionStore {
   /** Firestore session document ID — null when no session is active. */
   sessionId: string | null;
-  /** The subject being studied this session. */
+  /** The subject being studied this session (math, reading, or science). */
   subject: Subject | null;
   /** Topic from the parent's learning path for this subject. Empty when no session. */
   currentTopic: string;
