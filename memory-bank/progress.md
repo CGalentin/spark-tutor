@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 3 in progress.** PR 3-16 ingested Science K–3 — corpus is **6570** (was 3807; science 2763). Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. Chat celebrate stays open. Next work is PR 3-17, Science subject session flow (no Science button yet).
+**Sprint 3 in progress.** PR 3-17 wired Science into session/chat/RAG APIs — corpus stays **6570**. Child UI still has no Science button. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. Chat celebrate stays open. Next work is PR 3-18, Science subject button.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -79,7 +79,8 @@
 | 3-14 | Update Science Topic Map | `feature/science-topic-map` | ✅ Commit `0c263dd`. Real K–3 science topics on `dev` |
 | 3-15 | Ingest Grades 2-3 Math + Reading Chunks | `feature/ingest-grades-2-3` | ✅ Commit `411f213`. Corpus 3807. On local `dev`. Push `origin/dev` when asked |
 | 3-16 | Ingest Science Chunks | `feature/ingest-science` | ✅ Commit `e0f8279`. Corpus 6570 (science 2763). Merge to local `dev` |
-| 3-17 | Science Subject — Types + Session Flow | `feature/science-subject-type` | ⏳ Next (`Subject` already has science from 3-16) |
+| 3-17 | Science Subject — Types + Session Flow | `feature/science-subject-type` | ✅ Commit `a0aeea8`. Layer 3 + APIs accept science. Merge to local `dev` |
+| 3-18 | Science Subject Button in Child UI | `feature/science-subject-button` | ⏳ Next |
 
 ---
 
@@ -129,13 +130,14 @@
 - PR 3-14: `TOPIC_MAP` science entries are real K–3 topic names (six per grade). Math and Reading unchanged
 - PR 3-15: Grades 2–3 Math + Reading ingested. Total **3807** chunks (math 264 incl. G2 25 / G3 37; reading 3543 incl. G2 1485 / G3 1724). Dedup re-runs saved 0
 - PR 3-16: Science K–3 ingested. Total **6570** (science 2763: K 593, 1 627, 2 906, 3 637). `Subject` includes science for RAG. Dedup re-runs saved 0
+- PR 3-17: Science session flow — start/chat/RAG/evaluate/approve/reject accept science; Layer 3 Science branch; new path starts at K / Living and non-living things
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Phase 2 PR 3-17: Science session flow + Layer 3 science context (type already added)
-- Science subject button; grade promotion — later Sprint 3 PRs
+- Phase 2 PR 3-18: Science subject button in the child UI
+- Grade promotion — later Sprint 3 PRs
 - Merge leftover docs notes only when the user asks
 
 **Live in production**

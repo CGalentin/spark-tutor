@@ -34,7 +34,7 @@ Bram and Stella both have SVG avatars. Their idle, thinking, and celebrate motio
 ## How a Session Works
 1. Parent logs in and opens the app on a tablet/device
 2. Child picks a Spark Squad character and gives it a name
-3. Child selects a subject (Math or Reading)
+3. Child selects a subject (Math or Reading today; Science API is ready, button is a later PR)
 4. Child chats with their named mascot — mascot uses Socratic questions to guide learning
 5. Stars are awarded when the child reaches correct answers
 6. While that session has no end time, the parent dashboard shows a live card with the topic, grade, stars, message count, and mastery ring

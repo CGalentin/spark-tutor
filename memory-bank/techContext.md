@@ -95,7 +95,7 @@ src/lib/gemini/suggestNextTopic.ts ← suggestNextTopic(subject, grade, complete
 # Claude
 src/lib/claude/client.ts          ← Anthropic SDK singleton
 src/lib/claude/adaptDifficulty.ts   ← getDifficultyHint() from the last two scores on the current topic
-src/lib/claude/buildSystemPrompt.ts ← 7-layer system prompt composer (child chat; Layer 5 = learning path + difficulty line)
+src/lib/claude/buildSystemPrompt.ts ← 7-layer system prompt composer (child chat; Layer 3 = math/reading/science; Layer 5 = learning path + difficulty line)
 src/lib/claude/buildSummaryPrompt.ts ← transcript plus session evaluations for the parent summary
 
 # API Routes

@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-16 is done: Science K–3 chunks are in Firestore. Corpus is **6570** total (was 3807; science **2763**). `Subject` includes `'science'` for RAG tagging; no Science UI button yet. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-17, Science subject session flow (type already added in 3-16). Do not add a Science subject button yet (PR 3-18).
+**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-17 is done: Science works in session start, chat, RAG, evaluate, and approve/reject. Layer 3 has a Science branch. Corpus stays **6570**. Child picker still has no Science button. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-18, Science subject button in the child UI.
 
 Do not force-push.
 
@@ -351,8 +351,15 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
   - Spot-checked science chunks across K–3; dedup re-runs saved 0
   - Commit `e0f8279`. No Science UI button. Math path unchanged
 
+- [x] PR 3-17 · Science Subject — Types + Session Flow (`feature/science-subject-type`)
+  - Session start / chat / RAG / evaluate / approve / reject accept `'science'`
+  - Layer 3 Science branch: natural world at K–3
+  - New science path: grade K, first topic "Living and non-living things"
+  - RAG science filter verified (3 hits, all `subject: 'science'`)
+  - Commit `a0aeea8`. No Science UI button. Math path unchanged
+
 ## Up Next
-- Next work is Phase 2 PR 3-17, Science subject session flow, on `feature/science-subject-type` from local `dev`. `Subject` already includes science — do not redo that box; wire session start, Layer 3 science context, and RAG filter checks. Do not add a Science subject button yet (PR 3-18).
+- Next work is Phase 2 PR 3-18, Science subject button in the child UI, on `feature/science-subject-button` from local `dev`.
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false.
 - Do not redo the 6-message test. Do not redo PR 2-25 to close the live 429 box. Do not force-push.
 
@@ -441,7 +448,7 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 ---
 
 ## Active Branch
-Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-16 (`e0f8279`) after merge. Confirm with `git merge-base --is-ancestor e0f8279 HEAD`. Next branch is `feature/science-subject-type` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
+Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-17 (`a0aeea8`) after merge. Confirm with `git merge-base --is-ancestor a0aeea8 HEAD`. Next branch is `feature/science-subject-button` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.

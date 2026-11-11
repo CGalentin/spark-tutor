@@ -45,7 +45,7 @@ Every Claude chat call builds the system prompt from independent layers (learnin
 ```
 Layer 1: BASE_TUTOR_RULES    — never changes; enforces safety + Socratic method
 Layer 2: CHARACTER_VOICE     — loaded from constants/characters.ts by selected character id
-Layer 3: SUBJECT_CONTEXT     — which subject (math vs reading) this session covers
+Layer 3: SUBJECT_CONTEXT     — which subject (math / reading / science) this session covers
 Layer 4: GRADE_BAND          — GRADE_BAND_PROMPT[K|1|2|3]; defaults to K if omitted
 Layer 5: LEARNING_PATH       — current topic + mastered topics + difficulty hint (omitted if no path)
 Layer 6: RAG_CONTEXT         — top 3 curriculum chunks via in-memory cosine similarity on Firestore
@@ -67,7 +67,7 @@ Offline (ingestion scripts — run once, not in the app):
 Online (per child message in /api/chat):
   child message → embedText() → queryByEmbedding(subject, top 3) → inject into Layer 6
 ```
-Corpus (after PR 3-16): 264 math + 3543 reading + 2763 science = **6570** total in `curriculum_chunks` (was 3807 before Science). Science K–3 ingested; K and 1 share `rag-sources/science/k-1/` with `gradeBand` `K` or `1`. Child UI still has no Science button (PR 3-18).
+Corpus (after PR 3-16): 264 math + 3543 reading + 2763 science = **6570** total in `curriculum_chunks` (was 3807 before Science). Science K–3 ingested; K and 1 share `rag-sources/science/k-1/` with `gradeBand` `K` or `1`. API session flow accepts science (PR 3-17); child UI still has no Science button (PR 3-18).
 Cosine similarity is computed in-memory (all subject-filtered chunks fetched, ranked, top-3 returned).
 Why not Firebase Vector Search extension? Started under 1 000 chunks; still workable at ~6.5k — upgrade later if query latency grows.
 
@@ -113,7 +113,7 @@ The reading quiz generator is a separate route, `POST /api/mcp/reading-quiz`:
   - Reading quiz only when the subject is reading. Phrases include quiz, test me, and comprehension
   - Spelling in any subject. Phrases include spell and spelling
   - Math "give me a problem" still uses the direct generator, not an HTTP route
-  - Science is not a subject yet, so chat does not look for it
+  - Science is accepted by chat APIs (PR 3-17) but has no child subject button yet (PR 3-18), so quiz trigger is still reading-only
   - The prompt gets the passage and choices, or the clues and letter counts. The reply is character voice, not raw JSON
 - Child UI activity buttons (`ActivityButtons` above `ChatInput`) send those same phrases through the existing chat send path:
   - Math: "Practice Problem 🔢" → `practice problem`

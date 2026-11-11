@@ -426,16 +426,18 @@
 **Branch:** `feature/science-subject-type`
 
 - [x] Add `'science'` to the subject union type in `/src/types/session.ts` _(done in PR 3-16 for ingest)_
-- [ ] Update `useSessionStore` — `subject` field now includes `'science'`
-- [ ] Update `/src/app/api/session/start/route.ts`:
+- [x] Update `useSessionStore` — `subject` field now includes `'science'`
+- [x] Update `/src/app/api/session/start/route.ts`:
   - Handle `subject: 'science'` — create or read `learningPath/science`
   - Science path starts at grade K, first topic from updated science topic map
-- [ ] Update `/src/app/api/chat/route.ts`:
+- [x] Update `/src/app/api/chat/route.ts`:
   - Layer 3 (SUBJECT_CONTEXT) now has three branches: math / reading / science
   - Science context: guide Claude to relate concepts to the natural world at K-3 level
-- [ ] Verify RAG retrieval correctly filters by `subject: 'science'`
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(api): add science subject type and session flow`
+- [x] Verify RAG retrieval correctly filters by `subject: 'science'`
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(api): add science subject type and session flow`
+
+> **Note (11 Nov 2026):** Commit `a0aeea8` on `feature/science-subject-type`. Session start, chat, RAG, evaluate, approve, and reject all accept `'science'`. Layer 3 has a Science branch (natural world, K–3). New science path starts at K / "Living and non-living things". RAG science query returned 3 chunks all tagged `subject: 'science'`. No Science UI button yet. Math path untouched.
 
 ---
 

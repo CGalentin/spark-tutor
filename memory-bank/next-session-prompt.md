@@ -4,17 +4,16 @@ Stop. Do not start this prompt's work in the same chat that wrote it.
 
 ## Where the last session stopped
 
-Date: 11 Nov 2026. PR 3-16 is done on `feature/ingest-science` (commit `e0f8279`), merged to local `dev`. Science K–3 is in Firestore.
+Date: 11 Nov 2026. PR 3-17 is done on `feature/science-subject-type` (commit `a0aeea8`), merged to local `dev`. Science session APIs work; no child UI button yet.
 
-- Local `dev` includes ingest commit `e0f8279`. Confirm with `git merge-base --is-ancestor e0f8279 HEAD`
-- Corpus **6570** total: math 264, reading 3543, science **2763** (K 593, 1 627, 2 906, 3 637)
-- `Subject` is already `'math' | 'reading' | 'science'` from PR 3-16 — do not redo that checklist item
-- Child picker still shows Math + Reading only (`SUBJECTS` array). No Science button (PR 3-18)
-- Ingest script supports `--subject science --grade K|1|2|3`. K and 1 share `science/k-1/`
+- Local `dev` includes `a0aeea8`. Confirm with `git merge-base --is-ancestor a0aeea8 HEAD`
+- Corpus **6570** (science 2763). Unchanged this PR
+- `Subject` is `'math' | 'reading' | 'science'`. Session start / chat / RAG / evaluate / approve / reject accept science
+- Layer 3 has a Science branch (natural world, K–3). New science path starts at K / "Living and non-living things"
+- Child picker still shows Math + Reading only (`SUBJECTS` / `SubjectSelector`)
 - `origin/main` still has Sprint 2 merge `cba97ab`. Live site unchanged for this curriculum work
 - Math path unchanged: Counting to 20, suggestion Shapes, `parentApproved` false
 - 26 Sep Blip session still open — do not end it
-- Gemini billing is linked (Tier 1)
 
 `AGENTS.md` and `spark_tutor_build_bible_2.docx` stay dirty on purpose unless I say otherwise in that chat.
 
@@ -29,41 +28,40 @@ I'm building Spark Tutor v2 Phase 2. Read these files before you touch anything.
 - `.cursorrules` in the parent `TutorApp` folder (`C:\Users\GauntletAI\Desktop\GauntletAI\TutorApp\.cursorrules`)
 - `CLAUDE.md`
 - `ROADMAP-v2_1.md` (Phase 1; already shipped — do not check off Phase 2 work there)
-- `ROADMAP-v2-phase2.md` — Sprint 3 intro, PR 3-16 complete note, then **PR 3-17 only**
+- `ROADMAP-v2-phase2.md` — Sprint 3 intro, PR 3-17 complete note, then **PR 3-18 only**
 
 If those files disagree with this message, follow this message.
 
 Confirm git before editing. Shell is PowerShell. Use `;` between commands. Do not use `&&`. `git commit -m "message"` is fine.
 
-`origin/main` should contain merge `cba97ab` and should still contain `0b3db03` and `c0576bd`. Local `dev` must contain `e0f8279` (`git merge-base --is-ancestor e0f8279 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
+`origin/main` should contain merge `cba97ab` and should still contain `0b3db03` and `c0576bd`. Local `dev` must contain `a0aeea8` (`git merge-base --is-ancestor a0aeea8 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
 
-This session is **PR 3-17 only** from `ROADMAP-v2-phase2.md`. Branch: `feature/science-subject-type` from local `dev`. Do not start PR 3-18. Do not add a Science subject button. Do not deploy.
+This session is **PR 3-18 only** from `ROADMAP-v2-phase2.md`. Branch: `feature/science-subject-button` from local `dev`. Do not start PR 3-19. Do not deploy.
 
-v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-16.
+v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-17.
 
-PR 3-17 · Science Subject — Types + Session Flow
+PR 3-18 · Science Subject Button in Child UI
 
 I am newer to coding. Before you edit a file, tell me in plain language what you are about to change and why. After the edits, list each file, what changed, and why.
 
-Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-17:
+Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-18:
 
-- `'science'` is already on the `Subject` union from PR 3-16 — leave that box checked; do not redo it
-- Update `useSessionStore` so `subject` can be `'science'` (type already flows from `Subject` — confirm, change only if needed)
-- Update `/api/session/start` to handle `subject: 'science'` — create or read `learningPath/science` starting at grade K, first topic from the science topic map
-- Update Layer 3 (SUBJECT_CONTEXT) in `buildSystemPrompt` for three branches: math / reading / science. Science should relate concepts to the natural world at K–3 level
-- Verify RAG retrieval correctly filters by `subject: 'science'`
-- Run: `npx tsc --noEmit` — zero errors
-- Commit: `feat(api): add science subject type and session flow`
+- Add a Science button to the subject picker in the child UI
+  - Label: "Science 🔬" (or a simple leaf/atom icon)
+  - Minimum 48px height, rounded-2xl, matches existing button style
+  - Position: alongside Math and Reading buttons
+- Update the subject picker to pass `'science'` to session start
+- Verify the subject picker looks correct on 375px with three options
+- Commit: `feat(child-ui): add science subject button to subject picker`
 
 After the feature commit, follow `memory-bank/README.md` before you stop:
 
 - Update `activeContext.md` and `progress.md`
-- Check off PR 3-17 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
-- If architecture changed, update `systemPatterns.md` and `techContext.md` in the docs commit
-- If product wording is stale, update `productContext.md` / `projectbrief.md`
-- Refresh `next-session-prompt.md` for PR 3-18, then make a separate docs commit
+- Check off PR 3-18 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
+- If architecture or product wording changed, update `systemPatterns.md` / `techContext.md` / `productContext.md` / `projectbrief.md` as needed
+- Refresh `next-session-prompt.md` for PR 3-19, then make a separate docs commit
 
-Do not add a Science subject button (PR 3-18). Do not change Math, Reading, or Science topic names in `TOPIC_MAP`. Do not click "Yes, start this next" or "Keep practicing current topic". Do not end the 26 Sep Blip session. Do not end older unended sessions. Do not reset the Math path.
+Do not change Math, Reading, or Science topic names in `TOPIC_MAP`. Do not click "Yes, start this next" or "Keep practicing current topic". Do not end the 26 Sep Blip session. Do not end older unended sessions. Do not reset the Math path. Starting a Science session to verify the button is fine if you end that new session afterward — leave the Math path alone.
 
 Before writing a component, read the Next.js docs in `node_modules/next/dist/docs/` only if you are unsure about a file convention. This app is Next.js 16.
 
@@ -88,6 +86,6 @@ One PR 2-25 checkbox is still open: "Verify all new endpoints return 429 with pl
 
 Three PR 2-26 boxes stay open on purpose. The Phase 1 "Zero ESLint warnings" box stays open. The PR 3-04 phone celebrate box stays open.
 
-PR 3-16 note: Science K–3 ingested. Corpus **6570** (science 2763). Commit `e0f8279`. `Subject` already includes science. No Science UI button. Dedup saved 0.
+PR 3-17 note: Science session flow live in APIs. Commit `a0aeea8`. Layer 3 Science branch. New science path = K / Living and non-living things. No Science UI button until this PR.
 
 Live site: https://spark-tutor-app.vercel.app
