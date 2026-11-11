@@ -380,7 +380,7 @@ export default function ChatPage() {
       </header>
 
       {subject === null ? (
-        /* Subject picker — shown until the child chooses Math or Reading */
+        /* Subject picker — shown until the child chooses Math, Reading, or Science */
         <SubjectSelector mascotName={mascotName} onSelect={handleSubjectSelect} />
       ) : (
         <>

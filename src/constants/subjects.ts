@@ -2,8 +2,8 @@
 
 import type { Subject } from '@/types';
 
-/** Subjects shown in the child picker today (Science button is a later PR). */
-export const SUBJECTS: Subject[] = ['math', 'reading'];
+/** Subjects shown in the child subject picker. */
+export const SUBJECTS: Subject[] = ['math', 'reading', 'science'];
 
 /** Human-readable labels for each subject — used in the UI. */
 export const SUBJECT_LABELS: Record<Subject, string> = {
