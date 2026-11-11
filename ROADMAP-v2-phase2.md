@@ -406,24 +406,26 @@
 ### PR 3-16 · Ingest Science Chunks
 **Branch:** `feature/ingest-science`
 
-- [ ] Run ingestion on Science sources:
+- [x] Run ingestion on Science sources:
   ```
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade K
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 1
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 2
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 3
   ```
-- [ ] Verify science chunks in Firestore with `subject: 'science'` metadata
-- [ ] Note final total chunk count after all Phase 2 ingestion
-- [ ] Spot-check 5 science chunks across different grades
-- [ ] Commit: `feat(rag): ingest science curriculum chunks for grades k-3`
+- [x] Verify science chunks in Firestore with `subject: 'science'` metadata
+- [x] Note final total chunk count after all Phase 2 ingestion
+- [x] Spot-check 5 science chunks across different grades
+- [x] Commit: `feat(rag): ingest science curriculum chunks for grades k-3`
+
+> **Note (11 Nov 2026):** Commit `e0f8279` on `feature/ingest-science`. Pre-ingest corpus was **3807**. After Science K–3: **6570** total (science **2763**: K 593, 1 627, 2 906, 3 637). `Subject` now includes `'science'` for RAG tagging only — no Science UI button. K and 1 share `science/k-1/` with correct `gradeBand`. Dedup re-runs saved 0. Spot-checked chunks across K–3. Math path untouched.
 
 ---
 
 ### PR 3-17 · Science Subject — Types + Session Flow
 **Branch:** `feature/science-subject-type`
 
-- [ ] Add `'science'` to the subject union type in `/src/types/session.ts`
+- [x] Add `'science'` to the subject union type in `/src/types/session.ts` _(done in PR 3-16 for ingest)_
 - [ ] Update `useSessionStore` — `subject` field now includes `'science'`
 - [ ] Update `/src/app/api/session/start/route.ts`:
   - Handle `subject: 'science'` — create or read `learningPath/science`
@@ -744,7 +746,7 @@
 
 ### Sprint 3 — Curriculum
 - [x] Grades 2-3 Math + Reading chunks ingested (CK-12/EngageNY)
-- [ ] Science K-3 chunks ingested
+- [x] Science K-3 chunks ingested
 - [x] Science topic map has real topic names (no placeholders)
 - [ ] Science subject button in child UI
 - [ ] Grade promotion on approve when topic crosses grade boundary

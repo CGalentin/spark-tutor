@@ -67,9 +67,9 @@ Offline (ingestion scripts — run once, not in the app):
 Online (per child message in /api/chat):
   child message → embedText() → queryByEmbedding(subject, top 3) → inject into Layer 6
 ```
-Corpus (after PR 3-15): 264 math + 3543 reading = **3807** total in `curriculum_chunks` (was 536 K–1 only). Includes grades 2–3 Math + Reading. Science not ingested yet.
+Corpus (after PR 3-16): 264 math + 3543 reading + 2763 science = **6570** total in `curriculum_chunks` (was 3807 before Science). Science K–3 ingested; K and 1 share `rag-sources/science/k-1/` with `gradeBand` `K` or `1`. Child UI still has no Science button (PR 3-18).
 Cosine similarity is computed in-memory (all subject-filtered chunks fetched, ranked, top-3 returned).
-Why not Firebase Vector Search extension? Started under 1 000 chunks; still workable at ~4k — upgrade later if query latency grows.
+Why not Firebase Vector Search extension? Started under 1 000 chunks; still workable at ~6.5k — upgrade later if query latency grows.
 
 ### 3. Dual-LLM Pattern
 - **Claude** → all conversation generation (chat + session summaries)
@@ -131,7 +131,7 @@ Topic boundary detection (`src/lib/mcp/topicBoundary.ts`) is a separate client-s
 ```
 users/{parentUID}/
   sessions/{sessionID}/
-    subject: 'math' | 'reading'
+    subject: 'math' | 'reading' | 'science'  ← science typed for RAG; UI button is PR 3-18
     characterType: string
     characterName: string        ← fictional name chosen by child
     startedAt: Timestamp

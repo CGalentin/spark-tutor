@@ -116,7 +116,7 @@ src/app/api/summary/route.ts           ← sends transcript and session evaluati
 
 # Types
 src/types/index.ts                ← central re-export for all shared types
-src/types/session.ts              ← Subject, Message, Session, SessionSummary
+src/types/session.ts              ← Subject ('math'|'reading'|'science'), Message, Session, SessionSummary
 src/types/rag.ts                  ← CurriculumChunk, RankedChunk, GradeBand ('K'|'1'|'2'|'3'|'K-1' — RAG chunk metadata)
 src/types/learningPath.ts         ← TopicMastery, LearningPath, EvaluationResult, LearningPathContext, MASTERED_SCORE (90)
 src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade), SessionStartRequest/Response
@@ -178,7 +178,7 @@ src/components/ui/collapsible.tsx ← Shadcn collapsible (Base UI). Do not hand-
 # Scripts (ts-node, not bundled)
 tsconfig.scripts.json             ← CommonJS tsconfig for ts-node scripts
 scripts/rag/chunkDocument.ts      ← PDF → overlapping text chunks
-scripts/rag/ingestDocuments.ts    ← full ingestion pipeline (chunk → embed → Firestore)
+scripts/rag/ingestDocuments.ts    ← full ingestion pipeline (chunk → embed → Firestore); math|reading|science; science --grade K|1|2|3
 scripts/rag/testEmbed.ts          ← smoke test for Gemini embedding
 scripts/rag/testRetrieval.ts      ← RAG quality test (10 questions, pass ≥ 8/10)
 scripts/gemini/testEvaluate.ts    ← smoke test for evaluateMastery (Gemini Flash JSON)

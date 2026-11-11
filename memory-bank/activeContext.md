@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-15 is done: Grades 2–3 Math + Reading chunks are in Firestore. Corpus is **3807** total (was 536). Science PDFs are still local and not ingested. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-16, ingest Science chunks only. Do not add a Science subject button yet.
+**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-16 is done: Science K–3 chunks are in Firestore. Corpus is **6570** total (was 3807; science **2763**). `Subject` includes `'science'` for RAG tagging; no Science UI button yet. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-17, Science subject session flow (type already added in 3-16). Do not add a Science subject button yet (PR 3-18).
 
 Do not force-push.
 
@@ -344,8 +344,15 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
   - Spot-checked 5 grade-2 and 5 grade-3 chunks; dedup re-runs saved 0
   - Commit `411f213`. Science not ingested. Math path unchanged
 
+- [x] PR 3-16 · Ingest Science Chunks (`feature/ingest-science`)
+  - Pre-ingest count: 3807. After: **6570** (science **2763**: K 593, 1 627, 2 906, 3 637)
+  - `Subject` is now `'math' | 'reading' | 'science'` (picker still Math + Reading only)
+  - Ingest script supports `--subject science --grade K|1|2|3`; K/1 share `science/k-1/`
+  - Spot-checked science chunks across K–3; dedup re-runs saved 0
+  - Commit `e0f8279`. No Science UI button. Math path unchanged
+
 ## Up Next
-- Next work is Phase 2 PR 3-16, ingest Science chunks, on `feature/ingest-science` from local `dev`. Do not add a Science subject button yet.
+- Next work is Phase 2 PR 3-17, Science subject session flow, on `feature/science-subject-type` from local `dev`. `Subject` already includes science — do not redo that box; wire session start, Layer 3 science context, and RAG filter checks. Do not add a Science subject button yet (PR 3-18).
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false.
 - Do not redo the 6-message test. Do not redo PR 2-25 to close the live 429 box. Do not force-push.
 
@@ -434,7 +441,7 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 ---
 
 ## Active Branch
-Sprint 2 is on `main` at merge `cba97ab`. Local `dev` includes PR 3-15 (`411f213`) plus follow-up docs. Confirm with `git merge-base --is-ancestor 411f213 HEAD`. Next branch is `feature/ingest-science` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
+Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-16 (`e0f8279`) after merge. Confirm with `git merge-base --is-ancestor e0f8279 HEAD`. Next branch is `feature/science-subject-type` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.

@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 3 in progress.** PR 3-15 ingested Grades 2–3 Math + Reading — corpus is **3807** (was 536). Science PDFs are still local and not ingested. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. Chat celebrate stays open. Next work is PR 3-16, ingest Science chunks.
+**Sprint 3 in progress.** PR 3-16 ingested Science K–3 — corpus is **6570** (was 3807; science 2763). Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. Chat celebrate stays open. Next work is PR 3-17, Science subject session flow (no Science button yet).
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -78,7 +78,8 @@
 | 3-13 | Download + Organize New Source Documents | `feature/curriculum-sources-grades-2-3` | ✅ 39 local PDFs. README + gitignore on `dev`. Not ingested |
 | 3-14 | Update Science Topic Map | `feature/science-topic-map` | ✅ Commit `0c263dd`. Real K–3 science topics on `dev` |
 | 3-15 | Ingest Grades 2-3 Math + Reading Chunks | `feature/ingest-grades-2-3` | ✅ Commit `411f213`. Corpus 3807. On local `dev`. Push `origin/dev` when asked |
-| 3-16 | Ingest Science Chunks | `feature/ingest-science` | ⏳ Next |
+| 3-16 | Ingest Science Chunks | `feature/ingest-science` | ✅ Commit `e0f8279`. Corpus 6570 (science 2763). Merge to local `dev` |
+| 3-17 | Science Subject — Types + Session Flow | `feature/science-subject-type` | ⏳ Next (`Subject` already has science from 3-16) |
 
 ---
 
@@ -127,18 +128,19 @@
 - PR 3-13: local `rag-sources/` grade folders hold 39 new CC-licensed PDFs (EngageNY Math, CKLA Reading, CKSci Science). Listed in `rag-sources/README.md`. Not ingested
 - PR 3-14: `TOPIC_MAP` science entries are real K–3 topic names (six per grade). Math and Reading unchanged
 - PR 3-15: Grades 2–3 Math + Reading ingested. Total **3807** chunks (math 264 incl. G2 25 / G3 37; reading 3543 incl. G2 1485 / G3 1724). Dedup re-runs saved 0
+- PR 3-16: Science K–3 ingested. Total **6570** (science 2763: K 593, 1 627, 2 906, 3 637). `Subject` includes science for RAG. Dedup re-runs saved 0
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Phase 2 PR 3-16: ingest Science chunks
+- Phase 2 PR 3-17: Science session flow + Layer 3 science context (type already added)
 - Science subject button; grade promotion — later Sprint 3 PRs
 - Merge leftover docs notes only when the user asks
 
 **Live in production**
 - v2 phase 1 at https://spark-tutor-app.vercel.app: grade bands, evaluator, learning path, live mastery ring, suggestion card, session summaries with scores
-- RAG corpus in Firestore now includes K–3 Math + Reading (3807). Live site code may still be Sprint 2 until this branch is merged and deployed
+- RAG corpus in Firestore now includes K–3 Math + Reading + Science (6570). Live site code may still be Sprint 2 until this branch is merged and deployed
 
 ---
 
