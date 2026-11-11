@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 (11 Nov 2026).** PR 3-18 is done: the child subject picker shows Math, Reading, and Science. Corpus stays **6570**. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. The chat celebrate bounce is still open. Do not run six messages just to earn a star. The Math suggestion card still says Shapes. Do not click it unless asked. Next work is Phase 2 PR 3-19, grade promotion on approve.
+**Phase 2 Sprint 3 (11 Nov 2026, end of day).** PR 3-18 is done: child picker shows Math, Reading, and Science. Corpus **6570**. Local `dev` tip `82c17ed` (ahead of `origin/dev` by 6). Sprint 2 still live at https://spark-tutor-app.vercel.app. Next: **3-19** grade promotion, then **3-20** badge, then **3-21** sprint test + deploy. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
 Do not force-push.
 

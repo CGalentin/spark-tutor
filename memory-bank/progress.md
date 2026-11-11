@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 3 in progress.** PR 3-18 added the Science subject button — corpus stays **6570**. Sprint 2 is still live at https://spark-tutor-app.vercel.app. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. Chat celebrate stays open. Next work is PR 3-19, grade promotion on approve.
+**Sprint 3 almost done.** 3-13–3-18 complete. Left: **3-19** grade promotion → **3-20** badge → **3-21** test + deploy. Corpus **6570**. Local `dev` tip `82c17ed` (ahead of origin by 6). Sprint 2 still live. Next session: PR 3-19 only.
 
 ## v2 Sprint 1 — PR Checklist
 
