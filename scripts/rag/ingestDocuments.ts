@@ -7,6 +7,10 @@
 //   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject reading
 //   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject math --grade 2
 //   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject reading --grade 3
+//   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade K
+//   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 1
+//   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 2
+//   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 3
 //   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject all
 
 import * as dotenv from 'dotenv';
@@ -32,8 +36,11 @@ interface SourceDoc {
   topic: string;
 }
 
-/** Grades the CLI --grade flag may select (K-1 flat folders use no --grade). */
-type IngestGrade = '2' | '3';
+/**
+ * Grades the CLI --grade flag may select.
+ * Math/reading K–1 flat folders omit --grade. Science uses K|1 (shared k-1/) plus 2|3.
+ */
+type IngestGrade = 'K' | '1' | '2' | '3';
 
 const MATH_SOURCES_K1: SourceDoc[] = [
   {
@@ -299,6 +306,110 @@ const READING_SOURCES_GRADE_3: SourceDoc[] = [
   },
 ];
 
+/** Kindergarten CKSci PDFs live in science/k-1/ and are tagged gradeBand K. */
+const SCIENCE_SOURCES_K: SourceDoc[] = [
+  {
+    fileName: 'cksci-k-pushes-and-pulls.pdf',
+    subject: 'science',
+    gradeBand: 'K',
+    topic: 'Kindergarten pushes and pulls',
+  },
+  {
+    fileName: 'cksci-k-needs-of-plants-and-animals.pdf',
+    subject: 'science',
+    gradeBand: 'K',
+    topic: 'Kindergarten needs of plants and animals',
+  },
+  {
+    fileName: 'cksci-k-weather-patterns.pdf',
+    subject: 'science',
+    gradeBand: 'K',
+    topic: 'Kindergarten weather patterns',
+  },
+];
+
+/** Grade 1 CKSci PDFs live in science/k-1/ and are tagged gradeBand 1. */
+const SCIENCE_SOURCES_GRADE_1: SourceDoc[] = [
+  {
+    fileName: 'cksci-grade1-sun-moon-and-stars.pdf',
+    subject: 'science',
+    gradeBand: '1',
+    topic: 'Grade 1 sun moon and stars',
+  },
+  {
+    fileName: 'cksci-grade1-plant-and-animal-survival.pdf',
+    subject: 'science',
+    gradeBand: '1',
+    topic: 'Grade 1 plant and animal survival',
+  },
+  {
+    fileName: 'cksci-grade1-human-body-systems.pdf',
+    subject: 'science',
+    gradeBand: '1',
+    topic: 'Grade 1 human body systems',
+  },
+];
+
+const SCIENCE_SOURCES_GRADE_2: SourceDoc[] = [
+  {
+    fileName: 'cksci-grade2-properties-of-matter.pdf',
+    subject: 'science',
+    gradeBand: '2',
+    topic: 'Grade 2 properties of matter',
+  },
+  {
+    fileName: 'cksci-grade2-organisms-and-habitats.pdf',
+    subject: 'science',
+    gradeBand: '2',
+    topic: 'Grade 2 organisms and habitats',
+  },
+  {
+    fileName: 'cksci-grade2-exploring-land-and-water.pdf',
+    subject: 'science',
+    gradeBand: '2',
+    topic: 'Grade 2 exploring land and water',
+  },
+  {
+    fileName: 'cksci-grade2-electricity-and-magnetism.pdf',
+    subject: 'science',
+    gradeBand: '2',
+    topic: 'Grade 2 electricity and magnetism',
+  },
+  {
+    fileName: 'cksci-grade2-human-cells-and-digestion.pdf',
+    subject: 'science',
+    gradeBand: '2',
+    topic: 'Grade 2 human cells and digestion',
+  },
+];
+
+const SCIENCE_SOURCES_GRADE_3: SourceDoc[] = [
+  {
+    fileName: 'cksci-grade3-investigating-forces.pdf',
+    subject: 'science',
+    gradeBand: '3',
+    topic: 'Grade 3 investigating forces',
+  },
+  {
+    fileName: 'cksci-grade3-life-cycles-traits.pdf',
+    subject: 'science',
+    gradeBand: '3',
+    topic: 'Grade 3 life cycles and traits',
+  },
+  {
+    fileName: 'cksci-grade3-habitats-and-change.pdf',
+    subject: 'science',
+    gradeBand: '3',
+    topic: 'Grade 3 habitats and change',
+  },
+  {
+    fileName: 'cksci-grade3-weather-and-climate-reader.pdf',
+    subject: 'science',
+    gradeBand: '3',
+    topic: 'Grade 3 weather and climate',
+  },
+];
+
 // ─── Ingestion helpers ────────────────────────────────────────────────────────
 
 /** Pauses execution for the given number of milliseconds — used to respect Gemini rate limits. */
@@ -403,8 +514,8 @@ async function ingestDocument(
   return { processed, skipped };
 }
 
-/** Returns the absolute folder and source list for a subject + optional grade filter. */
-function resolveSources(
+/** Returns the absolute folder and source list for math or reading + optional grade filter. */
+function resolveMathReadingSources(
   ragSourcesDir: string,
   subject: 'math' | 'reading',
   grade: IngestGrade | '',
@@ -427,6 +538,33 @@ function resolveSources(
   return docs.map((doc) => ({ dir, doc }));
 }
 
+/**
+ * Returns science sources for one grade.
+ * K and 1 share rag-sources/science/k-1/; chunks still get gradeBand K or 1.
+ */
+function resolveScienceSources(
+  ragSourcesDir: string,
+  grade: IngestGrade,
+): Array<{ dir: string; doc: SourceDoc }> {
+  if (grade === 'K') {
+    const dir = path.join(ragSourcesDir, 'science', 'k-1');
+    return SCIENCE_SOURCES_K.map((doc) => ({ dir, doc }));
+  }
+
+  if (grade === '1') {
+    const dir = path.join(ragSourcesDir, 'science', 'k-1');
+    return SCIENCE_SOURCES_GRADE_1.map((doc) => ({ dir, doc }));
+  }
+
+  if (grade === '2') {
+    const dir = path.join(ragSourcesDir, 'science', 'grade-2');
+    return SCIENCE_SOURCES_GRADE_2.map((doc) => ({ dir, doc }));
+  }
+
+  const dir = path.join(ragSourcesDir, 'science', 'grade-3');
+  return SCIENCE_SOURCES_GRADE_3.map((doc) => ({ dir, doc }));
+}
+
 // ─── CLI entry point ──────────────────────────────────────────────────────────
 
 /** Parses a named CLI argument: --name value → value */
@@ -439,15 +577,16 @@ async function main(): Promise<void> {
   const subject = getArg('subject', 'all') as Subject | 'all';
   const gradeArg = getArg('grade', '');
 
-  if (!['math', 'reading', 'all'].includes(subject)) {
+  if (!['math', 'reading', 'science', 'all'].includes(subject)) {
     console.error(
-      'Usage: ts-node ingestDocuments.ts --subject <math|reading|all> [--grade 2|3]',
+      'Usage: ts-node ingestDocuments.ts --subject <math|reading|science|all> [--grade K|1|2|3]',
     );
     process.exit(1);
   }
 
-  if (gradeArg !== '' && gradeArg !== '2' && gradeArg !== '3') {
-    console.error('Invalid --grade. Use 2 or 3 (omit --grade for the K–1 folders).');
+  const validGrades: IngestGrade[] = ['K', '1', '2', '3'];
+  if (gradeArg !== '' && !validGrades.includes(gradeArg as IngestGrade)) {
+    console.error('Invalid --grade. Use K, 1, 2, or 3 (omit --grade for math/reading K–1 folders).');
     process.exit(1);
   }
 
@@ -456,15 +595,30 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
+  if (subject === 'science' && gradeArg === '') {
+    console.error('Science requires --grade K, 1, 2, or 3 (K and 1 share the k-1/ folder).');
+    process.exit(1);
+  }
+
+  if ((subject === 'math' || subject === 'reading') && (gradeArg === 'K' || gradeArg === '1')) {
+    console.error(
+      'Math and reading use flat K–1 folders — omit --grade, or use --grade 2 or 3.',
+    );
+    process.exit(1);
+  }
+
   const grade = gradeArg as IngestGrade | '';
   const ragSourcesDir = path.resolve(__dirname, '../../rag-sources');
   const sourcesToIngest: Array<{ dir: string; doc: SourceDoc }> = [];
 
   if (subject === 'math' || subject === 'all') {
-    sourcesToIngest.push(...resolveSources(ragSourcesDir, 'math', grade));
+    sourcesToIngest.push(...resolveMathReadingSources(ragSourcesDir, 'math', grade));
   }
   if (subject === 'reading' || subject === 'all') {
-    sourcesToIngest.push(...resolveSources(ragSourcesDir, 'reading', grade));
+    sourcesToIngest.push(...resolveMathReadingSources(ragSourcesDir, 'reading', grade));
+  }
+  if (subject === 'science') {
+    sourcesToIngest.push(...resolveScienceSources(ragSourcesDir, grade as IngestGrade));
   }
 
   console.log(`\n🚀 Spark Tutor RAG Ingestion`);
@@ -495,6 +649,10 @@ async function main(): Promise<void> {
   if (subject === 'reading' || subject === 'all') {
     const readingCount = await countChunks('reading');
     console.log(`   Reading chunks in Firestore: ${readingCount}`);
+  }
+  if (subject === 'science') {
+    const scienceCount = await countChunks('science');
+    console.log(`   Science chunks in Firestore: ${scienceCount}`);
   }
 }
 

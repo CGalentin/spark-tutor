@@ -17,7 +17,7 @@ export interface CurriculumChunk {
   text: string;
   /** Gemini gemini-embedding-001 vector — 3072 dimensions. */
   embedding: number[];
-  /** Subject area: math or reading. Used as a pre-filter before similarity ranking. */
+  /** Subject area: math, reading, or science. Used as a pre-filter before similarity ranking. */
   subject: Subject;
   /** Grade level this content targets. */
   gradeBand: GradeBand;

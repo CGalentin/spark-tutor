@@ -20,6 +20,7 @@ interface TopicSuggestionCardProps {
 const SUBJECT_LABEL: Record<Subject, string> = {
   math: 'Math',
   reading: 'Reading',
+  science: 'Science',
 };
 
 /** Suggestion text when one is waiting and the parent has not approved it. */

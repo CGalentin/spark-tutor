@@ -91,12 +91,12 @@ export async function chunkExists(source: string, chunkIndex: number): Promise<b
  *   3. Return the top `limit` ranked chunks.
  *
  * @param queryEmbedding - 3072-dimension vector from Gemini embedContent (gemini-embedding-001)
- * @param subject        - 'math' | 'reading' — used to pre-filter chunks
+ * @param subject        - 'math' | 'reading' | 'science' — used to pre-filter chunks
  * @param limit          - number of top results to return (default 3)
  */
 export async function queryByEmbedding(
   queryEmbedding: number[],
-  subject: 'math' | 'reading',
+  subject: 'math' | 'reading' | 'science',
   limit = 3,
 ): Promise<RankedChunk[]> {
   const db = getAdminFirestore();
@@ -124,7 +124,7 @@ export async function queryByEmbedding(
  * Returns the total number of chunks stored for a given subject.
  * Used for debugging and QA during ingestion.
  */
-export async function countChunks(subject: 'math' | 'reading'): Promise<number> {
+export async function countChunks(subject: 'math' | 'reading' | 'science'): Promise<number> {
   const db = getAdminFirestore();
   const snapshot = await db.collection(COLLECTION).where('subject', '==', subject).count().get();
 
