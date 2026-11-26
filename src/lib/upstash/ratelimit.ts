@@ -136,3 +136,17 @@ export const spellingVerifyRatelimit: Ratelimit | null = redis
       prefix: 'rl:spelling-verify',
     })
   : null;
+
+/**
+ * 20 requests per parent per sliding hour window.
+ * Applied to /api/settings/voice — parent toggles voice opt-in.
+ * Own prefix so this counter does not share approve/reject buckets.
+ * Null when Upstash is not configured (fail-open for local dev).
+ */
+export const voiceSettingsRatelimit: Ratelimit | null = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(20, '1 h'),
+      prefix: 'rl:voice-settings',
+    })
+  : null;

@@ -1,4 +1,4 @@
-// Parent dashboard — topic suggestion, live session, session history, then learning path.
+// Parent dashboard — topic suggestion, live session, session history, learning path, voice.
 // Auth protection is handled by the parent layout.
 // Uses onSnapshot via useSessionHistory so the summary appears as soon as Claude generates it.
 // Also loads voice settings into useChildStore so later child UI can hide the mic until opted in.
@@ -15,6 +15,7 @@ import { LearningPathHistory } from '@/components/parent/LearningPathHistory';
 import { LiveSessionPanel } from '@/components/parent/LiveSessionPanel';
 import { SessionSummaryCard } from '@/components/parent/SessionSummaryCard';
 import { TopicSuggestionCard } from '@/components/parent/TopicSuggestionCard';
+import { VoiceSettingsCard } from '@/components/parent/VoiceSettingsCard';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 /** Parent dashboard — live session history with agentic AI summaries. */
@@ -95,6 +96,9 @@ export default function DashboardPage() {
 
       {/* Mastered topics and the topic still in progress */}
       <LearningPathHistory />
+
+      {/* Voice opt-in — COPPA disclosure before enabling */}
+      <VoiceSettingsCard />
     </div>
   );
 }

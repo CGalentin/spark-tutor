@@ -286,3 +286,19 @@ export interface RejectTopicRequest {
 export interface RejectTopicResponse {
   rejected: true;
 }
+
+/** Request body sent to POST /api/settings/voice. Parent dashboard only. */
+export interface VoiceSettingsRequest {
+  /** True when the parent is turning voice mode on. */
+  voiceEnabled: boolean;
+  /**
+   * ISO timestamp from when the COPPA disclosure modal was confirmed.
+   * Required when voiceEnabled is true — proves the modal was shown.
+   */
+  consentTimestamp?: string;
+}
+
+/** Successful response from POST /api/settings/voice. */
+export interface VoiceSettingsResponse {
+  voiceEnabled: boolean;
+}

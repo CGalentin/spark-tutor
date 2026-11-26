@@ -48,6 +48,8 @@ export type {
   ApproveTopicResponse,
   RejectTopicRequest,
   RejectTopicResponse,
+  VoiceSettingsRequest,
+  VoiceSettingsResponse,
 } from './api';
 
 export type { CurriculumChunk, RankedChunk, GradeBand } from './rag';
