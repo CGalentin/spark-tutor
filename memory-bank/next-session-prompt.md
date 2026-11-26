@@ -4,18 +4,16 @@ Stop. Do not start this prompt's work in the same chat that wrote it.
 
 ## Where the last session stopped
 
-Date: 26 Nov 2026. PR 3-21 **local checks passed** on `dev`. Chore + docs commits follow. **Deploy and merge are still open.**
+Date: 26 Nov 2026. PR 3-21 **complete and live**. Merge on `main` is `16948c2`. Production https://spark-tutor-app.vercel.app.
 
-**Sprint 3 status**
-- Done locally: 3-13 → 3-21 tests (`tsc`, build, Science, grade-2 voice, promote, safety, Math untouched)
-- Still open on 3-21: `vercel --prod` and merge `dev` → `main` (only when you say so)
-- After that: **Sprint 4 / PR 3-22** (ElevenLabs account + voice assignment)
+**Sprint 3 status — done**
+- Done: 3-13 → 3-21 (curriculum, Science, grades 2–3, promote, badge, test, deploy, merge)
+- Next chat is **Sprint 4 / PR 3-22 only** (ElevenLabs account + voice assignment)
 
 Git / corpus facts:
-- Confirm: `git merge-base --is-ancestor b668464 HEAD`
-- Local `dev` is ahead of `origin/dev` — do not push unless asked
+- Confirm: `git merge-base --is-ancestor b668464 HEAD` and `git merge-base --is-ancestor 16948c2 origin/main`
 - Corpus **6570** (math 264, reading 3543, science 2763)
-- `origin/main` still has Sprint 2 merge `cba97ab` until Sprint 3 is merged
+- `origin/main` has Sprint 3 merge `16948c2` (still contains older `cba97ab` / `0b3db03` / `c0576bd`)
 - Math path unchanged: Counting to 20, suggestion Shapes, `parentApproved` false, history 100 / 40 / 30 / 92
 - 26 Sep Blip session still open — do not end it
 - Science path on the test parent may be grade 2 / Weather patterns after the 3-21 promote/safety checks (Math must stay as above)
@@ -41,7 +39,7 @@ Confirm git before editing. Shell is PowerShell. Use `;` between commands. Do no
 
 `origin/main` should contain merge `cba97ab` and should still contain `0b3db03` and `c0576bd`. Local `dev` must contain `b668464` (`git merge-base --is-ancestor b668464 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. Local `dev` is ahead of `origin/dev` — that is expected. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
 
-If Sprint 3 is not yet on production (`vercel --prod` + merge `dev` → `main` still open on PR 3-21), and I ask you to deploy/merge in that message, finish those PR 3-21 boxes first, then stop unless I also asked for 3-22. Otherwise this session is **PR 3-22 only** from `ROADMAP-v2-phase2.md`. Work on a feature branch off local `dev`. Do not start PR 3-23.
+This session is **PR 3-22 only** from `ROADMAP-v2-phase2.md`. Work on a feature branch off local `dev`. Do not start PR 3-23.
 
 v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-21.
 
@@ -93,7 +91,7 @@ One PR 2-25 checkbox is still open: "Verify all new endpoints return 429 with pl
 
 Three PR 2-26 boxes stay open on purpose. The Phase 1 "Zero ESLint warnings" box stays open. The PR 3-04 phone celebrate box stays open.
 
-PR 3-21 note: Local Sprint 3 checks passed 26 Nov 2026. Science evaluate score 95. Promote Ecosystems → grade 2; same-grade Weather patterns left grade unchanged. Math path untouched. Deploy + merge left open until explicitly requested.
+PR 3-21 note: Sprint 3 live 26 Nov 2026. Science evaluate score 95. Promote Ecosystems → grade 2; same-grade Weather patterns left grade unchanged. Math path untouched. Merge `16948c2` on `main`.
 
 After 3-22, next is PR 3-23 (voice settings Firestore). Do not do 3-23 in this chat unless the prompt is for 3-23.
 

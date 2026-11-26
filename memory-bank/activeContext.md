@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 local checks done (26 Nov 2026).** PR 3-21 tests passed on local `dev`: Science path + evaluate, grade-2 voice, cross-grade promote, same-grade safety, Math path untouched, `tsc` + build clean. **Deploy (`vercel --prod`) and merge `dev` → `main` are still open** — only when the user says so. Corpus **6570**. Next feature work after deploy/merge: **Sprint 4 / PR 3-22** (ElevenLabs voice IDs). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 3 complete (26 Nov 2026).** PR 3-21 done: local checks passed, `vercel --prod` aliased https://spark-tutor-app.vercel.app, merge on `main` is `16948c2`. Corpus **6570**. Next: **Sprint 4 / PR 3-22** (ElevenLabs voice IDs). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
 Do not force-push.
 
@@ -20,18 +20,18 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
   - Safety: Science approve Weather patterns → `gradeChanged: false`, grade stayed 2
   - CRITICAL: Math still Counting to 20 / Shapes / `parentApproved` false / history 100,40,30,92; old opens including 26 Sep Blip untouched
   - `npx tsc --noEmit` and `npm run build` exited 0
-  - Deploy and merge left open on purpose
+  - `vercel --prod` aliased https://spark-tutor-app.vercel.app
+  - Merged `dev` → `main` (`16948c2`); pushed `origin/dev` and `origin/main`
 
 ## Up Next
-- Finish PR 3-21 only when asked: `vercel --prod`, then merge `dev` → `main`
-- After that: Phase 2 Sprint 4 starts at **PR 3-22** (ElevenLabs account + voice assignment)
+- Phase 2 Sprint 4 starts at **PR 3-22** (ElevenLabs account + voice assignment)
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message.
 - Do not redo the 6-message Math star test. Do not force-push.
 
 ---
 
 ## Active Branch
-Local `dev` includes PR 3-20 (`b668464`) and Sprint 3 curriculum work. Confirm with `git merge-base --is-ancestor b668464 HEAD`. `origin/main` still at Sprint 2 merge `cba97ab` until Sprint 3 is deployed and merged. Do not force-push.
+Sprint 3 is on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD` and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.
@@ -44,7 +44,7 @@ Local `dev` includes PR 3-20 (`b668464`) and Sprint 3 curriculum work. Confirm w
 - Stella's voice prompt stays. "keep floating along" was enough. Do not rewrite it so every reply uses a catchphrase.
 - Do not run six child messages to force a star. Chat celebrate stays open until a shorter visit earns one, or until asked.
 - The name question still says "What will you name your" plus the character emoji. Leave it.
-- Science subject picker + RAG + session flow are on local `dev`. Live production is still Sprint 2 until Sprint 3 deploy.
+- Science subject picker + RAG + session flow + grade promotion + grade/subject badge are live at https://spark-tutor-app.vercel.app.
 - After PR 3-21 promote/safety tests, the test parent's **science** path may be at grade 2 / Weather patterns (by design of those checks). Math path must stay as documented.
 - PowerShell on Windows 10 — quote paths with `(child)` in git commands. Use `;` between commands, not `&&`.
 - Git rule: always merge feature branch to `dev` BEFORE creating next feature branch. Do not force-push.

@@ -29,7 +29,7 @@
 - [ ] Pre-work — Close PR 2-28
 - [ ] Sprint 1 — New Spark Squad Characters
 - [x] Sprint 2 — Reading Quiz + Spelling MCP Tools
-- [x] Sprint 3 — Grades 2-3 + Science Curriculum (local checks done; prod deploy/merge still open on PR 3-21)
+- [x] Sprint 3 — Grades 2-3 + Science Curriculum
 - [ ] Sprint 4 — Voice Input + ElevenLabs TTS
 
 ---
@@ -514,11 +514,11 @@
   - Old open sessions — still open, untouched
 - [x] Run: `npx tsc --noEmit` — zero errors
 - [x] Run: `npm run build` — zero errors
-- [ ] Deploy: `vercel --prod`
-- [ ] Merge `dev` → `main`
+- [x] Deploy: `vercel --prod`
+- [x] Merge `dev` → `main`
 - [x] Commit: `chore: sprint 3 complete — grades 2-3 and science live`
 
-> **Note (26 Nov 2026):** Local Sprint 3 checks all passed on `dev`. Science path created at K / Living and non-living things; 6 chats 200; evaluate 200 score 95 with science masteryHistory length 1. Grade-2 Math chat used a longer multi-sentence reply; Math `currentGrade` reset to K. Science approve of Ecosystems set `gradeChanged: true` / `newGrade: '2'`; same-grade Weather patterns approve left grade at 2. Math path untouched (Counting to 20, Shapes, `parentApproved` false, history 100/40/30/92). Old open sessions including 26 Sep Blip left open. `tsc` + `npm run build` clean. **Deploy and merge still waiting** — do not run `vercel --prod` or merge to `main` until the user says so in that message.
+> **Note (26 Nov 2026):** Local Sprint 3 checks all passed on `dev`. Science path created at K / Living and non-living things; 6 chats 200; evaluate 200 score 95 with science masteryHistory length 1. Grade-2 Math chat used a longer multi-sentence reply; Math `currentGrade` reset to K. Science approve of Ecosystems set `gradeChanged: true` / `newGrade: '2'`; same-grade Weather patterns approve left grade at 2. Math path untouched (Counting to 20, Shapes, `parentApproved` false, history 100/40/30/92). Old open sessions including 26 Sep Blip left open. `tsc` + `npm run build` clean. `vercel --prod` aliased https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`.
 
 ---
 
@@ -762,7 +762,7 @@
 - [x] Grade promotion on approve when topic crosses grade boundary
 - [x] Same-grade approve does NOT change `currentGrade`
 - [x] Read-only grade/subject badge in child UI
-- [x] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions (verified in PR 3-21; prod deploy still open)
+- [x] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions
 
 ### Sprint 4 — Voice
 - [ ] Voice OFF by default — text-only experience identical to Phase 1
