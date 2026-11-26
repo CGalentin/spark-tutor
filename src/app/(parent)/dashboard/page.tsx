@@ -1,11 +1,15 @@
 // Parent dashboard — topic suggestion, live session, session history, then learning path.
 // Auth protection is handled by the parent layout.
 // Uses onSnapshot via useSessionHistory so the summary appears as soon as Claude generates it.
+// Also loads voice settings into useChildStore so later child UI can hide the mic until opted in.
 
 'use client';
 
+import { useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { useSessionHistory } from '@/hooks/useSessionHistory';
+import { getVoiceSettings } from '@/lib/firebase/firestore';
+import { useChildStore } from '@/store/useChildStore';
 import { DashboardHeader } from '@/components/parent/DashboardHeader';
 import { LearningPathHistory } from '@/components/parent/LearningPathHistory';
 import { LiveSessionPanel } from '@/components/parent/LiveSessionPanel';
@@ -15,8 +19,35 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 /** Parent dashboard — live session history with agentic AI summaries. */
 export default function DashboardPage() {
-  const { parentEmail } = useAuth();
+  const { parentEmail, parentUID } = useAuth();
   const { sessions, isLoading, error } = useSessionHistory();
+  const setVoiceEnabled = useChildStore((s) => s.setVoiceEnabled);
+
+  // Load voice prefs once the parent is known. Missing doc → stay false (off by default).
+  useEffect(() => {
+    if (parentUID === null) {
+      setVoiceEnabled(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    void getVoiceSettings(parentUID)
+      .then((settings) => {
+        if (cancelled) return;
+        setVoiceEnabled(settings?.voiceEnabled === true);
+      })
+      .catch(() => {
+        // Fail closed: keep voice off if Firestore cannot be read.
+        if (!cancelled) {
+          setVoiceEnabled(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [parentUID, setVoiceEnabled]);
 
   return (
     <div className="flex flex-col gap-6">
