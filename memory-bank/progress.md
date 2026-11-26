@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 3 local checks done.** 3-13–3-21 tests complete on local `dev`. Corpus **6570**. **Deploy + merge to `main` still open** on PR 3-21. Sprint 2 still live in production. After deploy/merge: Sprint 4 / PR 3-22.
+**Sprint 3 complete and live.** 3-13–3-21 done. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: Sprint 4 / PR 3-22.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -83,7 +83,7 @@
 | 3-18 | Science Subject Button in Child UI | `feature/science-subject-button` | ✅ Commit `bd70df6`. Math/Reading/Science picker. Merge to local `dev` |
 | 3-19 | Grade Promotion on Approve | `feature/grade-promotion` | ✅ Commit `08e3489`. Same-grade safe; cross-grade promotes |
 | 3-20 | Grade + Subject Badge in Child UI | `feature/grade-subject-badge` | ✅ Commit `b668464`. Read-only "Math · Kindergarten" under avatar |
-| 3-21 | Sprint 3 Test + Deploy | `dev` | ✅ Local checks done. Deploy + merge still open |
+| 3-21 | Sprint 3 Test + Deploy | `dev` | ✅ Live. Merge `16948c2` on `main` |
 
 ---
 
@@ -143,13 +143,12 @@
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- PR 3-21 finish: `vercel --prod` + merge `dev` → `main` (only when the user says to)
 - Sprint 4 / PR 3-22: ElevenLabs account + voice IDs on all 8 characters
 - Merge leftover docs notes only when the user asks
 
 **Live in production**
-- v2 phase 1 / Sprint 2 at https://spark-tutor-app.vercel.app: grade bands, evaluator, learning path, live mastery ring, suggestion card, session summaries with scores, reading quiz + spelling
-- RAG corpus in Firestore includes K–3 Math + Reading + Science (6570). Sprint 3 UI/code (Science button, grade promotion, badge) is on local `dev` until deploy + merge
+- Sprint 3 at https://spark-tutor-app.vercel.app: K–3 Math/Reading/Science, Science button, grade promotion, grade/subject badge, reading quiz + spelling, learning path, evaluator
+- RAG corpus in Firestore: **6570** (math 264, reading 3543, science 2763)
 
 ---
 
