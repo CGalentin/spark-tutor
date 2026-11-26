@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 4 in progress.** PR 3-23 done (voice settings Firestore + types; `12c15f1` on local `dev`). PR 3-22 Voice IDs remain on `dev` (`f9c2c8f`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-24.
+**Sprint 4 in progress.** PR 3-24 done (parent voice opt-in UI; `6c2b6bf` on local `dev`). PR 3-23 helpers remain on `dev` (`12c15f1`). PR 3-22 Voice IDs remain on `dev` (`f9c2c8f`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-25.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -91,8 +91,8 @@
 |---|---|---|---|
 | 3-22 | ElevenLabs Account + Voice Assignment | `feature/elevenlabs-setup` | ✅ Commit `f9c2c8f`. Merged to local `dev` |
 | 3-23 | Voice Settings Firestore + Types | `feature/voice-settings-firestore` | ✅ Commit `12c15f1`. Merged to local `dev` |
-| 3-24 | Parent Voice Opt-In UI | `feature/parent-voice-settings` | ⏳ Next |
-| 3-25 | ElevenLabs TTS API Route | `feature/elevenlabs-tts-route` | ⏳ Pending |
+| 3-24 | Parent Voice Opt-In UI | `feature/parent-voice-settings` | ✅ Commit `6c2b6bf`. Merged to local `dev` |
+| 3-25 | ElevenLabs TTS API Route | `feature/elevenlabs-tts-route` | ⏳ Next |
 
 ---
 
@@ -149,14 +149,15 @@
 - PR 3-21 local: Science K path + 6 chats + evaluate score 95 + mastery entry; grade-2 Math voice longer then reset to K; Science Ecosystems promote → grade 2; same-grade Weather patterns → grade unchanged; Math path + old opens untouched; `tsc` + build clean
 - PR 3-22: all 8 characters have ElevenLabs Voice IDs in `characters.ts`; empty `ELEVENLABS_API_KEY=` in `.env.example`; real key stays in `.env.local`
 - PR 3-23: `VoiceSettings` type; `getVoiceSettings` / `updateVoiceSettings` at `users/{parentUID}/settings/voice`; `voiceEnabled` on `useChildStore` (default false; dashboard loads it)
+- PR 3-24: `VoiceSettingsCard` on parent dashboard (COPPA disclosure modal); `POST /api/settings/voice` (auth, 20/hr, Admin SDK write); Shadcn Switch + Dialog
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Sprint 4 / PR 3-24: Parent voice opt-in UI (`VoiceSettingsCard` + `/api/settings/voice`)
-- TTS API route, Web Speech mic, and playback — later Sprint 4 PRs
-- Add `ELEVENLABS_API_KEY` in Vercel when a voice API route exists (not yet)
+- Sprint 4 / PR 3-25: ElevenLabs TTS API route
+- Web Speech mic and playback — later Sprint 4 PRs
+- Add `ELEVENLABS_API_KEY` in Vercel when the TTS route exists (PR 3-25)
 - Merge leftover docs notes only when the user asks
 
 **Live in production**

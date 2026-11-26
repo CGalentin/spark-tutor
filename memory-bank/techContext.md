@@ -109,6 +109,7 @@ src/app/api/mcp/spelling/verify/route.ts ← checks one attempt; praise or hint;
 src/app/api/evaluate/route.ts          ← Gemini Flash mastery score; saves evaluations[] + learning path; suggestNextTopic when mastered
 src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved; promotes currentGrade when topic crosses grade
 src/app/api/learning-path/reject/route.ts  ← parent clears suggestedNextTopic; currentTopic unchanged
+src/app/api/settings/voice/route.ts        ← parent voice opt-in; auth + 20/hr; Admin write to users/{uid}/settings/voice; consent required to enable
 src/app/api/session/start/route.ts     ← reads or creates learning path first; teaches currentTopic while a suggestion waits; saves topic, grade, difficultyHint on the session; returns sessionId + learningPath summary
 src/app/api/session/star/route.ts      ← increments starsEarned in Firestore
 src/app/api/session/end/route.ts       ← writes endedAt; fire-and-forgets /api/summary
@@ -125,6 +126,7 @@ src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade)
                                      EvaluateRequest/EvaluateResponse,
                                      ApproveTopicRequest/ApproveTopicResponse,
                                      RejectTopicRequest/RejectTopicResponse,
+                                     VoiceSettingsRequest/VoiceSettingsResponse,
                                      QuizQuestion, ReadingQuizRequest, ReadingQuizResponse,
                                      ReadingQuizVerifyRequest, ReadingQuizVerifyResponse,
                                      SpellingWord, SpellingRequest, SpellingResponse,
@@ -175,7 +177,10 @@ src/components/parent/TopicSuggestionCard.tsx ← approve or keep the current to
 src/components/parent/LearningPathHistory.tsx ← timeline card below session history
 src/components/parent/LearningPathSubjectSection.tsx ← Math or Reading scores, newest five visible
 src/components/parent/LearningPathScoreList.tsx ← one score row: topic, grade, band, date
+src/components/parent/VoiceSettingsCard.tsx ← voice mode switch + COPPA Dialog; posts to /api/settings/voice
 src/components/ui/collapsible.tsx ← Shadcn collapsible (Base UI). Do not hand-edit
+src/components/ui/switch.tsx ← Shadcn switch (Base UI). Do not hand-edit
+src/components/ui/dialog.tsx ← Shadcn dialog (Base UI). Do not hand-edit
 
 # Scripts (ts-node, not bundled)
 tsconfig.scripts.json             ← CommonJS tsconfig for ts-node scripts

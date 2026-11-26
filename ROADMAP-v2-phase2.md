@@ -582,7 +582,7 @@
 ### PR 3-24 · Parent Voice Opt-In UI
 **Branch:** `feature/parent-voice-settings`
 
-- [ ] Create `/src/components/parent/VoiceSettingsCard.tsx`:
+- [x] Create `/src/components/parent/VoiceSettingsCard.tsx`:
   - Shadcn `Card` with a `Switch` labeled "Voice mode"
   - Off by default — switch starts unchecked
   - When toggled ON: open a Shadcn `Dialog` before saving:
@@ -591,14 +591,16 @@
     - Buttons: "Enable voice mode" (saves + timestamps consent) and "Cancel" (reverts toggle)
   - When toggled OFF: disables immediately, no modal needed, clears `voiceConsentAt`
   - Current state shown clearly: "Voice is off" / "Voice is on — tap the mic to speak"
-- [ ] Create `/src/app/api/settings/voice/route.ts` — POST endpoint:
+- [x] Create `/src/app/api/settings/voice/route.ts` — POST endpoint:
   - Auth: verify Firebase token BEFORE reading body
   - Rate limit: 20 per user per hour
   - Accepts: `{ voiceEnabled: boolean, consentTimestamp?: string }`
   - When enabling: requires `consentTimestamp` to be present (proof modal was shown)
   - Saves to `users/{parentUID}/settings/voice`
-- [ ] Add `VoiceSettingsCard` to parent dashboard below `LearningPathHistory`
-- [ ] Commit: `feat(parent-ui): add voice opt-in card with coppa disclosure modal`
+- [x] Add `VoiceSettingsCard` to parent dashboard below `LearningPathHistory`
+- [x] Commit: `feat(parent-ui): add voice opt-in card with coppa disclosure modal`
+
+> **Note (26 Nov 2026):** Commit `6c2b6bf` on `feature/parent-voice-settings`, fast-forwarded to local `dev`. Admin SDK write on the API route. Shadcn `Switch` + `Dialog` added under `src/components/ui/`. No TTS route, mic, or playback in this PR.
 
 ---
 

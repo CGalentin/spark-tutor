@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 4 in progress (26 Nov 2026).** PR 3-23 done: `VoiceSettings` type, Firestore helpers at `users/{parentUID}/settings/voice`, and `voiceEnabled` on `useChildStore` (default false; loaded on parent dashboard). Feature commit `12c15f1` merged to local `dev`. Next: **PR 3-24** (parent voice opt-in UI). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 4 in progress (26 Nov 2026).** PR 3-24 done: parent voice opt-in card with COPPA disclosure modal and `POST /api/settings/voice`. Feature commit `6c2b6bf` merged to local `dev`. Next: **PR 3-25** (ElevenLabs TTS API route). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
 Do not force-push. Do not push / merge to `main` / `vercel --prod` unless the user asks in that message.
 
@@ -11,31 +11,30 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 
 ---
 
-## Completed This Session (26 Nov 2026) — PR 3-23
+## Completed This Session (26 Nov 2026) — PR 3-24
 
-- [x] PR 3-23 · Voice Settings Firestore + Types (`feature/voice-settings-firestore` → local `dev`)
-  - Added `VoiceSettings` + `DEFAULT_SPEECH_RATE` to `src/types/session.ts`
-  - Exported from `src/types/index.ts`
-  - Added `getVoiceSettings` / `updateVoiceSettings` in `src/lib/firebase/firestore.ts`
-    - Path: `users/{parentUID}/settings/voice`
-  - Added `voiceEnabled` (default `false`) + `setVoiceEnabled` to `useChildStore`
-  - Parent dashboard loads settings on mount and updates the store (fail closed → false)
-  - `npx tsc --noEmit` exited 0
-  - Commit: `feat(firebase): add voice settings document type and firestore helpers` (`12c15f1`)
+- [x] PR 3-24 · Parent Voice Opt-In UI (`feature/parent-voice-settings` → local `dev`)
+  - Added Shadcn `Switch` + `Dialog` under `src/components/ui/`
+  - Created `VoiceSettingsCard` — Voice mode switch, COPPA disclosure before enable, immediate disable
+  - Created `POST /api/settings/voice` — auth before body, 20/hr rate limit, Admin SDK write to `users/{parentUID}/settings/voice`
+  - Enabling requires `consentTimestamp`; disabling clears `voiceConsentAt`
+  - Wired card below `LearningPathHistory` on the parent dashboard
+  - Reuses `voiceEnabled` / `setVoiceEnabled` on `useChildStore` (still loaded on dashboard mount)
+  - Commit: `feat(parent-ui): add voice opt-in card with coppa disclosure modal` (`6c2b6bf`)
   - Merged feature branch to local `dev` (fast-forward)
-  - No TTS route, no Voice Settings card, no ElevenLabs API call in this PR
+  - No TTS route, no mic button, no ElevenLabs playback in this PR
 
 ## Up Next
-- Phase 2 Sprint 4 continues at **PR 3-24** (Parent Voice Opt-In UI)
-- Branch for next chat: `feature/parent-voice-settings` off local `dev`
-- Do not start TTS playback, ElevenLabs TTS route, or Web Speech mic yet
+- Phase 2 Sprint 4 continues at **PR 3-25** (ElevenLabs TTS API route)
+- Branch for next chat: `feature/elevenlabs-tts-route` off local `dev`
+- Do not start Web Speech mic or playback UI yet
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message.
 - Do not redo the 6-message Math star test. Do not force-push.
 
 ---
 
 ## Active Branch
-Local `dev` tip includes `12c15f1` (PR 3-23). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
+Local `dev` tip includes `6c2b6bf` (PR 3-24). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, `git merge-base --is-ancestor 12c15f1 HEAD`, `git merge-base --is-ancestor 6c2b6bf HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.
@@ -50,7 +49,7 @@ Local `dev` tip includes `12c15f1` (PR 3-23). Sprint 3 remains on `main` at merg
 - The name question still says "What will you name your" plus the character emoji. Leave it.
 - Science subject picker + RAG + session flow + grade promotion + grade/subject badge are live at https://spark-tutor-app.vercel.app.
 - After PR 3-21 promote/safety tests, the test parent's **science** path may be at grade 2 / Weather patterns (by design of those checks). Math path must stay as documented.
-- All 8 characters have non-empty `elevenlabsVoiceId` values. Voice settings Firestore helpers exist; parent opt-in UI is PR 3-24; TTS route / playback is later Sprint 4.
+- All 8 characters have non-empty `elevenlabsVoiceId` values. Parent voice opt-in UI is done (PR 3-24). TTS route / playback / mic are later Sprint 4.
 - `voiceEnabled` defaults to false and stays false if the settings doc is missing or unreadable.
 - PowerShell on Windows 10 — quote paths with `(child)` in git commands. Use `;` between commands, not `&&`.
 - Git rule: always merge feature branch to `dev` BEFORE creating next feature branch. Do not force-push.

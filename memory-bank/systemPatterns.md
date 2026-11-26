@@ -26,6 +26,8 @@ Browser (Child or Parent)
    │  /api/session/start|end → Firestore        │
    │  /api/learning-path/approve|reject       │
    │       → parent confirms next topic       │
+   │  /api/settings/voice → voice opt-in      │
+   │       (Admin write; TTS route later)     │
    └────┬──────────────────────────────────────┘
         │
    ┌────▼──────────────────────────────────────┐
@@ -156,8 +158,8 @@ users/{parentUID}/
     parentApprovedAt: Timestamp | null
     lastEvaluatedAt: Timestamp | null
 
-  settings/voice                 ← getVoiceSettings / updateVoiceSettings in firestore.ts (client SDK)
-    voiceEnabled: boolean        ← default false; parent must opt in (UI in PR 3-24)
+  settings/voice                 ← client read: getVoiceSettings in firestore.ts; writes via POST /api/settings/voice (Admin)
+    voiceEnabled: boolean        ← default false; parent must opt in via VoiceSettingsCard
     voiceConsentAt: Timestamp | null
     speechRate: number           ← 0.8–1.2, default 1.0
 
@@ -202,7 +204,7 @@ type ApiResult<T> =
 - Server-side reads/writes go through `adminDb` in `/src/lib/firebase/admin.ts` (Admin SDK, API routes only)
 - Learning path CRUD for API routes: `src/lib/firebase/learningPath.ts` (Admin SDK — do not import from Client Components)
 - Learning path live dashboard: `subscribeToLearningPath()` in `firestore.ts` (client SDK `onSnapshot`)
-- Voice settings: `getVoiceSettings` / `updateVoiceSettings` in `firestore.ts` (client SDK). Parent dashboard loads `voiceEnabled` into `useChildStore` on mount (fail closed → false)
+- Voice settings: client reads via `getVoiceSettings` in `firestore.ts`; parent toggles go through `POST /api/settings/voice` (Admin SDK write). Parent dashboard loads `voiceEnabled` into `useChildStore` on mount (fail closed → false). `VoiceSettingsCard` shows the COPPA disclosure before enabling
 - Real-time data (parent dashboard) uses `subscribeToSessions()` → `onSnapshot` with cleanup in `useEffect`
 
 ### 9. Error Handling Pattern
@@ -274,6 +276,9 @@ Parent opens dashboard:
   → LearningPathHistory below that list, one section per subject
   → newest mastery scores first; the latest score on currentTopic is marked In progress
   → more than five scores stay folded until "Show full history"
+  → VoiceSettingsCard below the learning-path card
+  → Switch off by default; turning on opens the COPPA Dialog before POST /api/settings/voice
+  → Turning off posts immediately and clears voiceConsentAt
 ```
 
 ### 11. Parent Topic Approval
