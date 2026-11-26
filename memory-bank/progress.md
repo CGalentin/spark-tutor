@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 3 almost done.** 3-13–3-18 complete. Left: **3-19** grade promotion → **3-20** badge → **3-21** test + deploy. Corpus **6570**. Local `dev` tip `82c17ed` (ahead of origin by 6). Sprint 2 still live. Next session: PR 3-19 only.
+**Sprint 3 almost done.** 3-13–3-19 complete. Left: **3-20** badge → **3-21** test + deploy. Corpus **6570**. Feature `08e3489` on `feature/grade-promotion`. Sprint 2 still live. Next session: PR 3-20 only.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -81,7 +81,8 @@
 | 3-16 | Ingest Science Chunks | `feature/ingest-science` | ✅ Commit `e0f8279`. Corpus 6570 (science 2763). Merge to local `dev` |
 | 3-17 | Science Subject — Types + Session Flow | `feature/science-subject-type` | ✅ Commit `a0aeea8`. Layer 3 + APIs accept science. Merge to local `dev` |
 | 3-18 | Science Subject Button in Child UI | `feature/science-subject-button` | ✅ Commit `bd70df6`. Math/Reading/Science picker. Merge to local `dev` |
-| 3-19 | Grade Promotion on Approve | `feature/grade-promotion` | ⏳ Next |
+| 3-19 | Grade Promotion on Approve | `feature/grade-promotion` | ✅ Commit `08e3489`. Same-grade safe; cross-grade promotes |
+| 3-20 | Grade + Subject Badge in Child UI | `feature/grade-subject-badge` | ⏳ Next |
 
 ---
 
@@ -133,12 +134,13 @@
 - PR 3-16: Science K–3 ingested. Total **6570** (science 2763: K 593, 1 627, 2 906, 3 637). `Subject` includes science for RAG. Dedup re-runs saved 0
 - PR 3-17: Science session flow — start/chat/RAG/evaluate/approve/reject accept science; Layer 3 Science branch; new path starts at K / Living and non-living things
 - PR 3-18: Child subject picker shows Math, Reading, and Science (emerald 🔬). Verified at 375px
+- PR 3-19: Approve promotes `currentGrade` when the approved topic is in a different TOPIC_MAP grade; same-grade (Shapes on K) does not promote. Response includes `gradeChanged` / `newGrade`
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Phase 2 PR 3-19: grade promotion when approve crosses a grade boundary
+- Phase 2 PR 3-20: read-only grade/subject badge on the child chat screen
 - Merge leftover docs notes only when the user asks
 
 **Live in production**

@@ -107,7 +107,7 @@ src/app/api/mcp/reading-quiz/verify/route.ts ← checks one choice; praise or hi
 src/app/api/mcp/spelling/route.ts      ← MCP tool: clues, letter counts, and hints; spellings saved server-side only
 src/app/api/mcp/spelling/verify/route.ts ← checks one attempt; praise or hint; never returns the spelling
 src/app/api/evaluate/route.ts          ← Gemini Flash mastery score; saves evaluations[] + learning path; suggestNextTopic when mastered
-src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved
+src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved; promotes currentGrade when topic crosses grade
 src/app/api/learning-path/reject/route.ts  ← parent clears suggestedNextTopic; currentTopic unchanged
 src/app/api/session/start/route.ts     ← reads or creates learning path first; teaches currentTopic while a suggestion waits; saves topic, grade, difficultyHint on the session; returns sessionId + learningPath summary
 src/app/api/session/star/route.ts      ← increments starsEarned in Firestore
@@ -163,6 +163,7 @@ src/components/ui/                               ← Shadcn components (do not e
 src/lib/mcp/mathProblem.ts          ← generateMathProblem() + detectsProblemRequest() (server-side, no HTTP)
 src/lib/mcp/detectReadingTools.ts   ← detectsReadingQuizRequest() + detectsSpellingRequest() (phrase checks only)
 src/lib/mcp/topicBoundary.ts        ← detectTopicBoundary() + TOPIC_BLOCK_SIZE=6 (client-safe; chat calls this after each mascot reply)
+src/lib/mcp/getTopicGrade.ts        ← getTopicGrade(subject, topic) → tutoring GradeBand | null (TOPIC_MAP lookup for approve grade promotion)
 
 # Parent UI components
 src/components/parent/DashboardHeader.tsx  ← welcome message + Start Session CTA

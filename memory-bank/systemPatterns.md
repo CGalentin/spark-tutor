@@ -232,7 +232,7 @@ Parent confirms (dashboard card, no child UI):
     → currentTopic = approvedTopic, parentApproved true, parentApprovedAt now
     → suggestedNextTopic null
     → previous topic appended to topicsCompleted (skipped if already listed, or if it is the same topic)
-    → currentGrade is not changed
+    → getTopicGrade(subject, approvedTopic): if that grade differs from currentGrade, update currentGrade in the same write (same-grade / unknown topic → leave grade alone)
   → POST /api/learning-path/reject { subject }
     → suggestedNextTopic null only; currentTopic stays
 
@@ -271,10 +271,10 @@ Parent opens dashboard:
 ### 11. Parent Topic Approval
 The evaluator never changes `currentTopic`. It only writes `suggestedNextTopic` and sets `parentApproved` to false. The parent decides:
 
-- **Approve** (`POST /api/learning-path/approve`): body `{ subject, approvedTopic }`. Sets `currentTopic` to that topic, `parentApproved` true, `parentApprovedAt` to now, `suggestedNextTopic` null, and appends the topic being left onto `topicsCompleted[]`.
+- **Approve** (`POST /api/learning-path/approve`): body `{ subject, approvedTopic }`. Sets `currentTopic` to that topic, `parentApproved` true, `parentApprovedAt` to now, `suggestedNextTopic` null, and appends the topic being left onto `topicsCompleted[]`. `getTopicGrade` (`src/lib/mcp/getTopicGrade.ts`) looks up the topic in TOPIC_MAP; if its grade differs from `currentGrade`, the same write also sets `currentGrade`. Same-grade topics (e.g. Shapes while on K) and unknown topics leave the grade alone. Response includes `gradeChanged` and optional `newGrade`.
 - **Reject** (`POST /api/learning-path/reject`): body `{ subject }`. Sets `suggestedNextTopic` to null. Does not change `currentTopic`, `currentGrade`, `parentApproved`, or `topicsCompleted`.
 
-Both routes verify the Firebase ID token and use the Admin learning-path helpers. Responses use `ApiResult`: `{ approved: true, newTopic }` or `{ rejected: true }`. A missing learning path returns 404. `currentGrade` stays as stored even when the approved topic belongs to the next grade.
+Both routes verify the Firebase ID token and use the Admin learning-path helpers. Responses use `ApiResult`: `{ approved: true, newTopic, gradeChanged, newGrade? }` or `{ rejected: true }`. A missing learning path returns 404.
 
 The parent dashboard calls these from `TopicSuggestionCard` through `useLearningPath`. The hook uses the client listener `subscribeToLearningPath`. It does not import `learningPath.ts`. The evaluator's short reason is not stored on the learning path. The card finds it on the newest session evaluation whose topic is the current topic and whose `suggestedNext` is the suggestion. If that note is missing, the card says the evaluator did not leave one.
 

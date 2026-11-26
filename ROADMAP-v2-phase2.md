@@ -459,21 +459,23 @@
 ### PR 3-19 · Grade Promotion on Approve
 **Branch:** `feature/grade-promotion`
 
-- [ ] Create `/src/lib/mcp/getTopicGrade.ts`:
+- [x] Create `/src/lib/mcp/getTopicGrade.ts`:
   - `getTopicGrade(subject, topic)` → `GradeBand | null`
   - Searches `topicMap[subject]` across all grades to find which grade owns a topic
   - Returns null if topic not found (safe fallback)
-- [ ] Update `/src/app/api/learning-path/approve/route.ts`:
+- [x] Update `/src/app/api/learning-path/approve/route.ts`:
   - After setting `currentTopic`, call `getTopicGrade(subject, approvedTopic)`
   - If the returned grade differs from `currentGrade`: update `currentGrade` in the same
     atomic Firestore write
   - Log grade promotion: `console.info('Grade promoted:', { from, to, subject, topic })`
   - Add `gradeChanged: boolean` and `newGrade?: GradeBand` to `ApproveResponse` type
-- [ ] CRITICAL: Verify existing data is safe:
+- [x] CRITICAL: Verify existing data is safe:
   - Approve of a same-grade topic must NOT change `currentGrade`
   - The Shapes card (same grade K as Counting to 20) must not trigger grade change
   - Test manually before deploying
-- [ ] Commit: `feat(api): auto-promote grade on approve when topic crosses grade boundary`
+- [x] Commit: `feat(api): auto-promote grade on approve when topic crosses grade boundary`
+
+> **Note (26 Nov 2026):** Commit `08e3489` on `feature/grade-promotion`. `getTopicGrade` walks TOPIC_MAP grades K→3. Same-grade approve (Shapes on K) leaves `currentGrade` alone. Cross-grade (e.g. Addition to 20 from K) sets `currentGrade` in the same write and returns `gradeChanged` / `newGrade`. Live Math path not clicked. Code-level check only.
 
 ---
 

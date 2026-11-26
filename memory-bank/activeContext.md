@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 (11 Nov 2026, end of day).** PR 3-18 is done: child picker shows Math, Reading, and Science. Corpus **6570**. Local `dev` tip `82c17ed` (ahead of `origin/dev` by 6). Sprint 2 still live at https://spark-tutor-app.vercel.app. Next: **3-19** grade promotion, then **3-20** badge, then **3-21** sprint test + deploy. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 3 (26 Nov 2026).** PR 3-19 is done: approve auto-promotes `currentGrade` when the approved topic crosses a grade boundary. Corpus **6570**. Feature commit `08e3489`. Sprint 2 still live at https://spark-tutor-app.vercel.app. Next: **3-20** grade/subject badge, then **3-21** sprint test + deploy. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
 Do not force-push.
 
@@ -364,9 +364,16 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
   - 375px check: three buttons, scrollWidth 375, no sideways scroll
   - Commit `bd70df6`. Math path unchanged
 
+- [x] PR 3-19 · Grade Promotion on Approve (`feature/grade-promotion`)
+  - `src/lib/mcp/getTopicGrade.ts` — `getTopicGrade(subject, topic)` → tutoring GradeBand | null via TOPIC_MAP
+  - Approve route updates `currentGrade` in the same write when the topic's grade differs
+  - Response adds `gradeChanged` and optional `newGrade`
+  - Code-level check: Shapes → K (no promote); Addition to 20 → 1 (would promote). Live path not clicked
+  - Commit `08e3489`. Math path unchanged
+
 ## Up Next
-- Next work is Phase 2 PR 3-19, grade promotion on approve, on `feature/grade-promotion` from local `dev`.
-- The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false. PR 3-19 must keep same-grade approve (Shapes) from changing `currentGrade`.
+- Next work is Phase 2 PR 3-20, grade/subject badge in child chat, on `feature/grade-subject-badge` from local `dev`.
+- The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false. Same-grade approve (Shapes) does not change `currentGrade`.
 - Do not redo the 6-message test. Do not redo PR 2-25 to close the live 429 box. Do not force-push.
 
 ---
@@ -454,7 +461,7 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 ---
 
 ## Active Branch
-Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-18 (`bd70df6`) after merge. Confirm with `git merge-base --is-ancestor bd70df6 HEAD`. Next branch is `feature/grade-promotion` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
+Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-19 (`08e3489`) after merge. Confirm with `git merge-base --is-ancestor 08e3489 HEAD`. Next branch is `feature/grade-subject-badge` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.
@@ -464,7 +471,7 @@ Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-18 (`b
 - Unreadable evaluator JSON falls back to score 0 / mastered false so a bad model reply never auto-advances.
 - Chat fires `/api/evaluate` at topic boundaries (every 6 child messages or "I'm done" / "next topic" / "something else"). Failures are silent — child UI unchanged.
 - Next-topic pick is `suggestNextTopic()` (curriculum map + mastery history, including next-grade rollover). `topicsCompleted[]` stays empty until a parent approves a move; approve then appends the topic being left.
-- Approve does not change `currentGrade`. Reject only clears `suggestedNextTopic` (`parentApproved` stays whatever it already was).
+- Approve promotes `currentGrade` only when `getTopicGrade` finds a different grade for the approved topic. Same-grade / unknown topics leave grade alone. Reject only clears `suggestedNextTopic` (`parentApproved` stays whatever it already was).
 - The evaluator's `reasoning` is stored on session `evaluations[]`, not on the learning path. `TopicSuggestionCard` matches `evaluation.topic` to `currentTopic` and `evaluation.suggestedNext` to `suggestedNextTopic`. A seeded suggestion with no matching evaluation shows the fallback sentence.
 - Counting to 20 scores 40 and 30 share `evaluatedAt` `2026-09-26T17:56:08.773Z`. The timeline breaks the tie by list order, so 30 is In progress. `CardTitle` is a `div`, not a heading.
 - The chat page shows the input as soon as Math is chosen, before `/api/session/start` finishes. `handleEndSession` does nothing while `sessionId` is still null. Wait for start 200 before clicking End.
