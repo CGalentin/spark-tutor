@@ -4,22 +4,23 @@ Stop. Do not start this prompt's work in the same chat that wrote it.
 
 ## Where the last session stopped
 
-Date: 26 Nov 2026. PR 3-19 is done. Feature commit `08e3489` (`getTopicGrade` + approve grade promotion). Docs follow on the same branch then merge to local `dev`.
+Date: 26 Nov 2026. PR 3-20 is done. Feature commit `b668464` (`GradeSubjectBadge` on child chat). Docs follow on the same branch then merge to local `dev`.
 
-**Sprint 3 status — two left**
-- Done: 3-13 → 3-19 (sources, science map, ingest, science APIs, Science button, grade promotion)
-- Left: **3-20** grade/subject badge → **3-21** sprint test + deploy
-- This next chat is **PR 3-20 only**. Do not start 3-21.
+**Sprint 3 status — one left**
+- Done: 3-13 → 3-20 (sources, science map, ingest, science APIs, Science button, grade promotion, grade/subject badge)
+- Left: **3-21** sprint test + deploy
+- This next chat is **PR 3-21 only**. Do not start Sprint 4.
 
 Git / corpus facts:
-- Confirm: `git merge-base --is-ancestor 08e3489 HEAD`
+- Confirm: `git merge-base --is-ancestor b668464 HEAD`
 - Local `dev` is ahead of `origin/dev` — do not push unless asked
 - Corpus **6570** (math 264, reading 3543, science 2763)
 - `origin/main` still has Sprint 2 merge `cba97ab`. Live site unchanged for this curriculum work
 - Math path unchanged: Counting to 20, suggestion Shapes, `parentApproved` false
 - 26 Sep Blip session still open — do not end it
 - Science button: emerald 🔬; verified at 375px
-- Grade promotion: same-grade approve (Shapes → K) does not change `currentGrade`; cross-grade does
+- Grade promotion: same-grade Shapes approve does not change `currentGrade`; cross-grade does
+- Grade/subject badge: read-only under mascot (e.g. "Math · Kindergarten"); commit `b668464`
 
 `AGENTS.md` and `spark_tutor_build_bible_2.docx` stay dirty on purpose unless I say otherwise in that chat.
 
@@ -34,44 +35,42 @@ I'm building Spark Tutor v2 Phase 2. Read these files before you touch anything.
 - `.cursorrules` in the parent `TutorApp` folder (`C:\Users\GauntletAI\Desktop\GauntletAI\TutorApp\.cursorrules`)
 - `CLAUDE.md`
 - `ROADMAP-v2_1.md` (Phase 1; already shipped — do not check off Phase 2 work there)
-- `ROADMAP-v2-phase2.md` — Sprint 3 intro, PR 3-19 complete note, then **PR 3-20 only** (also skim 3-21 so you know what comes next, but do not implement it)
+- `ROADMAP-v2-phase2.md` — Sprint 3 intro, PR 3-20 complete note, then **PR 3-21 only** (also skim Sprint 4 intro so you know what comes next, but do not implement it)
 
 If those files disagree with this message, follow this message.
 
 Confirm git before editing. Shell is PowerShell. Use `;` between commands. Do not use `&&`. `git commit -m "message"` is fine.
 
-`origin/main` should contain merge `cba97ab` and should still contain `0b3db03` and `c0576bd`. Local `dev` must contain `08e3489` (`git merge-base --is-ancestor 08e3489 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. Local `dev` is ahead of `origin/dev` — that is expected. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
+`origin/main` should contain merge `cba97ab` and should still contain `0b3db03` and `c0576bd`. Local `dev` must contain `b668464` (`git merge-base --is-ancestor b668464 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. Local `dev` is ahead of `origin/dev` — that is expected. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
 
-This session is **PR 3-20 only** from `ROADMAP-v2-phase2.md`. Branch: `feature/grade-subject-badge` from local `dev`. Do not start PR 3-21. Do not deploy.
+This session is **PR 3-21 only** from `ROADMAP-v2-phase2.md`. Work on local `dev` (no new feature branch). Do not start Sprint 4. Deploy and merge to `main` only if this prompt (or I) explicitly say to — follow the PR 3-21 checklist once git is confirmed.
 
-v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-19.
+v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-20.
 
-PR 3-20 · Grade + Subject Badge in Child UI
+PR 3-21 · Sprint 3 Test + Deploy
 
 I am newer to coding. Before you edit a file, tell me in plain language what you are about to change and why. After the edits, list each file, what changed, and why.
 
-Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-20:
+Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-21:
 
-- Create `/src/components/child/GradeSubjectBadge.tsx`:
-  - Displays current grade and subject as a read-only label
-  - Grade display: `'K'` → "Kindergarten", `'1'` → "Grade 1", `'2'` → "Grade 2", `'3'` → "Grade 3"
-  - Subject display: "Math", "Reading", "Science"
-  - Example output: "Math · Kindergarten" or "Science · Grade 2"
-  - Minimum 18px font, subtle styling — informational, not prominent
-  - NOT a picker — read-only only
-- Read `currentGrade` and `subject` from `useSessionStore`
-- Add `GradeSubjectBadge` to `chat/page.tsx` — position below mascot avatar, above message list
-- Verify on 375px — badge fits without crowding the layout
-- Commit: `feat(child-ui): add read-only grade and subject badge to chat screen`
+- Science session: select Science → verify path created at K → chat 6 messages → verify evaluate fires → check Firestore for science mastery entry
+- Grade 2 retrieval: temporarily set `currentGrade: '2'` in Firestore for test parent → start session → verify Claude uses 4-sentence, two-step responses → reset to K after
+- Grade promotion: set up a test where approved topic is grade 2 → call approve → verify `currentGrade` updated in Firestore
+- Safety check: approve a same-grade topic → verify `currentGrade` unchanged
+- CRITICAL: Verify in Firestore that Counting to 20, Shapes suggestion (`parentApproved: false`), and old open sessions are untouched
+- Run: `npx tsc --noEmit` — zero errors
+- Run: `npm run build` — zero errors
+- Deploy: `vercel --prod` (only when this prompt / I say to deploy)
+- Merge `dev` → `main` (only when this prompt / I say to merge)
+- Commit: `chore: sprint 3 complete — grades 2-3 and science live`
 
-After the feature commit, follow `memory-bank/README.md` before you stop:
+After the work, follow `memory-bank/README.md` before you stop:
 
 - Update `activeContext.md` and `progress.md`
-- Check off PR 3-20 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
+- Check off PR 3-21 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
 - If architecture changed, update `systemPatterns.md` and `techContext.md` in the docs commit
 - If product wording is stale, update `productContext.md` / `projectbrief.md`
-- Refresh `next-session-prompt.md` for PR 3-21 (sprint test + deploy), then make a separate docs commit
-- Merge the feature branch to local `dev` (do not push unless asked)
+- Refresh `next-session-prompt.md` for Sprint 4 / PR 3-22, then make a separate docs commit
 
 Do not end the 26 Sep Blip session. Do not end older unended sessions. Do not reset the Math path permanently. Do not change Science / Math / Reading topic names in `TOPIC_MAP` except if a typo blocks grade lookup (ask first).
 
@@ -100,6 +99,8 @@ Three PR 2-26 boxes stay open on purpose. The Phase 1 "Zero ESLint warnings" box
 
 PR 3-19 note: Grade promotion on approve. Commit `08e3489`. Same-grade Shapes approve does not promote. Live Math path untouched.
 
-After 3-20, remaining Sprint 3 work is PR 3-21 (test + deploy). Do not do that in this chat.
+PR 3-20 note: Grade/subject badge. Commit `b668464`. Read-only under mascot.
+
+After 3-21, Sprint 3 is complete. Sprint 4 starts at PR 3-22. Do not do Sprint 4 in this chat unless the prompt is for 3-22.
 
 Live site: https://spark-tutor-app.vercel.app

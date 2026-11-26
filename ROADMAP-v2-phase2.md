@@ -482,17 +482,19 @@
 ### PR 3-20 · Grade + Subject Badge in Child UI
 **Branch:** `feature/grade-subject-badge`
 
-- [ ] Create `/src/components/child/GradeSubjectBadge.tsx`:
+- [x] Create `/src/components/child/GradeSubjectBadge.tsx`:
   - Displays current grade and subject as a read-only label
   - Grade display: `'K'` → "Kindergarten", `'1'` → "Grade 1", `'2'` → "Grade 2", `'3'` → "Grade 3"
   - Subject display: "Math", "Reading", "Science"
   - Example output: "Math · Kindergarten" or "Science · Grade 2"
   - Minimum 18px font, subtle styling — informational, not prominent
   - NOT a picker — read-only only
-- [ ] Read `currentGrade` and `subject` from `useSessionStore`
-- [ ] Add `GradeSubjectBadge` to `chat/page.tsx` — position below mascot avatar, above message list
-- [ ] Verify on 375px — badge fits without crowding the layout
-- [ ] Commit: `feat(child-ui): add read-only grade and subject badge to chat screen`
+- [x] Read `currentGrade` and `subject` from `useSessionStore`
+- [x] Add `GradeSubjectBadge` to `chat/page.tsx` — position below mascot avatar, above message list
+- [x] Verify on 375px — badge fits without crowding the layout
+- [x] Commit: `feat(child-ui): add read-only grade and subject badge to chat screen`
+
+> **Note (26 Nov 2026):** Commit `b668464`. Uses `SUBJECT_LABELS` + `GRADE_BAND_CONFIGS[].label`. Hidden until a subject is chosen. One centered `text-lg` (18px) slate line under the avatar — fits at 375px without crowding. Math path untouched.
 
 ---
 
@@ -755,9 +757,9 @@
 - [x] Science K-3 chunks ingested
 - [x] Science topic map has real topic names (no placeholders)
 - [x] Science subject button in child UI
-- [ ] Grade promotion on approve when topic crosses grade boundary
-- [ ] Same-grade approve does NOT change `currentGrade`
-- [ ] Read-only grade/subject badge in child UI
+- [x] Grade promotion on approve when topic crosses grade boundary
+- [x] Same-grade approve does NOT change `currentGrade`
+- [x] Read-only grade/subject badge in child UI
 - [ ] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions
 
 ### Sprint 4 — Voice

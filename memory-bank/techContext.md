@@ -156,6 +156,7 @@ src/components/child/EndSessionButton.tsx        ← "All Done!" CTA
 src/components/child/WellDoneScreen.tsx          ← post-session celebration screen
 src/components/child/AnimatedAvatar.tsx          ← SVG avatar wrapper with idle/thinking/celebrating states
 src/components/child/ActivityButtons.tsx         ← math/reading/spelling shortcuts above ChatInput; same handleSend path
+src/components/child/GradeSubjectBadge.tsx       ← read-only "Math · Kindergarten" under mascot; from useSessionStore
 src/components/child/avatars/                    ← 8 SVG avatar components + index.ts with getAvatarComponent()
 src/components/ui/                               ← Shadcn components (do not edit)
 

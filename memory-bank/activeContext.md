@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 (26 Nov 2026).** PR 3-19 is done: approve auto-promotes `currentGrade` when the approved topic crosses a grade boundary. Corpus **6570**. Feature commit `08e3489`. Sprint 2 still live at https://spark-tutor-app.vercel.app. Next: **3-20** grade/subject badge, then **3-21** sprint test + deploy. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 3 (26 Nov 2026).** PR 3-20 is done: read-only grade/subject badge on child chat (`GradeSubjectBadge`, commit `b668464`). Corpus **6570**. Sprint 2 still live at https://spark-tutor-app.vercel.app. Next: **3-21** sprint test + deploy only. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
 Do not force-push.
 
@@ -371,8 +371,14 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
   - Code-level check: Shapes → K (no promote); Addition to 20 → 1 (would promote). Live path not clicked
   - Commit `08e3489`. Math path unchanged
 
+- [x] PR 3-20 · Grade + Subject Badge in Child UI (`feature/grade-subject-badge`)
+  - `src/components/child/GradeSubjectBadge.tsx` — read-only "Math · Kindergarten" style label from `useSessionStore`
+  - Uses `SUBJECT_LABELS` + `GRADE_BAND_CONFIGS[].label`; hidden until subject is chosen
+  - Mounted in chat header below mascot avatar (above message list); `text-lg` / slate, not a picker
+  - Commit `b668464`. Math path unchanged
+
 ## Up Next
-- Next work is Phase 2 PR 3-20, grade/subject badge in child chat, on `feature/grade-subject-badge` from local `dev`.
+- Next work is Phase 2 PR 3-21, Sprint 3 test + deploy, on local `dev`. Do not start Sprint 4.
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message. Approve would leave Counting to 20 and append it to `topicsCompleted`. Reject would only clear Shapes, and it would leave `parentApproved` false. Same-grade approve (Shapes) does not change `currentGrade`.
 - Do not redo the 6-message test. Do not redo PR 2-25 to close the live 429 box. Do not force-push.
 
@@ -461,7 +467,7 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 ---
 
 ## Active Branch
-Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-19 (`08e3489`) after merge. Confirm with `git merge-base --is-ancestor 08e3489 HEAD`. Next branch is `feature/grade-subject-badge` from local `dev`. Do not force-push. Do not start a six-message lesson to force a star.
+Sprint 2 is on `main` at merge `cba97ab`. Local `dev` should include PR 3-20 (`b668464`) after merge. Confirm with `git merge-base --is-ancestor b668464 HEAD`. Next work is PR 3-21 on `dev` (test + deploy). Do not force-push. Do not start a six-message lesson to force a star.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.

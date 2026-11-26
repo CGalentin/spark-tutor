@@ -115,6 +115,7 @@ The reading quiz generator is a separate route, `POST /api/mcp/reading-quiz`:
   - Math "give me a problem" still uses the direct generator, not an HTTP route
   - Science is a child subject (PR 3-18); reading-quiz trigger is still reading-only until a later tweak
   - The prompt gets the passage and choices, or the clues and letter counts. The reply is character voice, not raw JSON
+- Child chat header shows a read-only grade/subject badge (`GradeSubjectBadge`) under the mascot: e.g. "Math · Kindergarten". It reads `subject` + `currentGrade` from `useSessionStore` and is not a picker.
 - Child UI activity buttons (`ActivityButtons` above `ChatInput`) send those same phrases through the existing chat send path:
   - Math: "Practice Problem 🔢" → `practice problem`
   - Reading: "Reading Quiz 📖" → `give me a quiz`
