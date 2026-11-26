@@ -557,7 +557,7 @@
 ### PR 3-23 · Voice Settings Firestore + Types
 **Branch:** `feature/voice-settings-firestore`
 
-- [ ] Add `VoiceSettings` interface to `/src/types/session.ts`:
+- [x] Add `VoiceSettings` interface to `/src/types/session.ts`:
   ```ts
   interface VoiceSettings {
     voiceEnabled: boolean;
@@ -565,15 +565,17 @@
     speechRate: number;                 // 0.8–1.2, default 1.0
   }
   ```
-- [ ] Add Firestore helpers to `/src/lib/firebase/firestore.ts`:
+- [x] Add Firestore helpers to `/src/lib/firebase/firestore.ts`:
   - `getVoiceSettings(parentUID)` → `VoiceSettings | null`
   - `updateVoiceSettings(parentUID, settings: Partial<VoiceSettings>)` → void
   - Document path: `users/{parentUID}/settings/voice`
-- [ ] Add `voiceEnabled` boolean to `useChildStore`:
+- [x] Add `voiceEnabled` boolean to `useChildStore`:
   - Populated from Firestore when parent dashboard loads
   - Defaults to `false` — voice off unless parent explicitly enabled it
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(firebase): add voice settings document type and firestore helpers`
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(firebase): add voice settings document type and firestore helpers`
+
+> **Note (26 Nov 2026):** Commit `12c15f1` on `feature/voice-settings-firestore`, fast-forwarded to local `dev`. `DEFAULT_SPEECH_RATE` is `1.0`. Dashboard fails closed to `voiceEnabled: false` if the doc is missing or unreadable. No TTS route and no Voice Settings card in this PR.
 
 ---
 

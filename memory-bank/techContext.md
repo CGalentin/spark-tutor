@@ -81,7 +81,7 @@ UPSTASH_REDIS_REST_TOKEN            ✅ filled (Vercel: Production + Preview; lo
 src/lib/firebase/config.ts        ← Firebase singleton init, exports auth + db
 src/lib/firebase/admin.ts         ← Firebase Admin SDK init; exports adminAuth, adminDb, verifyAuthToken()
 src/lib/firebase/auth.ts          ← signIn, signUp, signOut, onAuthChange
-src/lib/firebase/firestore.ts     ← getSession, getSessions, subscribeToSessions(), subscribeToLearningPath() (client SDK)
+src/lib/firebase/firestore.ts     ← getSession, getSessions, subscribeToSessions(), subscribeToLearningPath(), getVoiceSettings(), updateVoiceSettings() (client SDK)
 src/lib/firebase/learningPath.ts  ← get/create/update/saveMastery (Admin SDK — API routes only)
 src/lib/firebase/vectorSearch.ts  ← saveChunk(), chunkExists(), queryByEmbedding(), countChunks()
 
@@ -116,7 +116,7 @@ src/app/api/summary/route.ts           ← sends transcript and session evaluati
 
 # Types
 src/types/index.ts                ← central re-export for all shared types
-src/types/session.ts              ← Subject ('math'|'reading'|'science'), Message, Session, SessionSummary
+src/types/session.ts              ← Subject ('math'|'reading'|'science'), Message, Session, SessionSummary, VoiceSettings, DEFAULT_SPEECH_RATE
 src/types/rag.ts                  ← CurriculumChunk, RankedChunk, GradeBand ('K'|'1'|'2'|'3'|'K-1' — RAG chunk metadata)
 src/types/learningPath.ts         ← TopicMastery, LearningPath, EvaluationResult, LearningPathContext, MASTERED_SCORE (90)
 src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade), SessionStartRequest/Response
@@ -138,7 +138,7 @@ src/constants/gradeBands.ts       ← tutoring GradeBand 'K'|'1'|'2'|'3' + GRADE
 src/constants/gradeBandPrompts.ts ← GRADE_BAND_PROMPT strings (Layer 4)
 src/constants/topicMap.ts         ← TOPIC_MAP + getTopics() (math/reading/science K–3; science has real topics)
 src/constants/subjects.ts         ← SUBJECTS, MAX_SESSION_STARS (legacy GRADE_BANDS still K|1 for RAG-era constants)
-src/store/useChildStore.ts        ← character selection state
+src/store/useChildStore.ts        ← character selection state + voiceEnabled (default false; set from dashboard)
 src/store/useSessionStore.ts      ← active session state (sessionId, subject, currentTopic, currentGrade, stars, messageCount, topicMessageCount)
 src/store/useAuthStore.ts         ← auth state mirror (parentUID, isAuthenticated)
 

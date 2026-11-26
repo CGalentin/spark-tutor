@@ -156,6 +156,11 @@ users/{parentUID}/
     parentApprovedAt: Timestamp | null
     lastEvaluatedAt: Timestamp | null
 
+  settings/voice                 ← getVoiceSettings / updateVoiceSettings in firestore.ts (client SDK)
+    voiceEnabled: boolean        ← default false; parent must opt in (UI in PR 3-24)
+    voiceConsentAt: Timestamp | null
+    speechRate: number           ← 0.8–1.2, default 1.0
+
 quiz_sessions/{sessionId}/activeQuiz/current   ← Admin SDK only; client rules deny this tree
   answers: number[]            ← 0, 1, or 2 for each of the 3 questions
   hints: string[]              ← one hint per question, returned only on a wrong check
@@ -197,6 +202,7 @@ type ApiResult<T> =
 - Server-side reads/writes go through `adminDb` in `/src/lib/firebase/admin.ts` (Admin SDK, API routes only)
 - Learning path CRUD for API routes: `src/lib/firebase/learningPath.ts` (Admin SDK — do not import from Client Components)
 - Learning path live dashboard: `subscribeToLearningPath()` in `firestore.ts` (client SDK `onSnapshot`)
+- Voice settings: `getVoiceSettings` / `updateVoiceSettings` in `firestore.ts` (client SDK). Parent dashboard loads `voiceEnabled` into `useChildStore` on mount (fail closed → false)
 - Real-time data (parent dashboard) uses `subscribeToSessions()` → `onSnapshot` with cleanup in `useEffect`
 
 ### 9. Error Handling Pattern

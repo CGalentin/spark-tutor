@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 4 started.** PR 3-22 done (ElevenLabs Voice IDs on all 8 characters; `f9c2c8f` on local `dev`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-23.
+**Sprint 4 in progress.** PR 3-23 done (voice settings Firestore + types; `12c15f1` on local `dev`). PR 3-22 Voice IDs remain on `dev` (`f9c2c8f`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-24.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -90,8 +90,8 @@
 | PR | Title | Branch | Status |
 |---|---|---|---|
 | 3-22 | ElevenLabs Account + Voice Assignment | `feature/elevenlabs-setup` | ✅ Commit `f9c2c8f`. Merged to local `dev` |
-| 3-23 | Voice Settings Firestore + Types | `feature/voice-settings-firestore` | ⏳ Next |
-| 3-24 | Parent Voice Opt-In UI | `feature/parent-voice-settings` | ⏳ Pending |
+| 3-23 | Voice Settings Firestore + Types | `feature/voice-settings-firestore` | ✅ Commit `12c15f1`. Merged to local `dev` |
+| 3-24 | Parent Voice Opt-In UI | `feature/parent-voice-settings` | ⏳ Next |
 | 3-25 | ElevenLabs TTS API Route | `feature/elevenlabs-tts-route` | ⏳ Pending |
 
 ---
@@ -148,13 +148,14 @@
 - PR 3-20: Child chat header shows a read-only grade/subject badge (`GradeSubjectBadge`) from the session store — e.g. "Math · Kindergarten"
 - PR 3-21 local: Science K path + 6 chats + evaluate score 95 + mastery entry; grade-2 Math voice longer then reset to K; Science Ecosystems promote → grade 2; same-grade Weather patterns → grade unchanged; Math path + old opens untouched; `tsc` + build clean
 - PR 3-22: all 8 characters have ElevenLabs Voice IDs in `characters.ts`; empty `ELEVENLABS_API_KEY=` in `.env.example`; real key stays in `.env.local`
+- PR 3-23: `VoiceSettings` type; `getVoiceSettings` / `updateVoiceSettings` at `users/{parentUID}/settings/voice`; `voiceEnabled` on `useChildStore` (default false; dashboard loads it)
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Sprint 4 / PR 3-23: Voice settings Firestore document + types (`users/{parentUID}/settings/voice`)
-- TTS API route, parent voice opt-in UI, Web Speech mic, and playback — later Sprint 4 PRs
+- Sprint 4 / PR 3-24: Parent voice opt-in UI (`VoiceSettingsCard` + `/api/settings/voice`)
+- TTS API route, Web Speech mic, and playback — later Sprint 4 PRs
 - Add `ELEVENLABS_API_KEY` in Vercel when a voice API route exists (not yet)
 - Merge leftover docs notes only when the user asks
 

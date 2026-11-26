@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 4 started (26 Nov 2026).** PR 3-22 done: all 8 Spark Squad characters have ElevenLabs Voice IDs in `characters.ts`; empty `ELEVENLABS_API_KEY=` is in `.env.example`. Feature commit `f9c2c8f` merged to local `dev`. Next: **PR 3-23** (voice settings Firestore + types). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 4 in progress (26 Nov 2026).** PR 3-23 done: `VoiceSettings` type, Firestore helpers at `users/{parentUID}/settings/voice`, and `voiceEnabled` on `useChildStore` (default false; loaded on parent dashboard). Feature commit `12c15f1` merged to local `dev`. Next: **PR 3-24** (parent voice opt-in UI). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
 Do not force-push. Do not push / merge to `main` / `vercel --prod` unless the user asks in that message.
 
@@ -11,31 +11,31 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 
 ---
 
-## Completed This Session (26 Nov 2026) — PR 3-22
+## Completed This Session (26 Nov 2026) — PR 3-23
 
-- [x] PR 3-22 · ElevenLabs Account + Voice Assignment (`feature/elevenlabs-setup` → local `dev`)
-  - Confirmed `elevenlabsVoiceId` already on `CharacterConfig` — did not duplicate
-  - Filled Voice IDs for all 8 characters in `src/constants/characters.ts`
-    - Blip → Veda Sky; Zorro → Valf; Bram → Oxley
-    - Finn → Belle B; Luna → Lila; Pip → Sparkles; Nova → Vexa; Stella → Minnie
-  - Added empty `ELEVENLABS_API_KEY=` to `.env.example`
-  - Real key stays in `.env.local` (user-managed; not committed)
+- [x] PR 3-23 · Voice Settings Firestore + Types (`feature/voice-settings-firestore` → local `dev`)
+  - Added `VoiceSettings` + `DEFAULT_SPEECH_RATE` to `src/types/session.ts`
+  - Exported from `src/types/index.ts`
+  - Added `getVoiceSettings` / `updateVoiceSettings` in `src/lib/firebase/firestore.ts`
+    - Path: `users/{parentUID}/settings/voice`
+  - Added `voiceEnabled` (default `false`) + `setVoiceEnabled` to `useChildStore`
+  - Parent dashboard loads settings on mount and updates the store (fail closed → false)
   - `npx tsc --noEmit` exited 0
-  - Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs` (`f9c2c8f`)
+  - Commit: `feat(firebase): add voice settings document type and firestore helpers` (`12c15f1`)
   - Merged feature branch to local `dev` (fast-forward)
-  - Reminder: add `ELEVENLABS_API_KEY` in Vercel later, when a voice API route exists
+  - No TTS route, no Voice Settings card, no ElevenLabs API call in this PR
 
 ## Up Next
-- Phase 2 Sprint 4 continues at **PR 3-23** (Voice Settings Firestore + Types)
-- Branch for next chat: `feature/voice-settings-firestore` off local `dev`
-- Do not start TTS playback or Web Speech mic yet
+- Phase 2 Sprint 4 continues at **PR 3-24** (Parent Voice Opt-In UI)
+- Branch for next chat: `feature/parent-voice-settings` off local `dev`
+- Do not start TTS playback, ElevenLabs TTS route, or Web Speech mic yet
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message.
 - Do not redo the 6-message Math star test. Do not force-push.
 
 ---
 
 ## Active Branch
-Local `dev` tip includes `f9c2c8f` (PR 3-22). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD` and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
+Local `dev` tip includes `12c15f1` (PR 3-23). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.
@@ -50,7 +50,8 @@ Local `dev` tip includes `f9c2c8f` (PR 3-22). Sprint 3 remains on `main` at merg
 - The name question still says "What will you name your" plus the character emoji. Leave it.
 - Science subject picker + RAG + session flow + grade promotion + grade/subject badge are live at https://spark-tutor-app.vercel.app.
 - After PR 3-21 promote/safety tests, the test parent's **science** path may be at grade 2 / Weather patterns (by design of those checks). Math path must stay as documented.
-- All 8 characters now have non-empty `elevenlabsVoiceId` values. TTS route / playback is later Sprint 4 work.
+- All 8 characters have non-empty `elevenlabsVoiceId` values. Voice settings Firestore helpers exist; parent opt-in UI is PR 3-24; TTS route / playback is later Sprint 4.
+- `voiceEnabled` defaults to false and stays false if the settings doc is missing or unreadable.
 - PowerShell on Windows 10 — quote paths with `(child)` in git commands. Use `;` between commands, not `&&`.
 - Git rule: always merge feature branch to `dev` BEFORE creating next feature branch. Do not force-push.
 - Browser checks here use playwright-core from a temp folder. Do not print tokens or `.env` values. Do not commit temp scripts.
