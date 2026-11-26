@@ -534,8 +534,8 @@
 
 > Manual setup step. Do this before writing any code.
 
-- [ ] Create an ElevenLabs account at elevenlabs.io (free tier available)
-- [ ] Browse the voice library — find one voice per character that fits personality:
+- [x] Create an ElevenLabs account at elevenlabs.io (free tier available)
+- [x] Browse the voice library — find one voice per character that fits personality:
   - Blip (robot, energetic): bright upbeat voice
   - Finn (fox, clever): warm, slightly playful
   - Zorro (dragon, brave): enthusiastic, encouraging
@@ -544,13 +544,13 @@
   - Nova (owl, wise): measured, warm
   - [New boyish character]: match personality
   - [New girlish character]: match personality
-- [ ] Copy each Voice ID from ElevenLabs → save in a private note (do NOT commit)
-- [ ] Add `elevenlabsVoiceId: string` to `CharacterConfig` interface in `/src/types/character.ts`
-- [ ] Fill in voice IDs for all 8 characters in `/src/constants/characters.ts`
-- [ ] Add `ELEVENLABS_API_KEY=` to `.env.local` with your key
-- [ ] Add `ELEVENLABS_API_KEY=` to `.env.example` (empty value)
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs`
+- [x] Copy each Voice ID from ElevenLabs → save in a private note (do NOT commit)
+- [x] Add `elevenlabsVoiceId: string` to `CharacterConfig` interface in `/src/types/character.ts`
+- [x] Fill in voice IDs for all 8 characters in `/src/constants/characters.ts`
+- [x] Add `ELEVENLABS_API_KEY=` to `.env.local` with your key
+- [x] Add `ELEVENLABS_API_KEY=` to `.env.example` (empty value)
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs`
 
 ---
 

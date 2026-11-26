@@ -37,8 +37,7 @@ lint-staged@^16.4.0     ← runs formatters/linters only on staged files
 ```
 
 ## Environment Variables
-All stored in `.env.local` (gitignored, never committed). All 11 keys are filled.
-See `.env.example` for key names (committed, safe — no values).
+All stored in `.env.local` (gitignored, never committed). See `.env.example` for key names (committed, safe — no values).
 
 ```
 # Firebase Client (NEXT_PUBLIC_ = safe for browser)
@@ -57,6 +56,7 @@ FIREBASE_ADMIN_PRIVATE_KEY          ✅ filled
 # AI APIs (server-side only)
 ANTHROPIC_API_KEY                   ✅ filled
 GEMINI_API_KEY                      ✅ filled
+ELEVENLABS_API_KEY                  ✅ local (.env.local); add in Vercel when a TTS route exists
 
 # Upstash Redis (server-side only — rate limiting)
 UPSTASH_REDIS_REST_URL              ✅ filled (Vercel: Production + Preview; local: .env.local)
@@ -132,7 +132,7 @@ src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade)
 
 # Constants + State
 src/constants/index.ts            ← barrel: grade bands, prompts, topic map
-src/constants/characters.ts       ← all 6 Spark Squad character configs
+src/constants/characters.ts       ← all 8 Spark Squad character configs (each has elevenlabsVoiceId)
 src/constants/prompts.ts          ← BASE_TUTOR_RULES, SUMMARY_SYSTEM_PROMPT
 src/constants/gradeBands.ts       ← tutoring GradeBand 'K'|'1'|'2'|'3' + GRADE_BAND_CONFIGS
 src/constants/gradeBandPrompts.ts ← GRADE_BAND_PROMPT strings (Layer 4)

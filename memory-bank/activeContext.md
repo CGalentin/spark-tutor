@@ -1,9 +1,9 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 3 complete (26 Nov 2026).** PR 3-21 done: local checks passed, `vercel --prod` aliased https://spark-tutor-app.vercel.app, merge on `main` is `16948c2`. Corpus **6570**. Next: **Sprint 4 / PR 3-22** (ElevenLabs voice IDs). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 4 started (26 Nov 2026).** PR 3-22 done: all 8 Spark Squad characters have ElevenLabs Voice IDs in `characters.ts`; empty `ELEVENLABS_API_KEY=` is in `.env.example`. Feature commit `f9c2c8f` merged to local `dev`. Next: **PR 3-23** (voice settings Firestore + types). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
 
-Do not force-push.
+Do not force-push. Do not push / merge to `main` / `vercel --prod` unless the user asks in that message.
 
 v2 Sprint 3 Agentic Learning Path: PRs 2-01 through 2-19 are on `main`.
 
@@ -11,27 +11,31 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 
 ---
 
-## Completed This Session (26 Nov 2026) — PR 3-21
+## Completed This Session (26 Nov 2026) — PR 3-22
 
-- [x] PR 3-21 · Sprint 3 Test (local) (`dev`)
-  - Science: UI select → path K / Living and non-living things → 6 chats 200 → evaluate 200 score 95 → science masteryHistory length 1
-  - Grade 2: temp Math `currentGrade: '2'` → longer multi-sentence reply → reset to K
-  - Promote: Science approve Ecosystems → `gradeChanged: true`, `newGrade: '2'`
-  - Safety: Science approve Weather patterns → `gradeChanged: false`, grade stayed 2
-  - CRITICAL: Math still Counting to 20 / Shapes / `parentApproved` false / history 100,40,30,92; old opens including 26 Sep Blip untouched
-  - `npx tsc --noEmit` and `npm run build` exited 0
-  - `vercel --prod` aliased https://spark-tutor-app.vercel.app
-  - Merged `dev` → `main` (`16948c2`); pushed `origin/dev` and `origin/main`
+- [x] PR 3-22 · ElevenLabs Account + Voice Assignment (`feature/elevenlabs-setup` → local `dev`)
+  - Confirmed `elevenlabsVoiceId` already on `CharacterConfig` — did not duplicate
+  - Filled Voice IDs for all 8 characters in `src/constants/characters.ts`
+    - Blip → Veda Sky; Zorro → Valf; Bram → Oxley
+    - Finn → Belle B; Luna → Lila; Pip → Sparkles; Nova → Vexa; Stella → Minnie
+  - Added empty `ELEVENLABS_API_KEY=` to `.env.example`
+  - Real key stays in `.env.local` (user-managed; not committed)
+  - `npx tsc --noEmit` exited 0
+  - Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs` (`f9c2c8f`)
+  - Merged feature branch to local `dev` (fast-forward)
+  - Reminder: add `ELEVENLABS_API_KEY` in Vercel later, when a voice API route exists
 
 ## Up Next
-- Phase 2 Sprint 4 starts at **PR 3-22** (ElevenLabs account + voice assignment)
+- Phase 2 Sprint 4 continues at **PR 3-23** (Voice Settings Firestore + Types)
+- Branch for next chat: `feature/voice-settings-firestore` off local `dev`
+- Do not start TTS playback or Web Speech mic yet
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message.
 - Do not redo the 6-message Math star test. Do not force-push.
 
 ---
 
 ## Active Branch
-Sprint 3 is on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD` and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
+Local `dev` tip includes `f9c2c8f` (PR 3-22). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD` and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.
@@ -46,6 +50,7 @@ Sprint 3 is on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor 
 - The name question still says "What will you name your" plus the character emoji. Leave it.
 - Science subject picker + RAG + session flow + grade promotion + grade/subject badge are live at https://spark-tutor-app.vercel.app.
 - After PR 3-21 promote/safety tests, the test parent's **science** path may be at grade 2 / Weather patterns (by design of those checks). Math path must stay as documented.
+- All 8 characters now have non-empty `elevenlabsVoiceId` values. TTS route / playback is later Sprint 4 work.
 - PowerShell on Windows 10 — quote paths with `(child)` in git commands. Use `;` between commands, not `&&`.
 - Git rule: always merge feature branch to `dev` BEFORE creating next feature branch. Do not force-push.
 - Browser checks here use playwright-core from a temp folder. Do not print tokens or `.env` values. Do not commit temp scripts.

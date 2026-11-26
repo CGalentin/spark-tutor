@@ -32,6 +32,7 @@ Browser (Child or Parent)
    │  External Services                         │
    │  Claude (Anthropic) — chat + summary       │
    │  Gemini (Google)    — embeddings + Flash evaluator (parent-only)      │
+   │  ElevenLabs         — TTS voice IDs on characters (playback route later) │
    │  Firebase Auth      — parent auth          │
    │  Firestore          — sessions + summaries │
    │  Firestore (curriculum_chunks) — RAG store  │
