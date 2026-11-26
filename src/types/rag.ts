@@ -4,7 +4,7 @@
 import type { Subject } from './session';
 
 /** Grade band indicates which grade level a curriculum chunk targets. */
-export type GradeBand = 'K' | '1' | 'K-1';
+export type GradeBand = 'K' | '1' | '2' | '3' | 'K-1';
 
 /**
  * A single curriculum chunk stored in Firestore.
@@ -17,7 +17,7 @@ export interface CurriculumChunk {
   text: string;
   /** Gemini gemini-embedding-001 vector — 3072 dimensions. */
   embedding: number[];
-  /** Subject area: math or reading. Used as a pre-filter before similarity ranking. */
+  /** Subject area: math, reading, or science. Used as a pre-filter before similarity ranking. */
   subject: Subject;
   /** Grade level this content targets. */
   gradeBand: GradeBand;

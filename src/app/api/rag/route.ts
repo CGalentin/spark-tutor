@@ -63,11 +63,11 @@ export async function POST(request: NextRequest): Promise<Response> {
     );
   }
 
-  if (subject !== 'math' && subject !== 'reading') {
+  if (subject !== 'math' && subject !== 'reading' && subject !== 'science') {
     return Response.json(
       {
         success: false,
-        error: 'Field "subject" must be "math" or "reading".',
+        error: 'Field "subject" must be "math", "reading", or "science".',
       } satisfies ApiResult<never>,
       { status: 400 },
     );

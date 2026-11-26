@@ -49,10 +49,18 @@ export function buildSystemPrompt({
     );
   }
 
-  const subjectFocus =
-    subject === 'math'
-      ? 'This session is focused on Math — counting, number recognition, patterns, shapes, basic addition and subtraction.'
-      : 'This session is focused on Reading/ELA — phonics, letter sounds, sight words, rhyming, simple comprehension.';
+  // Layer 3 — keep the mascot on the chosen subject for this session
+  let subjectFocus: string;
+  if (subject === 'math') {
+    subjectFocus =
+      'This session is focused on Math — counting, number recognition, patterns, shapes, basic addition and subtraction.';
+  } else if (subject === 'reading') {
+    subjectFocus =
+      'This session is focused on Reading/ELA — phonics, letter sounds, sight words, rhyming, simple comprehension.';
+  } else {
+    subjectFocus =
+      'This session is focused on Science — living things, weather, the body, animals, plants, and earth and sky. Relate ideas to the natural world at a Kindergarten through Grade 3 level. Use everyday examples a child can see or imagine.';
+  }
 
   const layers: string[] = [
     BASE_TUTOR_RULES,

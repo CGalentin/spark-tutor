@@ -270,6 +270,10 @@ export interface ApproveTopicResponse {
   approved: true;
   /** The topic that is now current on the learning path. */
   newTopic: string;
+  /** True when the approved topic belongs to a different grade than currentGrade. */
+  gradeChanged: boolean;
+  /** The new tutoring grade when gradeChanged is true. */
+  newGrade?: GradeBand;
 }
 
 /** Request body sent to POST /api/learning-path/reject. Parent dashboard only. */

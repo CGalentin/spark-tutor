@@ -95,7 +95,7 @@ src/lib/gemini/suggestNextTopic.ts ← suggestNextTopic(subject, grade, complete
 # Claude
 src/lib/claude/client.ts          ← Anthropic SDK singleton
 src/lib/claude/adaptDifficulty.ts   ← getDifficultyHint() from the last two scores on the current topic
-src/lib/claude/buildSystemPrompt.ts ← 7-layer system prompt composer (child chat; Layer 5 = learning path + difficulty line)
+src/lib/claude/buildSystemPrompt.ts ← 7-layer system prompt composer (child chat; Layer 3 = math/reading/science; Layer 5 = learning path + difficulty line)
 src/lib/claude/buildSummaryPrompt.ts ← transcript plus session evaluations for the parent summary
 
 # API Routes
@@ -107,7 +107,7 @@ src/app/api/mcp/reading-quiz/verify/route.ts ← checks one choice; praise or hi
 src/app/api/mcp/spelling/route.ts      ← MCP tool: clues, letter counts, and hints; spellings saved server-side only
 src/app/api/mcp/spelling/verify/route.ts ← checks one attempt; praise or hint; never returns the spelling
 src/app/api/evaluate/route.ts          ← Gemini Flash mastery score; saves evaluations[] + learning path; suggestNextTopic when mastered
-src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved
+src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved; promotes currentGrade when topic crosses grade
 src/app/api/learning-path/reject/route.ts  ← parent clears suggestedNextTopic; currentTopic unchanged
 src/app/api/session/start/route.ts     ← reads or creates learning path first; teaches currentTopic while a suggestion waits; saves topic, grade, difficultyHint on the session; returns sessionId + learningPath summary
 src/app/api/session/star/route.ts      ← increments starsEarned in Firestore
@@ -116,8 +116,8 @@ src/app/api/summary/route.ts           ← sends transcript and session evaluati
 
 # Types
 src/types/index.ts                ← central re-export for all shared types
-src/types/session.ts              ← Subject, Message, Session, SessionSummary
-src/types/rag.ts                  ← CurriculumChunk, RankedChunk, GradeBand ('K'|'1'|'K-1' — RAG chunk metadata)
+src/types/session.ts              ← Subject ('math'|'reading'|'science'), Message, Session, SessionSummary
+src/types/rag.ts                  ← CurriculumChunk, RankedChunk, GradeBand ('K'|'1'|'2'|'3'|'K-1' — RAG chunk metadata)
 src/types/learningPath.ts         ← TopicMastery, LearningPath, EvaluationResult, LearningPathContext, MASTERED_SCORE (90)
 src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade), SessionStartRequest/Response
                                      (session start returns currentTopic, currentGrade, suggestedNextTopic),
@@ -136,7 +136,7 @@ src/constants/characters.ts       ← all 6 Spark Squad character configs
 src/constants/prompts.ts          ← BASE_TUTOR_RULES, SUMMARY_SYSTEM_PROMPT
 src/constants/gradeBands.ts       ← tutoring GradeBand 'K'|'1'|'2'|'3' + GRADE_BAND_CONFIGS
 src/constants/gradeBandPrompts.ts ← GRADE_BAND_PROMPT strings (Layer 4)
-src/constants/topicMap.ts         ← TOPIC_MAP + getTopics() (math/reading K–3; science placeholder)
+src/constants/topicMap.ts         ← TOPIC_MAP + getTopics() (math/reading/science K–3; science has real topics)
 src/constants/subjects.ts         ← SUBJECTS, MAX_SESSION_STARS (legacy GRADE_BANDS still K|1 for RAG-era constants)
 src/store/useChildStore.ts        ← character selection state
 src/store/useSessionStore.ts      ← active session state (sessionId, subject, currentTopic, currentGrade, stars, messageCount, topicMessageCount)
@@ -156,6 +156,7 @@ src/components/child/EndSessionButton.tsx        ← "All Done!" CTA
 src/components/child/WellDoneScreen.tsx          ← post-session celebration screen
 src/components/child/AnimatedAvatar.tsx          ← SVG avatar wrapper with idle/thinking/celebrating states
 src/components/child/ActivityButtons.tsx         ← math/reading/spelling shortcuts above ChatInput; same handleSend path
+src/components/child/GradeSubjectBadge.tsx       ← read-only "Math · Kindergarten" under mascot; from useSessionStore
 src/components/child/avatars/                    ← 8 SVG avatar components + index.ts with getAvatarComponent()
 src/components/ui/                               ← Shadcn components (do not edit)
 
@@ -163,6 +164,7 @@ src/components/ui/                               ← Shadcn components (do not e
 src/lib/mcp/mathProblem.ts          ← generateMathProblem() + detectsProblemRequest() (server-side, no HTTP)
 src/lib/mcp/detectReadingTools.ts   ← detectsReadingQuizRequest() + detectsSpellingRequest() (phrase checks only)
 src/lib/mcp/topicBoundary.ts        ← detectTopicBoundary() + TOPIC_BLOCK_SIZE=6 (client-safe; chat calls this after each mascot reply)
+src/lib/mcp/getTopicGrade.ts        ← getTopicGrade(subject, topic) → tutoring GradeBand | null (TOPIC_MAP lookup for approve grade promotion)
 
 # Parent UI components
 src/components/parent/DashboardHeader.tsx  ← welcome message + Start Session CTA
@@ -178,7 +180,7 @@ src/components/ui/collapsible.tsx ← Shadcn collapsible (Base UI). Do not hand-
 # Scripts (ts-node, not bundled)
 tsconfig.scripts.json             ← CommonJS tsconfig for ts-node scripts
 scripts/rag/chunkDocument.ts      ← PDF → overlapping text chunks
-scripts/rag/ingestDocuments.ts    ← full ingestion pipeline (chunk → embed → Firestore)
+scripts/rag/ingestDocuments.ts    ← full ingestion pipeline (chunk → embed → Firestore); math|reading|science; science --grade K|1|2|3
 scripts/rag/testEmbed.ts          ← smoke test for Gemini embedding
 scripts/rag/testRetrieval.ts      ← RAG quality test (10 questions, pass ≥ 8/10)
 scripts/gemini/testEvaluate.ts    ← smoke test for evaluateMastery (Gemini Flash JSON)

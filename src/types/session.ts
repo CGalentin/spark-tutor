@@ -4,8 +4,11 @@
 import type { GradeBand } from '@/constants/gradeBands';
 import type { DifficultyHint, EvaluationResult } from './learningPath';
 
-/** The two subjects available in Spark Tutor. */
-export type Subject = 'math' | 'reading';
+/**
+ * Subjects Spark Tutor can tag on sessions and RAG chunks.
+ * Science is in the type for RAG ingest; the child subject button comes in a later PR.
+ */
+export type Subject = 'math' | 'reading' | 'science';
 
 /** Who sent a message — the child or the mascot. */
 export type MessageRole = 'child' | 'mascot';

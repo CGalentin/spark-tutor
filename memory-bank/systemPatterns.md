@@ -45,7 +45,7 @@ Every Claude chat call builds the system prompt from independent layers (learnin
 ```
 Layer 1: BASE_TUTOR_RULES    — never changes; enforces safety + Socratic method
 Layer 2: CHARACTER_VOICE     — loaded from constants/characters.ts by selected character id
-Layer 3: SUBJECT_CONTEXT     — which subject (math vs reading) this session covers
+Layer 3: SUBJECT_CONTEXT     — which subject (math / reading / science) this session covers
 Layer 4: GRADE_BAND          — GRADE_BAND_PROMPT[K|1|2|3]; defaults to K if omitted
 Layer 5: LEARNING_PATH       — current topic + mastered topics + difficulty hint (omitted if no path)
 Layer 6: RAG_CONTEXT         — top 3 curriculum chunks via in-memory cosine similarity on Firestore
@@ -67,9 +67,9 @@ Offline (ingestion scripts — run once, not in the app):
 Online (per child message in /api/chat):
   child message → embedText() → queryByEmbedding(subject, top 3) → inject into Layer 6
 ```
-Corpus: 202 math chunks + 334 reading chunks = 536 total in `curriculum_chunks` Firestore collection.
+Corpus (after PR 3-16): 264 math + 3543 reading + 2763 science = **6570** total in `curriculum_chunks` (was 3807 before Science). Science K–3 ingested; K and 1 share `rag-sources/science/k-1/` with `gradeBand` `K` or `1`. API session flow accepts science (PR 3-17); child subject picker includes Science (PR 3-18).
 Cosine similarity is computed in-memory (all subject-filtered chunks fetched, ranked, top-3 returned).
-Why not Firebase Vector Search extension? Corpus < 1 000 chunks; no index config needed; upgrade later if needed.
+Why not Firebase Vector Search extension? Started under 1 000 chunks; still workable at ~6.5k — upgrade later if query latency grows.
 
 ### 3. Dual-LLM Pattern
 - **Claude** → all conversation generation (chat + session summaries)
@@ -113,12 +113,13 @@ The reading quiz generator is a separate route, `POST /api/mcp/reading-quiz`:
   - Reading quiz only when the subject is reading. Phrases include quiz, test me, and comprehension
   - Spelling in any subject. Phrases include spell and spelling
   - Math "give me a problem" still uses the direct generator, not an HTTP route
-  - Science is not a subject yet, so chat does not look for it
+  - Science is a child subject (PR 3-18); reading-quiz trigger is still reading-only until a later tweak
   - The prompt gets the passage and choices, or the clues and letter counts. The reply is character voice, not raw JSON
+- Child chat header shows a read-only grade/subject badge (`GradeSubjectBadge`) under the mascot: e.g. "Math · Kindergarten". It reads `subject` + `currentGrade` from `useSessionStore` and is not a picker.
 - Child UI activity buttons (`ActivityButtons` above `ChatInput`) send those same phrases through the existing chat send path:
   - Math: "Practice Problem 🔢" → `practice problem`
   - Reading: "Reading Quiz 📖" → `give me a quiz`
-  - Math and reading: "Spelling Practice ✏️" → `practice spelling`
+  - Math, reading, and science: "Spelling Practice ✏️" → `practice spelling`
   - All three hide while the mascot is responding (`isChatLoading`)
 - Client security rules deny all reads and writes on `quiz_sessions`
 
@@ -131,7 +132,7 @@ Topic boundary detection (`src/lib/mcp/topicBoundary.ts`) is a separate client-s
 ```
 users/{parentUID}/
   sessions/{sessionID}/
-    subject: 'math' | 'reading'
+    subject: 'math' | 'reading' | 'science'  ← science typed for RAG; UI button is PR 3-18
     characterType: string
     characterName: string        ← fictional name chosen by child
     startedAt: Timestamp
@@ -172,7 +173,7 @@ The quiz answer note and the spelling note are the exception: they are server-on
 
 **Two different `GradeBand` types (do not mix them):**
 - Tutoring: `src/constants/gradeBands.ts` — `'K' | '1' | '2' | '3'`
-- RAG chunks: `src/types/rag.ts` — `'K' | '1' | 'K-1'` (curriculum metadata)
+- RAG chunks: `src/types/rag.ts` — `'K' | '1' | '2' | '3' | 'K-1'` (curriculum metadata)
 
 `@/types` currently re-exports the RAG `GradeBand`. Import the tutoring one from `@/constants`.
 
@@ -232,7 +233,7 @@ Parent confirms (dashboard card, no child UI):
     → currentTopic = approvedTopic, parentApproved true, parentApprovedAt now
     → suggestedNextTopic null
     → previous topic appended to topicsCompleted (skipped if already listed, or if it is the same topic)
-    → currentGrade is not changed
+    → getTopicGrade(subject, approvedTopic): if that grade differs from currentGrade, update currentGrade in the same write (same-grade / unknown topic → leave grade alone)
   → POST /api/learning-path/reject { subject }
     → suggestedNextTopic null only; currentTopic stays
 
@@ -271,10 +272,10 @@ Parent opens dashboard:
 ### 11. Parent Topic Approval
 The evaluator never changes `currentTopic`. It only writes `suggestedNextTopic` and sets `parentApproved` to false. The parent decides:
 
-- **Approve** (`POST /api/learning-path/approve`): body `{ subject, approvedTopic }`. Sets `currentTopic` to that topic, `parentApproved` true, `parentApprovedAt` to now, `suggestedNextTopic` null, and appends the topic being left onto `topicsCompleted[]`.
+- **Approve** (`POST /api/learning-path/approve`): body `{ subject, approvedTopic }`. Sets `currentTopic` to that topic, `parentApproved` true, `parentApprovedAt` to now, `suggestedNextTopic` null, and appends the topic being left onto `topicsCompleted[]`. `getTopicGrade` (`src/lib/mcp/getTopicGrade.ts`) looks up the topic in TOPIC_MAP; if its grade differs from `currentGrade`, the same write also sets `currentGrade`. Same-grade topics (e.g. Shapes while on K) and unknown topics leave the grade alone. Response includes `gradeChanged` and optional `newGrade`.
 - **Reject** (`POST /api/learning-path/reject`): body `{ subject }`. Sets `suggestedNextTopic` to null. Does not change `currentTopic`, `currentGrade`, `parentApproved`, or `topicsCompleted`.
 
-Both routes verify the Firebase ID token and use the Admin learning-path helpers. Responses use `ApiResult`: `{ approved: true, newTopic }` or `{ rejected: true }`. A missing learning path returns 404. `currentGrade` stays as stored even when the approved topic belongs to the next grade.
+Both routes verify the Firebase ID token and use the Admin learning-path helpers. Responses use `ApiResult`: `{ approved: true, newTopic, gradeChanged, newGrade? }` or `{ rejected: true }`. A missing learning path returns 404.
 
 The parent dashboard calls these from `TopicSuggestionCard` through `useLearningPath`. The hook uses the client listener `subscribeToLearningPath`. It does not import `learningPath.ts`. The evaluator's short reason is not stored on the learning path. The card finds it on the newest session evaluation whose topic is the current topic and whose `suggestedNext` is the suggestion. If that note is missing, the card says the evaluator did not leave one.
 

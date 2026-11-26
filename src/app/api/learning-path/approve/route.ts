@@ -1,14 +1,16 @@
 // POST /api/learning-path/approve — Parent confirms the next topic.
 // The evaluator may suggest a topic, but the child's current topic only changes here.
 // The child chat never calls this. The parent dashboard will (Sprint 4).
+// When the approved topic belongs to a different grade, currentGrade is updated too.
 //
 // Request body: { subject, approvedTopic }
-// Response:     { success: true, data: { approved: true, newTopic } }
+// Response:     { success: true, data: { approved: true, newTopic, gradeChanged, newGrade? } }
 
 import { type NextRequest } from 'next/server';
 import { Timestamp as AdminTimestamp } from 'firebase-admin/firestore';
 import { verifyAuthToken } from '@/lib/firebase/admin';
 import { getLearningPath, updateLearningPath } from '@/lib/firebase/learningPath';
+import { getTopicGrade } from '@/lib/mcp/getTopicGrade';
 import { approveRatelimit } from '@/lib/upstash/ratelimit';
 import type {
   ApiResult,
@@ -20,7 +22,7 @@ import type {
 
 /** True when the value is a tutoring subject we store a learning path for. */
 function isLearningSubject(value: unknown): value is Subject {
-  return value === 'math' || value === 'reading';
+  return value === 'math' || value === 'reading' || value === 'science';
 }
 
 export async function POST(request: NextRequest): Promise<Response> {
@@ -70,7 +72,10 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   if (!isLearningSubject(subject)) {
     return Response.json(
-      { success: false, error: 'subject must be "math" or "reading".' } satisfies ApiResult<never>,
+      {
+        success: false,
+        error: 'subject must be "math", "reading", or "science".',
+      } satisfies ApiResult<never>,
       { status: 400 },
     );
   }
@@ -113,15 +118,32 @@ export async function POST(request: NextRequest): Promise<Response> {
       ? [...path.topicsCompleted, previousTopic]
       : path.topicsCompleted;
 
-  // ── 5. Move the path onto the approved topic ─────────────────────────────
-  try {
-    await updateLearningPath(parentUID, subject, {
-      currentTopic: nextTopic,
-      parentApproved: true,
-      parentApprovedAt: AdminTimestamp.now() as unknown as LearningPath['parentApprovedAt'],
-      suggestedNextTopic: null,
-      topicsCompleted,
+  // ── 5. Move the path onto the approved topic (and grade if it crosses) ───
+  // Same-grade topics (e.g. Shapes while still on K) leave currentGrade alone.
+  // Unknown topics return null from getTopicGrade — also leave grade alone.
+  const topicGrade = getTopicGrade(subject, nextTopic);
+  const gradeChanged = topicGrade !== null && topicGrade !== path.currentGrade;
+
+  const pathUpdate: Parameters<typeof updateLearningPath>[2] = {
+    currentTopic: nextTopic,
+    parentApproved: true,
+    parentApprovedAt: AdminTimestamp.now() as unknown as LearningPath['parentApprovedAt'],
+    suggestedNextTopic: null,
+    topicsCompleted,
+  };
+
+  if (gradeChanged && topicGrade !== null) {
+    pathUpdate.currentGrade = topicGrade;
+    console.info('Grade promoted:', {
+      from: path.currentGrade,
+      to: topicGrade,
+      subject,
+      topic: nextTopic,
     });
+  }
+
+  try {
+    await updateLearningPath(parentUID, subject, pathUpdate);
   } catch {
     return Response.json(
       { success: false, error: 'Failed to approve the next topic.' } satisfies ApiResult<never>,
@@ -132,6 +154,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   const responseData: ApproveTopicResponse = {
     approved: true,
     newTopic: nextTopic,
+    gradeChanged,
+    ...(gradeChanged && topicGrade !== null ? { newGrade: topicGrade } : {}),
   };
 
   return Response.json({

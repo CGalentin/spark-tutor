@@ -15,6 +15,7 @@ import { getTopics } from '@/constants';
 import { getCharacterById } from '@/constants/characters';
 import { detectTopicBoundary } from '@/lib/mcp/topicBoundary';
 import { MascotAvatar } from '@/components/child/MascotAvatar';
+import { GradeSubjectBadge } from '@/components/child/GradeSubjectBadge';
 import { ChatMessageList } from '@/components/child/ChatMessageList';
 import { ChatInput } from '@/components/child/ChatInput';
 import { ActivityButtons } from '@/components/child/ActivityButtons';
@@ -377,10 +378,13 @@ export default function ChatPage() {
             ))}
           </div>
         )}
+
+        {/* Read-only grade + subject — below avatar, above the message list */}
+        <GradeSubjectBadge />
       </header>
 
       {subject === null ? (
-        /* Subject picker — shown until the child chooses Math or Reading */
+        /* Subject picker — shown until the child chooses Math, Reading, or Science */
         <SubjectSelector mascotName={mascotName} onSelect={handleSubjectSelect} />
       ) : (
         <>

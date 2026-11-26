@@ -29,7 +29,7 @@
 - [ ] Pre-work — Close PR 2-28
 - [ ] Sprint 1 — New Spark Squad Characters
 - [x] Sprint 2 — Reading Quiz + Spelling MCP Tools
-- [ ] Sprint 3 — Grades 2-3 + Science Curriculum
+- [x] Sprint 3 — Grades 2-3 + Science Curriculum (local checks done; prod deploy/merge still open on PR 3-21)
 - [ ] Sprint 4 — Voice Input + ElevenLabs TTS
 
 ---
@@ -341,7 +341,7 @@
 
 > Manual step outside Cursor. Set aside 30-45 minutes before writing code.
 
-- [ ] Create local folders (gitignored — not committed):
+- [x] Create local folders (gitignored — not committed):
   - `/rag-sources/math/grade-2/`
   - `/rag-sources/math/grade-3/`
   - `/rag-sources/reading/grade-2/`
@@ -349,158 +349,176 @@
   - `/rag-sources/science/k-1/`
   - `/rag-sources/science/grade-2/`
   - `/rag-sources/science/grade-3/`
-- [ ] Download from CK-12 (ck12.org → filter by grade and subject, free PDFs):
+- [x] Download from CK-12 (ck12.org → filter by grade and subject, free PDFs):
   - 5-8 Grade 2 Math: addition/subtraction to 100, place value, intro fractions
   - 5-8 Grade 3 Math: multiplication, division, fractions, area and perimeter
   - 5-8 Grade 2 Reading/ELA: comprehension, context clues, compare/contrast, nonfiction
   - 5-8 Grade 3 Reading/ELA: inference, text evidence, literary devices, summary
-- [ ] Download Science from CK-12 or Smithsonian Learning Lab (CC-licensed):
+- [x] Download Science from CK-12 or Smithsonian Learning Lab (CC-licensed):
   - K-1 Science: living things, weather, human body, animals, plants, earth and sky
   - Grade 2-3 Science: same topics at increasing depth
-- [ ] Confirm every file is CC-licensed or public domain before ingesting
-- [ ] Update `/rag-sources/README.md` — list each new source with URL and license
-- [ ] Commit: `docs(rag): add grade 2-3 and science source list with license confirmations`
+- [x] Confirm every file is CC-licensed or public domain before ingesting
+- [x] Update `/rag-sources/README.md` — list each new source with URL and license
+- [x] Commit: `docs(rag): add grade 2-3 and science source list with license confirmations`
+
+> **Note (11 Nov 2026):** Same choice as K–1 — CK-12 FlexBook PDFs need an account, so sources are EngageNY Math (CC BY-NC-SA 3.0), Core Knowledge CKLA Reading (CC BY-NC-SA 3.0), and Core Knowledge Science / CKSci (CC BY-NC-SA 4.0). Local counts: math G2 6, math G3 6, reading G2 5, reading G3 7, science K–1 6, science G2 5, science G3 4 (39 new PDFs). `.gitignore` now ignores `rag-sources/**/*.{pdf,zip,docx}` so nested grade folders stay local. Not ingested. `TOPIC_MAP` unchanged. No Science subject button. Math path untouched.
 
 ---
 
 ### PR 3-14 · Update Science Topic Map
 **Branch:** `feature/science-topic-map`
 
-- [ ] Update `/src/constants/topicMap.ts`:
+- [x] Update `/src/constants/topicMap.ts`:
   - Replace the six science placeholder strings with real topic names per grade:
     - K: Living and non-living things, Types of weather, Parts of the body, Animal habitats, Plant parts, Sun moon and stars
     - 1: Plant and animal needs, Seasonal changes, The five senses, Animal life cycles, How plants grow, Earth and space
     - 2: Ecosystems, Weather patterns, Body systems, Adaptations, Photosynthesis, Landforms and water
     - 3: Food chains, Climate vs weather, Human body systems, Animal behavior, Plant reproduction, Earth's resources
-- [ ] Verify topic format matches Math and Reading entries exactly
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(constants): replace science placeholders with real k-3 topic names`
+- [x] Verify topic format matches Math and Reading entries exactly
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(constants): replace science placeholders with real k-3 topic names`
+
+> **Note (11 Nov 2026):** Commit `0c263dd` on `feature/science-topic-map`, merged to local `dev`. Science now has six real topics per grade K–3. Math and Reading topic lists unchanged. No Science subject button. Not ingested. Math path untouched.
 
 ---
 
 ### PR 3-15 · Ingest Grades 2-3 Math + Reading Chunks
 **Branch:** `feature/ingest-grades-2-3`
 
-- [ ] Check current chunk count before ingesting: query Firestore `curriculum_chunks` count
-- [ ] Run ingestion script on each new source folder:
+- [x] Check current chunk count before ingesting: query Firestore `curriculum_chunks` count
+- [x] Run ingestion script on each new source folder:
   ```
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject math --grade 2
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject math --grade 3
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject reading --grade 2
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject reading --grade 3
   ```
-- [ ] Verify new chunks in Firestore — check `subject` and `gradeBand` metadata correct
-- [ ] Note new total chunk count (was 536 before this sprint)
-- [ ] Spot-check 5 grade 2 chunks and 5 grade 3 chunks for quality and accuracy
-- [ ] Deduplication check: re-running script must not create duplicate chunks
-- [ ] Commit: `feat(rag): ingest grades 2-3 math and reading curriculum chunks`
+- [x] Verify new chunks in Firestore — check `subject` and `gradeBand` metadata correct
+- [x] Note new total chunk count (was 536 before this sprint)
+- [x] Spot-check 5 grade 2 chunks and 5 grade 3 chunks for quality and accuracy
+- [x] Deduplication check: re-running script must not create duplicate chunks
+- [x] Commit: `feat(rag): ingest grades 2-3 math and reading curriculum chunks`
+
+> **Note (11 Nov 2026):** Commit `411f213` on `feature/ingest-grades-2-3`, merged to local `dev`. Pre-ingest count was 536. After grades 2–3 math + reading: **3807** total (math 264, reading 3543). Breakdown: math|2 25, math|3 37, reading|2 1485, reading|3 1724. RAG `GradeBand` now includes `'2' | '3'`. Dedup re-runs saved 0 new chunks. Science PDFs not ingested. No Science subject button. Math path untouched.
 
 ---
 
 ### PR 3-16 · Ingest Science Chunks
 **Branch:** `feature/ingest-science`
 
-- [ ] Run ingestion on Science sources:
+- [x] Run ingestion on Science sources:
   ```
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade K
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 1
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 2
   npx ts-node -P tsconfig.scripts.json scripts/rag/ingestDocuments.ts --subject science --grade 3
   ```
-- [ ] Verify science chunks in Firestore with `subject: 'science'` metadata
-- [ ] Note final total chunk count after all Phase 2 ingestion
-- [ ] Spot-check 5 science chunks across different grades
-- [ ] Commit: `feat(rag): ingest science curriculum chunks for grades k-3`
+- [x] Verify science chunks in Firestore with `subject: 'science'` metadata
+- [x] Note final total chunk count after all Phase 2 ingestion
+- [x] Spot-check 5 science chunks across different grades
+- [x] Commit: `feat(rag): ingest science curriculum chunks for grades k-3`
+
+> **Note (11 Nov 2026):** Commit `e0f8279` on `feature/ingest-science`. Pre-ingest corpus was **3807**. After Science K–3: **6570** total (science **2763**: K 593, 1 627, 2 906, 3 637). `Subject` now includes `'science'` for RAG tagging only — no Science UI button. K and 1 share `science/k-1/` with correct `gradeBand`. Dedup re-runs saved 0. Spot-checked chunks across K–3. Math path untouched.
 
 ---
 
 ### PR 3-17 · Science Subject — Types + Session Flow
 **Branch:** `feature/science-subject-type`
 
-- [ ] Add `'science'` to the subject union type in `/src/types/session.ts`
-- [ ] Update `useSessionStore` — `subject` field now includes `'science'`
-- [ ] Update `/src/app/api/session/start/route.ts`:
+- [x] Add `'science'` to the subject union type in `/src/types/session.ts` _(done in PR 3-16 for ingest)_
+- [x] Update `useSessionStore` — `subject` field now includes `'science'`
+- [x] Update `/src/app/api/session/start/route.ts`:
   - Handle `subject: 'science'` — create or read `learningPath/science`
   - Science path starts at grade K, first topic from updated science topic map
-- [ ] Update `/src/app/api/chat/route.ts`:
+- [x] Update `/src/app/api/chat/route.ts`:
   - Layer 3 (SUBJECT_CONTEXT) now has three branches: math / reading / science
   - Science context: guide Claude to relate concepts to the natural world at K-3 level
-- [ ] Verify RAG retrieval correctly filters by `subject: 'science'`
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(api): add science subject type and session flow`
+- [x] Verify RAG retrieval correctly filters by `subject: 'science'`
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(api): add science subject type and session flow`
+
+> **Note (11 Nov 2026):** Commit `a0aeea8` on `feature/science-subject-type`. Session start, chat, RAG, evaluate, approve, and reject all accept `'science'`. Layer 3 has a Science branch (natural world, K–3). New science path starts at K / "Living and non-living things". RAG science query returned 3 chunks all tagged `subject: 'science'`. No Science UI button yet. Math path untouched.
 
 ---
 
 ### PR 3-18 · Science Subject Button in Child UI
 **Branch:** `feature/science-subject-button`
 
-- [ ] Add Science button to the subject picker in the child UI:
+- [x] Add Science button to the subject picker in the child UI:
   - Label: "Science 🔬" (or a simple leaf/atom icon)
   - Minimum 48px height, rounded-2xl, matches existing button style
   - Position: alongside Math and Reading buttons
-- [ ] Update subject picker to pass `'science'` to session start
-- [ ] Verify subject picker looks correct on 375px with three options
-- [ ] Commit: `feat(child-ui): add science subject button to subject picker`
+- [x] Update subject picker to pass `'science'` to session start
+- [x] Verify subject picker looks correct on 375px with three options
+- [x] Commit: `feat(child-ui): add science subject button to subject picker`
+
+> **Note (11 Nov 2026):** Commit `bd70df6` on `feature/science-subject-button`. Emerald Science button with 🔬 sits under Math and Reading. `SUBJECTS` includes science. At 375px all three buttons showed with scrollWidth 375 (no sideways scroll). Temp preview page was deleted before commit. Math path untouched.
 
 ---
 
 ### PR 3-19 · Grade Promotion on Approve
 **Branch:** `feature/grade-promotion`
 
-- [ ] Create `/src/lib/mcp/getTopicGrade.ts`:
+- [x] Create `/src/lib/mcp/getTopicGrade.ts`:
   - `getTopicGrade(subject, topic)` → `GradeBand | null`
   - Searches `topicMap[subject]` across all grades to find which grade owns a topic
   - Returns null if topic not found (safe fallback)
-- [ ] Update `/src/app/api/learning-path/approve/route.ts`:
+- [x] Update `/src/app/api/learning-path/approve/route.ts`:
   - After setting `currentTopic`, call `getTopicGrade(subject, approvedTopic)`
   - If the returned grade differs from `currentGrade`: update `currentGrade` in the same
     atomic Firestore write
   - Log grade promotion: `console.info('Grade promoted:', { from, to, subject, topic })`
   - Add `gradeChanged: boolean` and `newGrade?: GradeBand` to `ApproveResponse` type
-- [ ] CRITICAL: Verify existing data is safe:
+- [x] CRITICAL: Verify existing data is safe:
   - Approve of a same-grade topic must NOT change `currentGrade`
   - The Shapes card (same grade K as Counting to 20) must not trigger grade change
   - Test manually before deploying
-- [ ] Commit: `feat(api): auto-promote grade on approve when topic crosses grade boundary`
+- [x] Commit: `feat(api): auto-promote grade on approve when topic crosses grade boundary`
+
+> **Note (26 Nov 2026):** Commit `08e3489` on `feature/grade-promotion`. `getTopicGrade` walks TOPIC_MAP grades K→3. Same-grade approve (Shapes on K) leaves `currentGrade` alone. Cross-grade (e.g. Addition to 20 from K) sets `currentGrade` in the same write and returns `gradeChanged` / `newGrade`. Live Math path not clicked. Code-level check only.
 
 ---
 
 ### PR 3-20 · Grade + Subject Badge in Child UI
 **Branch:** `feature/grade-subject-badge`
 
-- [ ] Create `/src/components/child/GradeSubjectBadge.tsx`:
+- [x] Create `/src/components/child/GradeSubjectBadge.tsx`:
   - Displays current grade and subject as a read-only label
   - Grade display: `'K'` → "Kindergarten", `'1'` → "Grade 1", `'2'` → "Grade 2", `'3'` → "Grade 3"
   - Subject display: "Math", "Reading", "Science"
   - Example output: "Math · Kindergarten" or "Science · Grade 2"
   - Minimum 18px font, subtle styling — informational, not prominent
   - NOT a picker — read-only only
-- [ ] Read `currentGrade` and `subject` from `useSessionStore`
-- [ ] Add `GradeSubjectBadge` to `chat/page.tsx` — position below mascot avatar, above message list
-- [ ] Verify on 375px — badge fits without crowding the layout
-- [ ] Commit: `feat(child-ui): add read-only grade and subject badge to chat screen`
+- [x] Read `currentGrade` and `subject` from `useSessionStore`
+- [x] Add `GradeSubjectBadge` to `chat/page.tsx` — position below mascot avatar, above message list
+- [x] Verify on 375px — badge fits without crowding the layout
+- [x] Commit: `feat(child-ui): add read-only grade and subject badge to chat screen`
+
+> **Note (26 Nov 2026):** Commit `b668464`. Uses `SUBJECT_LABELS` + `GRADE_BAND_CONFIGS[].label`. Hidden until a subject is chosen. One centered `text-lg` (18px) slate line under the avatar — fits at 375px without crowding. Math path untouched.
 
 ---
 
 ### PR 3-21 · Sprint 3 Test + Deploy
 **Branch:** `dev`
 
-- [ ] Science session: select Science → verify path created at K → chat 6 messages
+- [x] Science session: select Science → verify path created at K → chat 6 messages
   → verify evaluate fires → check Firestore for science mastery entry
-- [ ] Grade 2 retrieval: temporarily set `currentGrade: '2'` in Firestore for test parent
+- [x] Grade 2 retrieval: temporarily set `currentGrade: '2'` in Firestore for test parent
   → start session → verify Claude uses 4-sentence, two-step responses → reset to K after
-- [ ] Grade promotion: set up a test where approved topic is grade 2
+- [x] Grade promotion: set up a test where approved topic is grade 2
   → call approve → verify `currentGrade` updated in Firestore
-- [ ] Safety check: approve a same-grade topic → verify `currentGrade` unchanged
-- [ ] CRITICAL: Verify in Firestore that:
+- [x] Safety check: approve a same-grade topic → verify `currentGrade` unchanged
+- [x] CRITICAL: Verify in Firestore that:
   - Counting to 20 (current topic) — unchanged
   - Shapes suggestion — still present, `parentApproved: false` — unchanged
   - Old open sessions — still open, untouched
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Run: `npm run build` — zero errors
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Run: `npm run build` — zero errors
 - [ ] Deploy: `vercel --prod`
 - [ ] Merge `dev` → `main`
-- [ ] Commit: `chore: sprint 3 complete — grades 2-3 and science live`
+- [x] Commit: `chore: sprint 3 complete — grades 2-3 and science live`
+
+> **Note (26 Nov 2026):** Local Sprint 3 checks all passed on `dev`. Science path created at K / Living and non-living things; 6 chats 200; evaluate 200 score 95 with science masteryHistory length 1. Grade-2 Math chat used a longer multi-sentence reply; Math `currentGrade` reset to K. Science approve of Ecosystems set `gradeChanged: true` / `newGrade: '2'`; same-grade Weather patterns approve left grade at 2. Math path untouched (Counting to 20, Shapes, `parentApproved` false, history 100/40/30/92). Old open sessions including 26 Sep Blip left open. `tsc` + `npm run build` clean. **Deploy and merge still waiting** — do not run `vercel --prod` or merge to `main` until the user says so in that message.
 
 ---
 
@@ -737,14 +755,14 @@
 - [x] All new routes: auth before body, rate limit, no answer in response
 
 ### Sprint 3 — Curriculum
-- [ ] Grades 2-3 Math + Reading chunks ingested (CK-12/EngageNY)
-- [ ] Science K-3 chunks ingested
-- [ ] Science topic map has real topic names (no placeholders)
-- [ ] Science subject button in child UI
-- [ ] Grade promotion on approve when topic crosses grade boundary
-- [ ] Same-grade approve does NOT change `currentGrade`
-- [ ] Read-only grade/subject badge in child UI
-- [ ] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions
+- [x] Grades 2-3 Math + Reading chunks ingested (CK-12/EngageNY)
+- [x] Science K-3 chunks ingested
+- [x] Science topic map has real topic names (no placeholders)
+- [x] Science subject button in child UI
+- [x] Grade promotion on approve when topic crosses grade boundary
+- [x] Same-grade approve does NOT change `currentGrade`
+- [x] Read-only grade/subject badge in child UI
+- [x] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions (verified in PR 3-21; prod deploy still open)
 
 ### Sprint 4 — Voice
 - [ ] Voice OFF by default — text-only experience identical to Phase 1

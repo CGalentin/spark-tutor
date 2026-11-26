@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 2 is live.** https://spark-tutor-app.vercel.app has the reading quiz, spelling, chat triggers, and activity buttons. `origin/main` includes merge `cba97ab`. Stella's voice prompt stays. The name question still uses the emoji. Chat celebrate stays open. Next work is PR 3-13, downloading Grades 2–3 + Science source docs.
+**Sprint 3 local checks done.** 3-13–3-21 tests complete on local `dev`. Corpus **6570**. **Deploy + merge to `main` still open** on PR 3-21. Sprint 2 still live in production. After deploy/merge: Sprint 4 / PR 3-22.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -71,6 +71,20 @@
 | 3-11 | Activity Buttons in Child UI | `feature/mcp-activity-buttons` | ✅ Commit `8ec1c33`. Same send path as typed chat |
 | 3-12 | Sprint 2 Test + Deploy | `dev` | ✅ Live. Merge `cba97ab` on `main` |
 
+## Phase 2 Sprint 3 — PR Checklist
+
+| PR | Title | Branch | Status |
+|---|---|---|---|
+| 3-13 | Download + Organize New Source Documents | `feature/curriculum-sources-grades-2-3` | ✅ 39 local PDFs. README + gitignore on `dev`. Not ingested |
+| 3-14 | Update Science Topic Map | `feature/science-topic-map` | ✅ Commit `0c263dd`. Real K–3 science topics on `dev` |
+| 3-15 | Ingest Grades 2-3 Math + Reading Chunks | `feature/ingest-grades-2-3` | ✅ Commit `411f213`. Corpus 3807. On local `dev`. Push `origin/dev` when asked |
+| 3-16 | Ingest Science Chunks | `feature/ingest-science` | ✅ Commit `e0f8279`. Corpus 6570 (science 2763). Merge to local `dev` |
+| 3-17 | Science Subject — Types + Session Flow | `feature/science-subject-type` | ✅ Commit `a0aeea8`. Layer 3 + APIs accept science. Merge to local `dev` |
+| 3-18 | Science Subject Button in Child UI | `feature/science-subject-button` | ✅ Commit `bd70df6`. Math/Reading/Science picker. Merge to local `dev` |
+| 3-19 | Grade Promotion on Approve | `feature/grade-promotion` | ✅ Commit `08e3489`. Same-grade safe; cross-grade promotes |
+| 3-20 | Grade + Subject Badge in Child UI | `feature/grade-subject-badge` | ✅ Commit `b668464`. Read-only "Math · Kindergarten" under avatar |
+| 3-21 | Sprint 3 Test + Deploy | `dev` | ✅ Local checks done. Deploy + merge still open |
+
 ---
 
 ## v2 Sprint 1 — What Works / What's Left
@@ -115,18 +129,27 @@
 - Chat starts a reading quiz when the subject is reading and the child says quiz, test me, or comprehension. It starts spelling practice when the child says spell or spelling, in any subject. Math "give me a problem" still works. The reply is character voice, not raw JSON
 - Activity buttons above the chat input send those phrases the same way a typed message is sent. Math: Practice Problem + Spelling. Reading: Reading Quiz + Spelling. They hide while the mascot is responding
 - Sprint 2 local test: button + phrase triggers, wrong/right verify for quiz and spelling, no answer/spelling leaks, `tsc` and build clean
+- PR 3-13: local `rag-sources/` grade folders hold 39 new CC-licensed PDFs (EngageNY Math, CKLA Reading, CKSci Science). Listed in `rag-sources/README.md`. Not ingested
+- PR 3-14: `TOPIC_MAP` science entries are real K–3 topic names (six per grade). Math and Reading unchanged
+- PR 3-15: Grades 2–3 Math + Reading ingested. Total **3807** chunks (math 264 incl. G2 25 / G3 37; reading 3543 incl. G2 1485 / G3 1724). Dedup re-runs saved 0
+- PR 3-16: Science K–3 ingested. Total **6570** (science 2763: K 593, 1 627, 2 906, 3 637). `Subject` includes science for RAG. Dedup re-runs saved 0
+- PR 3-17: Science session flow — start/chat/RAG/evaluate/approve/reject accept science; Layer 3 Science branch; new path starts at K / Living and non-living things
+- PR 3-18: Child subject picker shows Math, Reading, and Science (emerald 🔬). Verified at 375px
+- PR 3-19: Approve promotes `currentGrade` when the approved topic is in a different TOPIC_MAP grade; same-grade (Shapes on K) does not promote. Response includes `gradeChanged` / `newGrade`
+- PR 3-20: Child chat header shows a read-only grade/subject badge (`GradeSubjectBadge`) from the session store — e.g. "Math · Kindergarten"
+- PR 3-21 local: Science K path + 6 chats + evaluate score 95 + mastery entry; grade-2 Math voice longer then reset to K; Science Ecosystems promote → grade 2; same-grade Weather patterns → grade unchanged; Math path + old opens untouched; `tsc` + build clean
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Phase 2 PR 3-13: download + organize Grades 2–3 and Science PDFs (manual, gitignored folders)
-- Sprint 3 curriculum expansion continues after the sources are ready
+- PR 3-21 finish: `vercel --prod` + merge `dev` → `main` (only when the user says to)
+- Sprint 4 / PR 3-22: ElevenLabs account + voice IDs on all 8 characters
 - Merge leftover docs notes only when the user asks
 
 **Live in production**
-- v2 phase 1 at https://spark-tutor-app.vercel.app: grade bands, evaluator, learning path, live mastery ring, suggestion card, session summaries with scores
-- RAG corpus is still the K-1 chunk set
+- v2 phase 1 / Sprint 2 at https://spark-tutor-app.vercel.app: grade bands, evaluator, learning path, live mastery ring, suggestion card, session summaries with scores, reading quiz + spelling
+- RAG corpus in Firestore includes K–3 Math + Reading + Science (6570). Sprint 3 UI/code (Science button, grade promotion, badge) is on local `dev` until deploy + merge
 
 ---
 

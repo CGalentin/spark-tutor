@@ -2,19 +2,21 @@
 
 import type { Subject } from '@/types';
 
-/** The two subjects available in Spark Tutor. */
-export const SUBJECTS: Subject[] = ['math', 'reading'];
+/** Subjects shown in the child subject picker. */
+export const SUBJECTS: Subject[] = ['math', 'reading', 'science'];
 
 /** Human-readable labels for each subject — used in the UI. */
 export const SUBJECT_LABELS: Record<Subject, string> = {
   math: 'Math',
   reading: 'Reading',
+  science: 'Science',
 };
 
 /** Emoji icons for each subject — used in child-facing UI. */
 export const SUBJECT_EMOJIS: Record<Subject, string> = {
   math: '🔢',
   reading: '📖',
+  science: '🔬',
 };
 
 /** The grade bands supported by Spark Tutor.
