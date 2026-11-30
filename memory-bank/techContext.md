@@ -34,6 +34,7 @@ ts-node                 ← run TypeScript scripts outside the Next.js bundler
 dotenv                  ← load .env.local in scripts
 husky@^9.1.7            ← pre-commit hook runner; "prepare": "husky" in scripts
 lint-staged@^16.4.0     ← runs formatters/linters only on staged files
+@types/web              ← browser Web Speech API typings helper (PR 3-26); hook still declares local SpeechRecognition shapes
 ```
 
 ## Environment Variables
@@ -152,6 +153,7 @@ src/hooks/useStars.ts             ← awardStar() — updates store + syncs to F
 src/hooks/useSessionHistory.ts    ← onSnapshot subscription to parent's session list
 src/hooks/useLiveSession.ts       ← newest session with no endedAt, plus the latest evaluation score
 src/hooks/useLearningPath.ts      ← one subject's learning path, plus approve and reject API calls
+src/hooks/useSpeechInput.ts       ← Web Speech API wrapper (en-US, 8s silence); not wired to chat UI until PR 3-27
 
 # Child UI components
 src/components/child/StarBurst.tsx               ← CSS keyframe pop animation overlay

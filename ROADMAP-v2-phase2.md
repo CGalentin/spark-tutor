@@ -629,8 +629,8 @@
 ### PR 3-26 · Web Speech API Input Hook
 **Branch:** `feature/web-speech-input`
 
-- [ ] Install types if needed: `npm install --save-dev @types/web`
-- [ ] Create `/src/hooks/useSpeechInput.ts`:
+- [x] Install types if needed: `npm install --save-dev @types/web`
+- [x] Create `/src/hooks/useSpeechInput.ts`:
   - Uses `window.SpeechRecognition || window.webkitSpeechRecognition`
   - Returns: `{ isListening, transcript, startListening, stopListening, isSupported, error }`
   - `isSupported`: false when browser lacks the API — mic button will hide
@@ -639,8 +639,10 @@
   - On final result: fires `onTranscript(transcript)` callback
   - On error: sets `error` state, logs to console, never shows browser error code to child
   - Comment in code: "Audio is processed by the browser's speech provider. Spark Tutor does not store voice data."
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(hooks): add useSpeechInput hook wrapping web speech api`
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(hooks): add useSpeechInput hook wrapping web speech api`
+
+> **Note (30 Nov 2026):** Commit `1a4b67d` on `feature/web-speech-input`, fast-forwarded to local `dev`. `@types/web` added as a devDependency. Local SpeechRecognition types in the hook (DOM lib still incomplete). `isSupported` via `useSyncExternalStore`. No mic button wired yet — that is PR 3-27.
 
 ---
 
