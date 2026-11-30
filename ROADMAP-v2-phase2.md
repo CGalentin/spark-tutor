@@ -607,7 +607,7 @@
 ### PR 3-25 · ElevenLabs TTS API Route
 **Branch:** `feature/elevenlabs-tts-route`
 
-- [ ] Create `/src/app/api/tts/route.ts` — POST endpoint:
+- [x] Create `/src/app/api/tts/route.ts` — POST endpoint:
   - Auth: verify Firebase token BEFORE reading body
   - Auth step 2: verify `voiceSettings.voiceEnabled === true` in Firestore
     (server-side check — never trust client state alone)
@@ -618,9 +618,11 @@
   - Calls ElevenLabs API with voice ID and sanitized text
   - Streams audio back as `Content-Type: audio/mpeg`
   - ELEVENLABS_API_KEY never leaves the server
-- [ ] Add `ELEVENLABS_API_KEY` to Vercel environment variables now
-- [ ] Test with curl: verify audio blob returned, verify key not in any response header
-- [ ] Commit: `feat(api): add elevenlabs tts route — key server-side, audio streamed to client`
+- [x] Add `ELEVENLABS_API_KEY` to Vercel environment variables now
+- [x] Test with curl: verify audio blob returned, verify key not in any response header
+- [x] Commit: `feat(api): add elevenlabs tts route — key server-side, audio streamed to client`
+
+> **Note (30 Nov 2026):** Commit `46d4a27` on `feature/elevenlabs-tts-route`, fast-forwarded to local `dev`. Auth → Firestore `voiceEnabled` → 60/hr `rl:tts` → sanitize → ElevenLabs stream. Key added to Vercel Production + Development. Local test: 401 without auth, 200 `audio/mpeg` (~40KB), key absent from response headers. No mic or playback UI in this PR.
 
 ---
 

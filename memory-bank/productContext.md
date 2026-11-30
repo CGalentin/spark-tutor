@@ -42,7 +42,7 @@ Bram and Stella both have SVG avatars. Their idle, thinking, and celebrate motio
 8. Parent clicks "End Session" — Claude generates a summary automatically
 9. Summary appears on the parent dashboard within seconds, with the session's mastery score when the evaluator ran
 10. Below that list, the parent can open a learning-path timeline of scores, including the topic still in progress
-11. Below the learning path, the parent can turn voice mode on after a COPPA disclosure (mic and TTS playback come in later Sprint 4 work)
+11. Below the learning path, the parent can turn voice mode on after a COPPA disclosure. The TTS API route exists server-side; mic input and chat playback UI come in later Sprint 4 work
 
 **v2 (partially built):** session start reads or creates a learning path and teaches `currentTopic` even when a next topic is suggested. The chat page stores that topic and grade, then sends both on every chat request so Claude uses that grade's voice and stays on that topic until the parent approves a change. If a request omits `grade`, the API still defaults to Kindergarten.
 

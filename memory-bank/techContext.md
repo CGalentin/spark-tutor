@@ -56,7 +56,7 @@ FIREBASE_ADMIN_PRIVATE_KEY          ✅ filled
 # AI APIs (server-side only)
 ANTHROPIC_API_KEY                   ✅ filled
 GEMINI_API_KEY                      ✅ filled
-ELEVENLABS_API_KEY                  ✅ local (.env.local); add in Vercel when a TTS route exists
+ELEVENLABS_API_KEY                  ✅ local (.env.local); Vercel Production + Development (Preview CLI needs branch flag)
 
 # Upstash Redis (server-side only — rate limiting)
 UPSTASH_REDIS_REST_URL              ✅ filled (Vercel: Production + Preview; local: .env.local)
@@ -110,6 +110,7 @@ src/app/api/evaluate/route.ts          ← Gemini Flash mastery score; saves eva
 src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved; promotes currentGrade when topic crosses grade
 src/app/api/learning-path/reject/route.ts  ← parent clears suggestedNextTopic; currentTopic unchanged
 src/app/api/settings/voice/route.ts        ← parent voice opt-in; auth + 20/hr; Admin write to users/{uid}/settings/voice; consent required to enable
+src/app/api/tts/route.ts                   ← ElevenLabs TTS; auth + voiceEnabled gate + 60/hr; voice ID from character constants; streams audio/mpeg
 src/app/api/session/start/route.ts     ← reads or creates learning path first; teaches currentTopic while a suggestion waits; saves topic, grade, difficultyHint on the session; returns sessionId + learningPath summary
 src/app/api/session/star/route.ts      ← increments starsEarned in Firestore
 src/app/api/session/end/route.ts       ← writes endedAt; fire-and-forgets /api/summary
@@ -126,8 +127,9 @@ src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade)
                                      EvaluateRequest/EvaluateResponse,
                                      ApproveTopicRequest/ApproveTopicResponse,
                                      RejectTopicRequest/RejectTopicResponse,
-                                     VoiceSettingsRequest/VoiceSettingsResponse,
-                                     QuizQuestion, ReadingQuizRequest, ReadingQuizResponse,
+  VoiceSettingsRequest/VoiceSettingsResponse,
+  TtsRequest,
+  QuizQuestion, ReadingQuizRequest, ReadingQuizResponse,
                                      ReadingQuizVerifyRequest, ReadingQuizVerifyResponse,
                                      SpellingWord, SpellingRequest, SpellingResponse,
                                      SpellingVerifyRequest, SpellingVerifyResponse

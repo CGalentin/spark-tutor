@@ -18,7 +18,7 @@ Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. 
 | User | What They Do |
 |---|---|
 | Child (K–3) | Picks a character, names it, chats to learn Math, Reading, or Science |
-| Parent | Creates account, views dashboard, reads session summaries, sees a live session card while one is open, can approve or keep the current topic, can open a learning-path timeline of scores, and can opt in to voice mode (mic/TTS come later) |
+| Parent | Creates account, views dashboard, reads session summaries, sees a live session card while one is open, can approve or keep the current topic, can open a learning-path timeline of scores, and can opt in to voice mode (TTS API exists; mic/playback UI come later) |
 
 ## COPPA Rules (Non-Negotiable)
 - Never collect child's real name, age, school, photo, or location

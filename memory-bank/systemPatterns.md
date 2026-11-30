@@ -27,14 +27,16 @@ Browser (Child or Parent)
    │  /api/learning-path/approve|reject       │
    │       → parent confirms next topic       │
    │  /api/settings/voice → voice opt-in      │
-   │       (Admin write; TTS route later)     │
+   │       (Admin write)                      │
+   │  /api/tts → ElevenLabs audio/mpeg stream │
+   │       (key server-side; voiceEnabled gate)│
    └────┬──────────────────────────────────────┘
         │
    ┌────▼──────────────────────────────────────┐
    │  External Services                         │
    │  Claude (Anthropic) — chat + summary       │
    │  Gemini (Google)    — embeddings + Flash evaluator (parent-only)      │
-   │  ElevenLabs         — TTS voice IDs on characters (playback route later) │
+   │  ElevenLabs         — TTS stream via /api/tts (mic/playback UI later) │
    │  Firebase Auth      — parent auth          │
    │  Firestore          — sessions + summaries │
    │  Firestore (curriculum_chunks) — RAG store  │
@@ -205,6 +207,7 @@ type ApiResult<T> =
 - Learning path CRUD for API routes: `src/lib/firebase/learningPath.ts` (Admin SDK — do not import from Client Components)
 - Learning path live dashboard: `subscribeToLearningPath()` in `firestore.ts` (client SDK `onSnapshot`)
 - Voice settings: client reads via `getVoiceSettings` in `firestore.ts`; parent toggles go through `POST /api/settings/voice` (Admin SDK write). Parent dashboard loads `voiceEnabled` into `useChildStore` on mount (fail closed → false). `VoiceSettingsCard` shows the COPPA disclosure before enabling
+- TTS: `POST /api/tts` verifies Firebase auth, then Admin-reads `users/{uid}/settings/voice` and refuses unless `voiceEnabled === true`. Rate limit 60/hr (`rl:tts`). Body is `{ text, characterId }`; `elevenlabsVoiceId` comes from `getCharacterById` — never from the client. Text is sanitized (HTML/markdown stripped, max 500 chars) then streamed from ElevenLabs as `audio/mpeg`. `ELEVENLABS_API_KEY` never leaves the server. Mic button and playback UI are later Sprint 4 work.
 - Real-time data (parent dashboard) uses `subscribeToSessions()` → `onSnapshot` with cleanup in `useEffect`
 
 ### 9. Error Handling Pattern
