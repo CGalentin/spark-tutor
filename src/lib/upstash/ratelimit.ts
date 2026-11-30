@@ -150,3 +150,16 @@ export const voiceSettingsRatelimit: Ratelimit | null = redis
       prefix: 'rl:voice-settings',
     })
   : null;
+
+/**
+ * 60 requests per parent per sliding hour window.
+ * Applied to /api/tts — ElevenLabs audio costs money; keep the bucket separate.
+ * Null when Upstash is not configured (fail-open for local dev).
+ */
+export const ttsRatelimit: Ratelimit | null = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(60, '1 h'),
+      prefix: 'rl:tts',
+    })
+  : null;

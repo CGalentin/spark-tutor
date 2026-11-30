@@ -302,3 +302,11 @@ export interface VoiceSettingsRequest {
 export interface VoiceSettingsResponse {
   voiceEnabled: boolean;
 }
+
+/** Request body sent to POST /api/tts. Character voice ID is looked up server-side. */
+export interface TtsRequest {
+  /** Mascot reply text to speak — sanitized and capped at 500 characters on the server. */
+  text: string;
+  /** Spark Squad character id — used to look up elevenlabsVoiceId from constants. */
+  characterId: string;
+}

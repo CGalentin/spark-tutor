@@ -50,6 +50,7 @@ export type {
   RejectTopicResponse,
   VoiceSettingsRequest,
   VoiceSettingsResponse,
+  TtsRequest,
 } from './api';
 
 export type { CurriculumChunk, RankedChunk, GradeBand } from './rag';
