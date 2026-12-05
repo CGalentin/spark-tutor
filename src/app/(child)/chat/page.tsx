@@ -371,7 +371,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-gradient-to-b from-violet-50 to-white">
+    <div className="flex h-full flex-col bg-gradient-to-b from-violet-50 to-white">
       {/* Star burst overlay — triggered once per star earned */}
       <StarBurst triggered={starBurstTriggered} onComplete={handleStarBurstComplete} />
       {/* Header: mascot identity + stars earned this session */}

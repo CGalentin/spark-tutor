@@ -39,12 +39,20 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-2xl">
         {/* Header */}
         <div className="mb-8">
-          <Link
-            href="/login"
-            className="mb-6 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700"
-          >
-            ← Back to Sign In
-          </Link>
+          <div className="mb-6 flex flex-wrap items-center gap-4">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-700"
+            >
+              ← Back to Sign In
+            </Link>
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-800"
+            >
+              Dashboard
+            </Link>
+          </div>
           <div className="mb-3 text-4xl" aria-hidden="true">
             🔒
           </div>

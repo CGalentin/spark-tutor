@@ -5,11 +5,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { signOut } from '@/lib/firebase/auth';
 import { Button } from '@/components/ui/button';
 import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
+import { DashboardNavButton } from '@/components/shared/DashboardNavButton';
 
 interface ParentLayoutProps {
   children: React.ReactNode;
@@ -18,7 +19,9 @@ interface ParentLayoutProps {
 /** Route guard + nav bar — only renders children once a parent is confirmed authenticated. */
 export default function ParentLayout({ children }: ParentLayoutProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const { isAuthenticated, isAuthLoading } = useAuth();
+  const showDashboardLink = pathname !== '/dashboard';
 
   useEffect(() => {
     // Only redirect after Firebase has finished resolving the initial auth state.
@@ -58,14 +61,7 @@ export default function ParentLayout({ children }: ParentLayoutProps) {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => router.push('/dashboard')}
-              className="text-slate-600"
-            >
-              Dashboard
-            </Button>
+            {showDashboardLink && <DashboardNavButton variant="parent" />}
             <Button variant="outline" size="sm" onClick={handleSignOut}>
               Sign Out
             </Button>
