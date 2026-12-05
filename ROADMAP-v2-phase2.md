@@ -695,24 +695,26 @@
 ### PR 3-29 · Voice Mode End-to-End Test
 **Branch:** `feature/voice-e2e-test`
 
-- [ ] Parent dashboard:
-  - [ ] Toggle voice ON → verify COPPA disclosure modal appears
-  - [ ] Click "Enable voice mode" → verify toggle stays on, Firestore updated with `voiceConsentAt`
-  - [ ] Toggle voice OFF → verify Firestore updated, no modal
-- [ ] Child UI with voice ON:
-  - [ ] Verify microphone button appears
-  - [ ] Tap mic → speak a short phrase → verify transcript populates chat input → verify auto-submit
-  - [ ] Verify mascot responds → verify audio plays in character's voice
-  - [ ] Tap mascot avatar while speaking → verify audio stops
-- [ ] Child UI with voice OFF (default):
-  - [ ] Verify ZERO change to text-only experience — no mic button, no audio
-- [ ] Browser that doesn't support Web Speech API:
-  - [ ] Verify mic button is hidden, no error shown to child
-- [ ] Security checks via DevTools:
-  - [ ] Verify `ELEVENLABS_API_KEY` never appears in any Network request or response
-  - [ ] Verify `/api/tts` returns 401 if called without auth token
-  - [ ] Verify `/api/tts` returns 403 if voice is disabled for that parent
-- [ ] Commit: `test: voice mode end-to-end test pass`
+- [x] Parent dashboard:
+  - [x] Toggle voice ON → verify COPPA disclosure modal appears
+  - [x] Click "Enable voice mode" → verify toggle stays on, Firestore updated with `voiceConsentAt`
+  - [x] Toggle voice OFF → verify Firestore updated, no modal
+- [x] Child UI with voice ON:
+  - [x] Verify microphone button appears
+  - [x] Tap mic → speak a short phrase → verify transcript populates chat input → verify auto-submit
+  - [x] Verify mascot responds → verify audio plays in character's voice
+  - [x] Tap mascot avatar while speaking → verify audio stops
+- [x] Child UI with voice OFF (default):
+  - [x] Verify ZERO change to text-only experience — no mic button, no audio
+- [x] Browser that doesn't support Web Speech API:
+  - [x] Verify mic button is hidden, no error shown to child
+- [x] Security checks via DevTools:
+  - [x] Verify `ELEVENLABS_API_KEY` never appears in any Network request or response
+  - [x] Verify `/api/tts` returns 401 if called without auth token
+  - [x] Verify `/api/tts` returns 403 if voice is disabled for that parent
+- [x] Commit: `test: voice mode end-to-end test pass`
+
+> **Note (5 Dec 2026):** Empty test commit `674c311` on `feature/voice-e2e-test`, merged to local `dev`. Headless Chrome e2e: COPPA modal + Firestore consent; mic + mocked Web Speech auto-submit; `/api/tts` `audio/mpeg` + speaking UI + tap-to-stop; voice-off and unsupported-speech hide mic; TTS 401/403 and no key leak. Voice left OFF. Math path unchanged (Counting to 20 / Shapes). No app code changes.
 
 ---
 
@@ -777,16 +779,16 @@
 - [x] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions
 
 ### Sprint 4 — Voice
-- [ ] Voice OFF by default — text-only experience identical to Phase 1
-- [ ] Parent opt-in toggle with COPPA disclosure modal
-- [ ] Consent timestamp stored in Firestore
-- [ ] Mic button appears only when voice enabled
-- [ ] Web Speech API: transcript auto-submits to chat
-- [ ] ElevenLabs TTS plays after each mascot response
-- [ ] Each character has distinct voice via ElevenLabs voice ID
-- [ ] Tap mascot avatar stops TTS playback
-- [ ] `ELEVENLABS_API_KEY` never in browser — TTS route server-side only
-- [ ] Graceful fallback: mic hidden on unsupported browser, TTS error silent
+- [x] Voice OFF by default — text-only experience identical to Phase 1
+- [x] Parent opt-in toggle with COPPA disclosure modal
+- [x] Consent timestamp stored in Firestore
+- [x] Mic button appears only when voice enabled
+- [x] Web Speech API: transcript auto-submits to chat
+- [x] ElevenLabs TTS plays after each mascot response
+- [x] Each character has distinct voice via ElevenLabs voice ID
+- [x] Tap mascot avatar stops TTS playback
+- [x] `ELEVENLABS_API_KEY` never in browser — TTS route server-side only
+- [x] Graceful fallback: mic hidden on unsupported browser, TTS error silent
 
 ### Quality Gates
 - [ ] Zero TypeScript errors

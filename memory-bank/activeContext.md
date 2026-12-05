@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 4 in progress (5 Dec 2026).** PR 3-28 done: TTS playback after mascot replies via `/api/tts` + `useTTSPlayback`. Feature commit `f4f2215` merged to local `dev`. Next: **PR 3-29** (voice mode end-to-end test). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged.
+**Phase 2 Sprint 4 in progress (5 Dec 2026).** PR 3-29 done: voice mode end-to-end test passed (empty commit `674c311` on local `dev`). No app code changes. Next: **PR 3-30** (Sprint 4 deploy + Phase 2 README). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged. Voice left OFF after the e2e run.
 
 Do not force-push. Do not push / merge to `main` / `vercel --prod` unless the user asks in that message.
 
@@ -11,30 +11,29 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 
 ---
 
-## Completed This Session (5 Dec 2026) — PR 3-28
+## Completed This Session (5 Dec 2026) — PR 3-29
 
-- [x] PR 3-28 · TTS Playback After Mascot Response (`feature/tts-playback` → local `dev`)
-  - Created `src/hooks/useTTSPlayback.ts` — `playTTS` / `stopTTS` / `isPlaying`
-  - Pre-process: strip markdown, emoji, `[STAR EARNED]`, cap 500 chars
-  - Fetches `/api/tts` with Firebase auth; plays audio blob; silent on error
-  - Stops prior audio before a new play; stops when child sends a new message
-  - `chat/page.tsx` calls `playTTS` after stream `done` when `voiceEnabled`
-  - `MascotAvatar` pulsing border while speaking; tap stops TTS
-  - Commit: `feat(child-ui): add tts playback after mascot responses via elevenlabs` (`f4f2215`)
+- [x] PR 3-29 · Voice Mode End-to-End Test (`feature/voice-e2e-test` → local `dev`)
+  - Parent dashboard: COPPA modal on enable; Firestore `voiceConsentAt` set; OFF clears consent, no modal
+  - Child voice ON: mic visible; mocked Web Speech transcript auto-submits; `/api/tts` returns `audio/mpeg`; speaking UI + tap avatar stops
+  - Child voice OFF: no mic, no TTS; text chat unchanged
+  - Unsupported Web Speech: mic hidden, no child-facing error
+  - Security: no `ELEVENLABS_API_KEY` in network bodies; TTS 401 without auth; TTS 403 when voice disabled
+  - Math path unchanged; open-session count restored; voice left OFF
+  - Commit: `test: voice mode end-to-end test pass` (`674c311`, allow-empty)
   - Merged feature branch to local `dev` (fast-forward)
-  - No voice e2e test in this PR
 
 ## Up Next
-- Phase 2 Sprint 4 continues at **PR 3-29** (voice mode end-to-end test)
-- Branch for next chat: `feature/voice-e2e-test` off local `dev`
-- Do not start Sprint 4 deploy (PR 3-30) yet
+- Phase 2 Sprint 4 finishes at **PR 3-30** (deploy + Phase 2 README)
+- Branch for next chat: work on local `dev` (roadmap says `dev` for 3-30)
+- Do not start Phase 3. Do not force-push.
 - The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message.
-- Do not redo the 6-message Math star test. Do not force-push.
+- Do not redo the 6-message Math star test.
 
 ---
 
 ## Active Branch
-Local `dev` tip includes `f4f2215` (PR 3-28). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, `git merge-base --is-ancestor 12c15f1 HEAD`, `git merge-base --is-ancestor 6c2b6bf HEAD`, `git merge-base --is-ancestor 46d4a27 HEAD`, `git merge-base --is-ancestor 1a4b67d HEAD`, `git merge-base --is-ancestor 9f8ea7d HEAD`, `git merge-base --is-ancestor f4f2215 HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
+Local `dev` tip includes `674c311` (PR 3-29). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, `git merge-base --is-ancestor 12c15f1 HEAD`, `git merge-base --is-ancestor 6c2b6bf HEAD`, `git merge-base --is-ancestor 46d4a27 HEAD`, `git merge-base --is-ancestor 1a4b67d HEAD`, `git merge-base --is-ancestor 9f8ea7d HEAD`, `git merge-base --is-ancestor f4f2215 HEAD`, `git merge-base --is-ancestor 674c311 HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.
@@ -49,8 +48,7 @@ Local `dev` tip includes `f4f2215` (PR 3-28). Sprint 3 remains on `main` at merg
 - The name question still says "What will you name your" plus the character emoji. Leave it.
 - Science subject picker + RAG + session flow + grade promotion + grade/subject badge are live at https://spark-tutor-app.vercel.app.
 - After PR 3-21 promote/safety tests, the test parent's **science** path may be at grade 2 / Weather patterns (by design of those checks). Math path must stay as documented.
-- All 8 characters have non-empty `elevenlabsVoiceId` values. Parent voice opt-in UI is done (PR 3-24). TTS route is done (PR 3-25). Speech input hook is done (PR 3-26). Mic button is done (PR 3-27). TTS playback is done (PR 3-28). Next is voice e2e (PR 3-29).
-- `voiceEnabled` defaults to false and stays false if the settings doc is missing or unreadable. TTS returns 403 when not enabled server-side.
+- Full voice stack (PRs 3-22–3-28) e2e-verified in PR 3-29. `voiceEnabled` loads into `useChildStore` on the parent dashboard; the Start-a-Session path keeps that in-memory flag for child chat. Defaults false; TTS returns 403 when not enabled server-side.
 - `ELEVENLABS_API_KEY` is in `.env.local`, empty in `.env.example`, and on Vercel Production + Development (Preview add needs a branch flag in current CLI).
 - PowerShell on Windows 10 — quote paths with `(child)` in git commands. Use `;` between commands, not `&&`.
 - Git rule: always merge feature branch to `dev` BEFORE creating next feature branch. Do not force-push.
