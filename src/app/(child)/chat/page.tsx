@@ -1,6 +1,7 @@
 // Main tutoring chat screen — child's primary session interface.
 // Assembles MascotAvatar, SubjectSelector, ChatMessageList, and ChatInput.
 // Streams mascot responses from /api/chat via SSE and detects [STAR EARNED] events.
+// When voice mode is on, plays TTS after each complete mascot reply.
 // Redirects to /character-select if no character is in the store.
 
 'use client';
@@ -11,6 +12,7 @@ import { auth } from '@/lib/firebase/config';
 import { useChildStore } from '@/store/useChildStore';
 import { useSessionStore } from '@/store/useSessionStore';
 import { useStars } from '@/hooks/useStars';
+import { useTTSPlayback } from '@/hooks/useTTSPlayback';
 import { getTopics } from '@/constants';
 import { getCharacterById } from '@/constants/characters';
 import { detectTopicBoundary } from '@/lib/mcp/topicBoundary';
@@ -88,6 +90,7 @@ export default function ChatPage() {
   // ── Character (from store) ────────────────────────────────────────────────
   const selectedCharacterId = useChildStore((s) => s.selectedCharacterId);
   const characterName = useChildStore((s) => s.characterName);
+  const voiceEnabled = useChildStore((s) => s.voiceEnabled);
 
   // ── Session (from store) ──────────────────────────────────────────────────
   const sessionId = useSessionStore((s) => s.sessionId);
@@ -106,6 +109,9 @@ export default function ChatPage() {
 
   // ── Stars (hook handles local state + Firestore sync) ─────────────────────
   const { starsEarned, awardStar } = useStars();
+
+  // ── TTS playback (only used when parent has opted into voice mode) ────────
+  const { playTTS, stopTTS, isPlaying: isSpeaking } = useTTSPlayback();
 
   // ── Local state ───────────────────────────────────────────────────────────
   const [messages, setMessages] = useState<Message[]>([]);
@@ -229,6 +235,8 @@ export default function ChatPage() {
     if (character === undefined || subject === null) return;
 
     setChatError(null);
+    // Stop any mascot audio so a new turn does not overlap speech
+    stopTTS();
 
     // Snapshot history before adding the new child message —
     // the API expects prior history; it appends the current message itself
@@ -335,6 +343,11 @@ export default function ChatPage() {
               setAvatarState('celebrating');
               await awardStar();
             }
+
+            // Voice on: speak the finished reply (fire-and-forget; failures stay silent)
+            if (voiceEnabled) {
+              void playTTS(accumulatedText, character.id);
+            }
             break streamLoop;
           } else if (event.type === 'error') {
             throw new Error(event.error);
@@ -363,7 +376,13 @@ export default function ChatPage() {
       <StarBurst triggered={starBurstTriggered} onComplete={handleStarBurstComplete} />
       {/* Header: mascot identity + stars earned this session */}
       <header className="shrink-0 border-b border-slate-100 bg-white/80 backdrop-blur-sm">
-        <MascotAvatar character={character} mascotName={mascotName} animationState={avatarState} />
+        <MascotAvatar
+          character={character}
+          mascotName={mascotName}
+          animationState={avatarState}
+          isSpeaking={isSpeaking}
+          onStopSpeaking={stopTTS}
+        />
 
         {/* Stars row — only visible after the first star is earned */}
         {starsEarned > 0 && (
