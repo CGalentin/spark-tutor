@@ -4,12 +4,12 @@ Stop. Do not start this prompt's work in the same chat that wrote it.
 
 ## Where the last session stopped
 
-Date: 5 Dec 2026. **PR 3-27 done.** Microphone button in child chat (`MicrophoneButton` + `ChatInput`). Renders only when `voiceEnabled` and Web Speech is supported. Feature commit `9f8ea7d` is on local `dev`. Sprint 3 remains live at https://spark-tutor-app.vercel.app (main merge `16948c2`).
+Date: 5 Dec 2026. **PR 3-28 done.** TTS playback after mascot replies (`useTTSPlayback` + chat/`MascotAvatar` wiring). Feature commit `f4f2215` is on local `dev`. Sprint 3 remains live at https://spark-tutor-app.vercel.app (main merge `16948c2`).
 
 **Sprint 4 status**
-- Done: PR 3-22, PR 3-23, PR 3-24, PR 3-25, PR 3-26, PR 3-27
-- This next chat is **PR 3-28 only** (TTS playback after mascot response)
-- Do not start the voice e2e test PR yet (PR 3-29)
+- Done: PR 3-22, PR 3-23, PR 3-24, PR 3-25, PR 3-26, PR 3-27, PR 3-28
+- This next chat is **PR 3-29 only** (voice mode end-to-end test)
+- Do not start Sprint 4 deploy yet (PR 3-30)
 
 Git / corpus facts:
 - Confirm: `git merge-base --is-ancestor b668464 HEAD`
@@ -19,13 +19,14 @@ Git / corpus facts:
 - Confirm: `git merge-base --is-ancestor 46d4a27 HEAD` (PR 3-25 on local `dev`)
 - Confirm: `git merge-base --is-ancestor 1a4b67d HEAD` (PR 3-26 on local `dev`)
 - Confirm: `git merge-base --is-ancestor 9f8ea7d HEAD` (PR 3-27 on local `dev`)
+- Confirm: `git merge-base --is-ancestor f4f2215 HEAD` (PR 3-28 on local `dev`)
 - Confirm: `git merge-base --is-ancestor 16948c2 origin/main` (Sprint 3 feature merge)
-- Local `dev` tip should include `9f8ea7d`. `main` tip `39c7e16` — different hashes are OK because `main` has merge commits
+- Local `dev` tip should include `f4f2215`. `main` tip `39c7e16` — different hashes are OK because `main` has merge commits
 - Corpus **6570** (math 264, reading 3543, science 2763)
 - Math path unchanged: Counting to 20, suggestion Shapes, `parentApproved` false, history 100 / 40 / 30 / 92
 - 26 Sep Blip session still open — do not end it
 - Science path on the test parent may still be grade 2 / Weather patterns from the 3-21 promote/safety checks (Math must stay as above)
-- Voice IDs, voice settings helpers, parent opt-in UI, TTS route, `useSpeechInput`, and mic button exist. `ELEVENLABS_API_KEY` is in `.env.local`, empty in `.env.example`, and on Vercel Production + Development. Do not print the key.
+- Full voice stack exists: Voice IDs, settings helpers, parent opt-in UI, TTS route, `useSpeechInput`, mic button, TTS playback. `ELEVENLABS_API_KEY` is in `.env.local`, empty in `.env.example`, and on Vercel Production + Development. Do not print the key.
 
 `AGENTS.md` and `spark_tutor_build_bible_2.docx` stay dirty on purpose unless I say otherwise in that chat.
 
@@ -42,45 +43,53 @@ I'm building Spark Tutor v2 Phase 2. Read these files before you touch anything.
 - `.cursorrules` in the parent `TutorApp` folder (`C:\Users\GauntletAI\Desktop\GauntletAI\TutorApp\.cursorrules`)
 - `CLAUDE.md`
 - `ROADMAP-v2_1.md` (Phase 1; already shipped — do not check off Phase 2 work there)
-- `ROADMAP-v2-phase2.md` — Sprint 4 intro, then **PR 3-28 only** (also skim PR 3-29 so you know what comes next, but do not implement it)
+- `ROADMAP-v2-phase2.md` — Sprint 4 intro, then **PR 3-29 only** (also skim PR 3-30 so you know what comes next, but do not implement it)
 
 If those files disagree with this message, follow this message.
 
 Confirm git before editing. Shell is PowerShell. Use `;` between commands. Do not use `&&`. `git commit -m "message"` is fine.
 
-`origin/main` should contain merge `16948c2` (Sprint 3) and should still contain `cba97ab`, `0b3db03`, and `c0576bd`. Local `dev` must contain `b668464`, `f9c2c8f`, `12c15f1`, `6c2b6bf`, `46d4a27`, `1a4b67d`, and `9f8ea7d` (`git merge-base --is-ancestor b668464 HEAD`; `git merge-base --is-ancestor f9c2c8f HEAD`; `git merge-base --is-ancestor 12c15f1 HEAD`; `git merge-base --is-ancestor 6c2b6bf HEAD`; `git merge-base --is-ancestor 46d4a27 HEAD`; `git merge-base --is-ancestor 1a4b67d HEAD`; `git merge-base --is-ancestor 9f8ea7d HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
+`origin/main` should contain merge `16948c2` (Sprint 3) and should still contain `cba97ab`, `0b3db03`, and `c0576bd`. Local `dev` must contain `b668464`, `f9c2c8f`, `12c15f1`, `6c2b6bf`, `46d4a27`, `1a4b67d`, `9f8ea7d`, and `f4f2215` (`git merge-base --is-ancestor b668464 HEAD`; `git merge-base --is-ancestor f9c2c8f HEAD`; `git merge-base --is-ancestor 12c15f1 HEAD`; `git merge-base --is-ancestor 6c2b6bf HEAD`; `git merge-base --is-ancestor 46d4a27 HEAD`; `git merge-base --is-ancestor 1a4b67d HEAD`; `git merge-base --is-ancestor 9f8ea7d HEAD`; `git merge-base --is-ancestor f4f2215 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
 
-This session is **PR 3-28 only** from `ROADMAP-v2-phase2.md`. Branch: `feature/tts-playback` off local `dev`. Do not start PR 3-29. Do not rebuild the TTS route or the mic button — those are done.
+This session is **PR 3-29 only** from `ROADMAP-v2-phase2.md`. Branch: `feature/voice-e2e-test` off local `dev`. Do not start PR 3-30. Do not rebuild voice features — test them.
 
-v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-27.
+v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-28.
 
-PR 3-28 · TTS Playback After Mascot Response
+PR 3-29 · Voice Mode End-to-End Test
 
 I am newer to coding. Before you edit a file, tell me in plain language what you are about to change and why. After the edits, list each file, what changed, and why.
 
-Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-28:
+Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-29:
 
-- Create `/src/hooks/useTTSPlayback.ts`:
-  - `playTTS(text, characterId)` — fetches `/api/tts`, plays audio blob
-  - `stopTTS()` — stops current playback
-  - `isPlaying: boolean`
-  - Pre-process text: strip markdown, emoji, `[STAR EARNED]`, trim to 500 chars
-  - On error: log silently — chat continues, no child-facing error
-  - Prevent overlap: stop current audio before starting new playback
-- Update `chat/page.tsx`: after each complete mascot message (stream done), call `playTTS` if `voiceEnabled`; pass `characterId` from `useChildStore`
-- Update `MascotAvatar.tsx` (or `AnimatedAvatar.tsx`): if `isPlaying`, subtle pulsing border; tap avatar while speaking → `stopTTS()`
-- Commit: `feat(child-ui): add tts playback after mascot responses via elevenlabs`
+- Parent dashboard:
+  - Toggle voice ON → verify COPPA disclosure modal appears
+  - Click "Enable voice mode" → verify toggle stays on, Firestore updated with `voiceConsentAt`
+  - Toggle voice OFF → verify Firestore updated, no modal
+- Child UI with voice ON:
+  - Verify microphone button appears
+  - Tap mic → speak a short phrase → verify transcript populates chat input → verify auto-submit
+  - Verify mascot responds → verify audio plays in character's voice
+  - Tap mascot avatar while speaking → verify audio stops
+- Child UI with voice OFF (default):
+  - Verify ZERO change to text-only experience — no mic button, no audio
+- Browser that doesn't support Web Speech API:
+  - Verify mic button is hidden, no error shown to child
+- Security checks via DevTools:
+  - Verify `ELEVENLABS_API_KEY` never appears in any Network request or response
+  - Verify `/api/tts` returns 401 if called without auth token
+  - Verify `/api/tts` returns 403 if voice is disabled for that parent
+- Commit: `test: voice mode end-to-end test pass`
 - Merge the feature branch to local `dev` before stopping (do not create the next feature branch yet)
 
-Use the existing `POST /api/tts` route from PR 3-25. Do not rebuild voice settings, the mic button, or `useSpeechInput`. Do not print or commit API keys. Do not commit `.env.local`.
+Do not rebuild the TTS route, mic button, speech hook, or playback hook unless a real bug blocks the test — then fix minimally and say what you fixed. Do not print or commit API keys. Do not commit `.env.local`.
 
 After the work, follow `memory-bank/README.md` before you stop:
 
 - Update `activeContext.md` and `progress.md`
-- Check off PR 3-28 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
+- Check off PR 3-29 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
 - If architecture / env docs changed, update `systemPatterns.md` and `techContext.md` in the docs commit
 - If product wording is stale, update `productContext.md` / `projectbrief.md`
-- Refresh `next-session-prompt.md` for PR 3-29, then make a separate docs commit
+- Refresh `next-session-prompt.md` for PR 3-30, then make a separate docs commit
 
 Do not end the 26 Sep Blip session. Do not end older unended sessions. Do not reset the Math path permanently. Do not change Science / Math / Reading topic names in `TOPIC_MAP` except if a typo blocks grade lookup (ask first).
 
@@ -94,7 +103,7 @@ Decisions already made. Do not undo them:
 - Do not run a six-message lesson to force a star. The chat celebrate check stays open.
 - The name question still uses the character emoji, as in "What will you name your 🐻?". Leave that sentence.
 
-Character / voice facts already in the code (PR 3-22 / 3-23 / 3-24 / 3-25 / 3-26 / 3-27):
+Character / voice facts already in the code (PR 3-22 through 3-28):
 
 - Bram: id `bram`, type `bear`, card `bg-amber-500` / `text-amber-800`, emoji 🐻, SVG in `BramAvatar.tsx`, `viewBox="0 0 120 120"`, voice Oxley
 - Stella: id `stella`, type `starfish`, card `bg-rose-400` / `text-rose-600`, emoji ⭐, SVG in `StellaAvatar.tsx`, same 120 viewBox, voice Minnie
@@ -106,6 +115,7 @@ Character / voice facts already in the code (PR 3-22 / 3-23 / 3-24 / 3-25 / 3-26
 - TTS route: `POST /api/tts` (commit `46d4a27`) — auth, `voiceEnabled` gate, 60/hr, voice ID from constants, streams `audio/mpeg`. Do not rebuild it.
 - Speech input hook: `useSpeechInput` (commit `1a4b67d`) — en-US, 8s silence, `onTranscript`, child-safe errors. Do not rebuild it.
 - Mic button: `MicrophoneButton` in `ChatInput` (commit `9f8ea7d`) — only when voice on + supported; transcript auto-submits. Do not rebuild it.
+- TTS playback: `useTTSPlayback` + chat/`MascotAvatar` (commit `f4f2215`) — speaks after stream done when voice on; tap avatar to stop. Do not rebuild it.
 
 Leave the Shapes suggestion in place. Math stays on Counting to 20. `suggestedNextTopic` is Shapes. `parentApproved` is false. `topicsCompleted` is still only Counting to 10. History in saved order: Counting to 10 score 100 at `2026-09-26T17:55:51.558Z`, Counting to 20 score 40 and score 30 both at `2026-09-26T17:56:08.773Z`, then Counting to 20 score 92 at `2026-10-10T23:03:46.508Z`. The last two scores are 30 and 92, so the next Math chat uses the normal hint. Do not reset the path.
 
@@ -125,6 +135,8 @@ PR 3-26 note: `useSpeechInput` Web Speech hook. Commit `1a4b67d` on local `dev`.
 
 PR 3-27 note: Microphone button in child chat. Commit `9f8ea7d` on local `dev`.
 
-After 3-28, next is PR 3-29 (voice mode end-to-end test). Do not do 3-29 in this chat unless the prompt is for 3-29.
+PR 3-28 note: TTS playback after mascot responses. Commit `f4f2215` on local `dev`.
+
+After 3-29, next is PR 3-30 (Sprint 4 deploy + Phase 2 README). Do not do 3-30 in this chat unless the prompt is for 3-30.
 
 Live site: https://spark-tutor-app.vercel.app

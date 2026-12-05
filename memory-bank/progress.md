@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 4 in progress.** PR 3-27 done (microphone button; `9f8ea7d` on local `dev`). PR 3-26 speech hook remains on `dev` (`1a4b67d`). PR 3-25 TTS route remains on `dev` (`46d4a27`). PR 3-24 opt-in UI remains on `dev` (`6c2b6bf`). PR 3-23 helpers remain on `dev` (`12c15f1`). PR 3-22 Voice IDs remain on `dev` (`f9c2c8f`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-28.
+**Sprint 4 in progress.** PR 3-28 done (TTS playback; `f4f2215` on local `dev`). PR 3-27 mic button remains on `dev` (`9f8ea7d`). PR 3-26 speech hook remains on `dev` (`1a4b67d`). PR 3-25 TTS route remains on `dev` (`46d4a27`). PR 3-24 opt-in UI remains on `dev` (`6c2b6bf`). PR 3-23 helpers remain on `dev` (`12c15f1`). PR 3-22 Voice IDs remain on `dev` (`f9c2c8f`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-29.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -95,7 +95,8 @@
 | 3-25 | ElevenLabs TTS API Route | `feature/elevenlabs-tts-route` | ✅ Commit `46d4a27`. Merged to local `dev` |
 | 3-26 | Web Speech API Input Hook | `feature/web-speech-input` | ✅ Commit `1a4b67d`. Merged to local `dev` |
 | 3-27 | Microphone Button in Child UI | `feature/microphone-button` | ✅ Commit `9f8ea7d`. Merged to local `dev` |
-| 3-28 | TTS Playback After Mascot Response | `feature/tts-playback` | ⏳ Next |
+| 3-28 | TTS Playback After Mascot Response | `feature/tts-playback` | ✅ Commit `f4f2215`. Merged to local `dev` |
+| 3-29 | Voice Mode End-to-End Test | `feature/voice-e2e-test` | ⏳ Next |
 
 ---
 
@@ -156,12 +157,14 @@
 - PR 3-25: `POST /api/tts` streams ElevenLabs `audio/mpeg`; auth + `voiceEnabled` gate + 60/hr; voice ID from character constants; key on Vercel Production + Development
 - PR 3-26: `useSpeechInput` wraps Web Speech API (en-US, 8s silence, child-safe errors)
 - PR 3-27: `MicrophoneButton` in child chat — only when voice enabled + speech supported; transcript auto-submits
+- PR 3-28: `useTTSPlayback` + chat wiring — speaks mascot replies when voice on; tap avatar to stop
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Sprint 4 / PR 3-28: TTS playback after mascot response
+- Sprint 4 / PR 3-29: Voice mode end-to-end test
+- Sprint 4 / PR 3-30: Deploy + Phase 2 README
 - Merge leftover docs notes only when the user asks
 
 **Live in production**

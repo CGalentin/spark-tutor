@@ -672,7 +672,7 @@
 ### PR 3-28 · TTS Playback After Mascot Response
 **Branch:** `feature/tts-playback`
 
-- [ ] Create `/src/hooks/useTTSPlayback.ts`:
+- [x] Create `/src/hooks/useTTSPlayback.ts`:
   - `playTTS(text: string, characterId: string)` — fetches `/api/tts`, plays audio blob
   - `stopTTS()` — stops current playback
   - `isPlaying: boolean` — true while audio is playing
@@ -680,13 +680,15 @@
     strip `[STAR EARNED]` tokens, trim to 500 chars
   - On error: logs silently — chat continues uninterrupted, no child-facing error
   - Prevents overlap: stop current audio before starting new playback
-- [ ] Update `chat/page.tsx`:
+- [x] Update `chat/page.tsx`:
   - After each complete mascot message (stream done), call `playTTS` if `voiceEnabled`
   - Pass `characterId` from `useChildStore`
-- [ ] Update `MascotAvatar.tsx` (or `AnimatedAvatar.tsx`):
+- [x] Update `MascotAvatar.tsx` (or `AnimatedAvatar.tsx`):
   - If `isPlaying`: show subtle pulsing border on avatar (speaking indicator)
   - Tapping avatar while speaking: calls `stopTTS()`
-- [ ] Commit: `feat(child-ui): add tts playback after mascot responses via elevenlabs`
+- [x] Commit: `feat(child-ui): add tts playback after mascot responses via elevenlabs`
+
+> **Note (5 Dec 2026):** Commit `f4f2215` on `feature/tts-playback`, fast-forwarded to local `dev`. `useTTSPlayback` cleans text client-side, fetches `/api/tts` with auth, plays `audio/mpeg` blob. Chat fires `playTTS` after stream `done` when `voiceEnabled`. Avatar pulses while speaking; tap stops. Failures stay silent. No e2e test in this PR.
 
 ---
 
