@@ -725,7 +725,7 @@
 - [x] Run: `npx eslint src/ --ext .ts,.tsx` — zero warnings
 - [x] Run: `npm run build` — zero errors
 - [x] Add `ELEVENLABS_API_KEY` to Vercel environment variable settings (if not already added)
-- [ ] Deploy: `vercel --prod`
+- [x] Deploy: `vercel --prod`
 - [ ] Smoke test live URL:
   - New character select screen (8 cards)
   - Reading quiz button → quiz appears
@@ -743,10 +743,10 @@
   - [x] Add Web Speech API note: browser-side processing, not stored by Spark Tutor
   - [x] Add new MCP routes with their rate limits
   - [x] Add 8 characters to Spark Squad list
-- [ ] Merge `dev` → `main`
+- [x] Merge `dev` → `main`
 - [x] Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live`
 
-> **Note (5 Dec 2026):** Docs + quality gates on local `dev` (`ea67e79`). `ELEVENLABS_API_KEY` already on Vercel Production + Development from PR 3-25 (Preview still needs a branch flag). Deploy, live smoke test, and `dev` → `main` merge left open on purpose — only when the user asks in that message. Phase 2 app work is complete; production site is still Sprint 3 until deploy.
+> **Note (5 Dec 2026):** Docs + quality gates on local `dev` (`ea67e79`). `ELEVENLABS_API_KEY` already on Vercel Production + Development from PR 3-25 (Preview still needs a branch flag). Deployed with `vercel --prod` (aliased to https://spark-tutor-app.vercel.app). Local merge `dev` → `main` is `6ca98f8`. Smoke test left for the user. Push to `origin` only when asked.
 
 ---
 
