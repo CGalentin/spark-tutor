@@ -1,6 +1,6 @@
 # Spark Tutor ⚡
 
-> An AI-powered K–3 tutoring app where children in Kindergarten through Grade 3 learn Math and Reading through Socratic conversations with animated mascot characters.
+> An AI-powered K–3 tutoring app where children in Kindergarten through Grade 3 learn Math, Reading, and Science through Socratic conversations with animated mascot characters.
 
 **Live:** [spark-tutor-app.vercel.app](https://spark-tutor-app.vercel.app)
 
@@ -15,19 +15,49 @@
 ![Claude](https://img.shields.io/badge/Claude-Haiku-blueviolet?logo=anthropic)
 ![Gemini](https://img.shields.io/badge/Gemini-Embeddings-4285F4?logo=google)
 ![Gemini Flash](https://img.shields.io/badge/Gemini_Flash-Evaluator-4285F4?logo=google)
+![ElevenLabs](https://img.shields.io/badge/ElevenLabs-TTS-000000)
 ![Vercel](https://img.shields.io/badge/Vercel-Deployed-black?logo=vercel)
 
-The Teacher is Claude Haiku. The Evaluator is Gemini Flash (`gemini-3.5-flash`). Gemini embeddings are a separate job: they only turn curriculum text into vectors for search.
+The Teacher is Claude Haiku. The Evaluator is Gemini Flash (`gemini-3.5-flash`). Gemini embeddings are a separate job: they only turn curriculum text into vectors for search. ElevenLabs speaks mascot replies when a parent opts in to voice mode.
 
 ---
 
 ## What It Does
 
-Children pick one of six animated **Spark Squad** characters (Blip 🤖, Finn 🦊, Zorro 🐲, Luna 🐰, Pip 🧚, Nova 🦉), give it a custom name, then have a Socratic AI conversation about Math or Reading. The mascot never just gives answers — it asks guiding questions until the child figures it out. The Teacher's sentence length and question style follow the child's grade band: Kindergarten, Grade 1, Grade 2, or Grade 3.
+Children pick one of eight animated **Spark Squad** characters, give it a custom name, then have a Socratic AI conversation about Math, Reading, or Science. The mascot never just gives answers — it asks guiding questions until the child figures it out. The Teacher's sentence length and question style follow the child's grade band: Kindergarten, Grade 1, Grade 2, or Grade 3.
 
 A second agent scores the lesson in the background. The child never sees that score. The parent does, on the dashboard, and the parent decides when the next topic starts.
 
 After each session, parents receive an **AI-generated summary** showing topics covered, areas to practice, and an encouragement note. When the Evaluator has run, the session card also shows the mastery score.
+
+Optional **voice mode** (off by default) lets the child speak with the browser's Web Speech API and hear the mascot via ElevenLabs TTS — only after a parent COPPA disclosure on the dashboard.
+
+---
+
+## Spark Squad
+
+| Character | Type | Personality |
+|---|---|---|
+| Blip 🤖 | Robot | Curious, logical, loves counting patterns |
+| Finn 🦊 | Fox | Playful, clever, uses rhymes and wordplay |
+| Zorro 🐲 | Dragon | Brave, enthusiastic, loves big challenges |
+| Luna 🐰 | Bunny | Gentle, nurturing, encouraging and patient |
+| Pip 🧚 | Fairy | Whimsical, imaginative, uses storytelling |
+| Nova 🦉 | Owl | Wise, calm, asks lots of thoughtful questions |
+| Bram 🐻 | Bear cub | Curious and sturdy, explores one small step at a time |
+| Stella ⭐ | Starfish | Cheerful and bright, turns practice into a gentle ocean game |
+
+Each character has its own SVG avatar, idle / thinking / celebrate animations, Claude voice prompt, and ElevenLabs voice ID.
+
+---
+
+## Voice Mode
+
+Voice is **parent-controlled and off by default**.
+
+- **Opt-in:** Parent dashboard `VoiceSettingsCard` shows a COPPA disclosure before enabling. Settings live at `users/{parentUID}/settings/voice`.
+- **Speech input:** Browser Web Speech API (`useSpeechInput` + mic button). Audio is processed by the browser provider (e.g. Chrome / Safari). Spark Tutor does **not** record or store voice data.
+- **Speech output:** `POST /api/tts` streams ElevenLabs `audio/mpeg`. The API key stays server-side. TTS only runs when `voiceEnabled` is true. Each mascot uses its own voice ID from character constants. Tap the avatar to stop playback.
 
 ---
 
@@ -51,9 +81,12 @@ Browser (Child or Parent)
    │  /api/summary     → Claude (agentic)          │
    │  /api/rag         → Gemini embeddings         │
    │  /api/mcp/math-problem → Claude MCP           │
+   │  /api/mcp/reading-quiz[+verify] → quiz MCP    │
+   │  /api/mcp/spelling[+verify] → spelling MCP    │
    │  /api/session/*   → Firestore                 │
    │  /api/learning-path/approve|reject            │
-   │       → parent confirms the next topic        │
+   │  /api/settings/voice → parent voice opt-in    │
+   │  /api/tts         → ElevenLabs audio stream   │
    └────┬──────────────────────────────────────────┘
         │
    ┌────▼──────────────────────────────────────────┐
@@ -61,6 +94,8 @@ Browser (Child or Parent)
    │  Claude        — Teacher voice, summary, MCP  │
    │  Gemini Flash  — silent mastery scores        │
    │  Gemini        — embeddings only              │
+   │  ElevenLabs    — TTS (parent opt-in only)     │
+   │  Web Speech    — browser mic (not stored)     │
    │  Firebase      — auth + Firestore             │
    │  Upstash       — Redis rate limiting          │
    └───────────────────────────────────────────────┘
@@ -89,15 +124,21 @@ Child message
 
 ### Teacher and Evaluator
 
-**Claude** writes every sentence the child reads: mascot chat, session summaries, and MCP math problems. **Gemini embeddings** never write those sentences. **Gemini Flash** only scores mastery for the parent. Flash notes stay off the child chat screen. Claude's safety controls and character voice stay on the conversation. Gemini stays on the cheaper jobs: search vectors and silent scoring.
+**Claude** writes every sentence the child reads: mascot chat, session summaries, and MCP activity content. **Gemini embeddings** never write those sentences. **Gemini Flash** only scores mastery for the parent. Flash notes stay off the child chat screen. Claude's safety controls and character voice stay on the conversation. Gemini stays on the cheaper jobs: search vectors and silent scoring.
 
 ### RAG Pipeline
 
-536 curriculum chunks (202 math + 334 reading) from open-licensed K–1 PDFs are embedded with Gemini and stored in Firestore. Every child message triggers a cosine similarity search — the top 3 relevant chunks are injected into Claude's system prompt as grounding context. The grade-band prompts and the topic map already cover Kindergarten through Grade 3. The stored chunk set is still the K–1 corpus.
+**6570** curriculum chunks (264 math + 3543 reading + 2763 science) from open-licensed K–3 PDFs are embedded with Gemini and stored in Firestore. Every child message triggers a cosine similarity search — the top 3 relevant chunks are injected into Claude's system prompt as grounding context. Grade-band prompts and the topic map cover Kindergarten through Grade 3 for Math, Reading, and Science.
 
 ### MCP Tool Pattern
 
-When a child asks for a practice problem, `/api/chat` calls the math-problem tool before falling through to RAG. Claude generates a grade-appropriate problem and hint — the **answer is never sent to the client**. Claude then guides the child Socratically toward the answer.
+When a child asks for practice, `/api/chat` can call an MCP tool before falling through to RAG:
+
+- **Math problem** — problem + hint only; the answer never leaves the server
+- **Reading quiz** — passage + 3 questions with choices and hints; correct choice indexes stay in Firestore (`quiz_sessions/.../activeQuiz/current`)
+- **Spelling practice** — clues + letter counts + hints; spellings stay server-side (`quiz_sessions/.../activeSpelling/current`)
+
+Claude guides the child in character voice — the child never sees raw JSON or the stored answers. Activity buttons in chat send the same trigger phrases as typing.
 
 ### Agentic Session Summary
 
@@ -109,11 +150,11 @@ Every Teacher call assembles the system prompt from independent layers. Learning
 
 1. `BASE_TUTOR_RULES` — safety + Socratic method (never changes)
 2. `CHARACTER_VOICE` — personality loaded from the character config
-3. `SUBJECT_CONTEXT` — math vs. reading
+3. `SUBJECT_CONTEXT` — math, reading, or science
 4. `GRADE_BAND` — how to talk for K, 1, 2, or 3 (defaults to Kindergarten)
 5. `LEARNING_PATH` — current topic, topics already mastered, and a difficulty hint
 6. `RAG_CONTEXT` — top-3 curriculum chunks (omitted on retrieval failure)
-7. `MCP_CONTEXT` — practice problem + hint (replaces RAG when triggered)
+7. `MCP_CONTEXT` — practice problem, quiz, or spelling payload (replaces RAG when triggered)
 
 The difficulty hint looks at the last two scores on the current topic. Both under 50 means easier language. Both over 85 means a slightly harder variation. Any other pair, including a mix of a low score and a high score, stays on the normal grade-band voice.
 
@@ -122,7 +163,7 @@ The difficulty hint looks at the last two scores on the current topic. Both unde
 ## Portfolio Talking Points
 
 **1. Dual-LLM Architecture Decision**
-Claude teaches. Gemini embeddings search the curriculum. Gemini Flash scores mastery and never speaks to the child. Claude's Constitutional AI training is the safer voice for K–3 children. Gemini is the cheaper worker for 536 chunk embeddings and for a silent score after every topic block.
+Claude teaches. Gemini embeddings search the curriculum. Gemini Flash scores mastery and never speaks to the child. Claude's Constitutional AI training is the safer voice for K–3 children. Gemini is the cheaper worker for a 6570-chunk corpus and for a silent score after every topic block.
 
 **2. Agentic Summary with Structured Output**
 The parent dashboard summary is fully agentic — no template, no hardcoded fields. Claude reads the raw session transcript and autonomously decides what topics were covered and what the child should practice next. The response is parsed from JSON and saved to Firestore, then rendered live on the dashboard via `onSnapshot`.
@@ -138,6 +179,12 @@ The Evaluator can suggest the next topic. It cannot start that topic. The sugges
 
 **6. Difficulty Adaptation from Mastery History**
 The Teacher does not use one difficulty for the whole grade. It reads the last two scores on the current topic and shifts the prompt: easier, normal, or harder. A single score is not enough to shift. The grade-band layer still sets the ceiling for sentence length and vocabulary.
+
+**7. Server-side Answer Vault for Kid Activities**
+Reading quiz correct indexes and spelling words never reach the browser. They live under Admin-only Firestore paths. Verify routes return praise or a hint only. Same pattern as the math-problem answer that never leaves the server.
+
+**8. Parent-gated Voice with Split Speech Stack**
+Speech-to-text stays in the browser (Web Speech API). Text-to-speech goes through a server route that checks auth, parent opt-in, and rate limits before calling ElevenLabs. The API key and character voice IDs never come from the client body.
 
 ---
 
@@ -177,8 +224,9 @@ FIREBASE_ADMIN_CLIENT_EMAIL
 FIREBASE_ADMIN_PRIVATE_KEY
 
 # AI APIs (server-side only)
-ANTHROPIC_API_KEY       # Claude — Teacher chat, summaries, MCP tool
+ANTHROPIC_API_KEY       # Claude — Teacher chat, summaries, MCP tools
 GEMINI_API_KEY          # Gemini — embeddings and the Flash evaluator
+ELEVENLABS_API_KEY      # ElevenLabs — TTS (optional; voice stays off without it)
 
 # Rate limiting (optional — app works without it)
 UPSTASH_REDIS_REST_URL
@@ -187,7 +235,7 @@ UPSTASH_REDIS_REST_TOKEN
 
 ### Re-running the RAG Ingestion (optional)
 
-The Firestore corpus (536 chunks) is already live. To re-ingest from source PDFs:
+The Firestore corpus (**6570** chunks) is already live. To re-ingest from source PDFs:
 
 ```bash
 # Add PDFs to rag-sources/ (gitignored)
@@ -204,20 +252,20 @@ src/
 │   ├── (auth)/          # Login + signup pages
 │   ├── (child)/         # Character select + chat
 │   ├── (parent)/        # Parent dashboard
-│   ├── api/             # Chat, evaluate, summary, RAG, MCP, session, learning-path
+│   ├── api/             # Chat, evaluate, summary, RAG, MCP, session, learning-path, voice, TTS
 │   └── privacy/         # COPPA privacy policy
 ├── components/
 │   ├── child/           # Child UI (custom only — no Shadcn)
-│   │   └── avatars/     # 6 SVG mascot components
-│   ├── parent/          # Parent UI (Shadcn): live session, suggestion, history
+│   │   └── avatars/     # 8 SVG mascot components
+│   ├── parent/          # Parent UI (Shadcn): live session, suggestion, history, voice
 │   └── shared/          # ErrorMessage, LoadingSpinner
 ├── constants/           # Characters, prompts, grade bands, topic map
-├── hooks/               # useAuth, useStars, useSessionHistory, useLiveSession, useLearningPath
+├── hooks/               # Auth, stars, history, learning path, speech input, TTS playback
 ├── lib/
 │   ├── claude/          # Teacher prompt (7 layers), difficulty hint, summary prompt
 │   ├── firebase/        # Config, admin, auth, firestore, learning path, vectorSearch
 │   ├── gemini/          # Embeddings, Flash client, evaluateMastery, suggestNextTopic
-│   ├── mcp/             # mathProblem + topic-boundary detector
+│   ├── mcp/             # mathProblem, reading/spelling detectors, topic-boundary, getTopicGrade
 │   └── upstash/         # ratelimit
 ├── store/               # Zustand: useAuthStore, useChildStore, useSessionStore
 └── types/               # Shared TypeScript types, including MASTERED_SCORE (90)
@@ -225,4 +273,4 @@ src/
 
 ---
 
-*Built with Next.js · Firebase · Claude · Gemini · Tailwind CSS · Vercel*
+*Built with Next.js · Firebase · Claude · Gemini · ElevenLabs · Tailwind CSS · Vercel*
