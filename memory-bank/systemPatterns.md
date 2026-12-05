@@ -36,8 +36,8 @@ Browser (Child or Parent)
    │  External Services                         │
    │  Claude (Anthropic) — chat + summary       │
    │  Gemini (Google)    — embeddings + Flash evaluator (parent-only)      │
-   │  ElevenLabs         — TTS stream via /api/tts (playback UI later)    │
-   │  Web Speech API     — browser mic input via useSpeechInput (UI later)│
+   │  ElevenLabs         — TTS stream via /api/tts (playback UI PR 3-28)  │
+   │  Web Speech API     — browser mic via useSpeechInput + MicrophoneButton │
    │  Firebase Auth      — parent auth          │
    │  Firestore          — sessions + summaries │
    │  Firestore (curriculum_chunks) — RAG store  │
@@ -209,7 +209,7 @@ type ApiResult<T> =
 - Learning path live dashboard: `subscribeToLearningPath()` in `firestore.ts` (client SDK `onSnapshot`)
 - Voice settings: client reads via `getVoiceSettings` in `firestore.ts`; parent toggles go through `POST /api/settings/voice` (Admin SDK write). Parent dashboard loads `voiceEnabled` into `useChildStore` on mount (fail closed → false). `VoiceSettingsCard` shows the COPPA disclosure before enabling
 - TTS: `POST /api/tts` verifies Firebase auth, then Admin-reads `users/{uid}/settings/voice` and refuses unless `voiceEnabled === true`. Rate limit 60/hr (`rl:tts`). Body is `{ text, characterId }`; `elevenlabsVoiceId` comes from `getCharacterById` — never from the client. Text is sanitized (HTML/markdown stripped, max 500 chars) then streamed from ElevenLabs as `audio/mpeg`. `ELEVENLABS_API_KEY` never leaves the server. Playback UI is later Sprint 4 work.
-- Speech input: `useSpeechInput` (`src/hooks/useSpeechInput.ts`) wraps `window.SpeechRecognition || window.webkitSpeechRecognition`. Language `en-US`. Auto-stops after 8s of silence. Final results fire `onTranscript`. Errors are logged with the browser code but the hook only exposes child-safe plain English. Audio stays in the browser speech provider — Spark Tutor does not store voice data. Mic button wiring is PR 3-27.
+- Speech input: `useSpeechInput` (`src/hooks/useSpeechInput.ts`) wraps `window.SpeechRecognition || window.webkitSpeechRecognition`. Language `en-US`. Auto-stops after 8s of silence. Final results fire `onTranscript`. Errors are logged with the browser code but the hook only exposes child-safe plain English. Audio stays in the browser speech provider — Spark Tutor does not store voice data. `MicrophoneButton` (PR 3-27) mounts in `ChatInput` only when `voiceEnabled` and `isSupported`; tap starts listening; transcript sets the input and auto-submits via the same `onSend` path as typing.
 - Real-time data (parent dashboard) uses `subscribeToSessions()` → `onSnapshot` with cleanup in `useEffect`
 
 ### 9. Error Handling Pattern

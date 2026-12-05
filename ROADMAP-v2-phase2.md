@@ -649,7 +649,7 @@
 ### PR 3-27 · Microphone Button in Child UI
 **Branch:** `feature/microphone-button`
 
-- [ ] Create `/src/components/child/MicrophoneButton.tsx`:
+- [x] Create `/src/components/child/MicrophoneButton.tsx`:
   - Renders ONLY when `voiceEnabled === true` in `useChildStore`
   - When `isSupported === false`: renders nothing (no error shown to child)
   - Large circular button, minimum 56px, sits left of Send button
@@ -660,10 +660,12 @@
   - On tap: calls `startListening()`
   - When transcript arrives: sets chat input value + auto-submits (same as typing)
   - `aria-label="Speak your answer"`, `aria-pressed` reflects listening state
-- [ ] Update `ChatInput.tsx` to render `MicrophoneButton` alongside Send button
-- [ ] Verify: when voice is OFF (default) — mic button completely absent, layout unchanged
-- [ ] Verify on 375px: mic + send buttons fit without overlap
-- [ ] Commit: `feat(child-ui): add microphone button — renders only when voice is enabled`
+- [x] Update `ChatInput.tsx` to render `MicrophoneButton` alongside Send button
+- [x] Verify: when voice is OFF (default) — mic button completely absent, layout unchanged
+- [x] Verify on 375px: mic + send buttons fit without overlap
+- [x] Commit: `feat(child-ui): add microphone button — renders only when voice is enabled`
+
+> **Note (5 Dec 2026):** Commit `9f8ea7d` on `feature/microphone-button`, fast-forwarded to local `dev`. Mic uses character `colors.primary`, hides when voice off or speech unsupported. Transcript fills input then `onSend` (same path as typing). No TTS playback in this PR.
 
 ---
 

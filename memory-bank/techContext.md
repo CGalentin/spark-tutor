@@ -153,7 +153,7 @@ src/hooks/useStars.ts             ← awardStar() — updates store + syncs to F
 src/hooks/useSessionHistory.ts    ← onSnapshot subscription to parent's session list
 src/hooks/useLiveSession.ts       ← newest session with no endedAt, plus the latest evaluation score
 src/hooks/useLearningPath.ts      ← one subject's learning path, plus approve and reject API calls
-src/hooks/useSpeechInput.ts       ← Web Speech API wrapper (en-US, 8s silence); not wired to chat UI until PR 3-27
+src/hooks/useSpeechInput.ts       ← Web Speech API wrapper (en-US, 8s silence); used by MicrophoneButton
 
 # Child UI components
 src/components/child/StarBurst.tsx               ← CSS keyframe pop animation overlay
@@ -163,6 +163,7 @@ src/components/child/WellDoneScreen.tsx          ← post-session celebration sc
 src/components/child/AnimatedAvatar.tsx          ← SVG avatar wrapper with idle/thinking/celebrating states
 src/components/child/ActivityButtons.tsx         ← math/reading/spelling shortcuts above ChatInput; same handleSend path
 src/components/child/GradeSubjectBadge.tsx       ← read-only "Math · Kindergarten" under mascot; from useSessionStore
+src/components/child/MicrophoneButton.tsx        ← mic left of Send; only when voiceEnabled + speech supported
 src/components/child/avatars/                    ← 8 SVG avatar components + index.ts with getAvatarComponent()
 src/components/ui/                               ← Shadcn components (do not edit)
 
