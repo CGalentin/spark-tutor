@@ -3,7 +3,15 @@
 
 export type { CharacterConfig, CharacterVoice } from './character';
 
-export type { Subject, MessageRole, Message, SessionSummary, Session } from './session';
+export type {
+  Subject,
+  MessageRole,
+  Message,
+  SessionSummary,
+  Session,
+  VoiceSettings,
+} from './session';
+export { DEFAULT_SPEECH_RATE } from './session';
 
 export type {
   ApiResult,
@@ -40,6 +48,9 @@ export type {
   ApproveTopicResponse,
   RejectTopicRequest,
   RejectTopicResponse,
+  VoiceSettingsRequest,
+  VoiceSettingsResponse,
+  TtsRequest,
 } from './api';
 
 export type { CurriculumChunk, RankedChunk, GradeBand } from './rag';

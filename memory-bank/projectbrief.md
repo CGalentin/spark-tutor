@@ -4,7 +4,8 @@
 Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. Children pick and name a mascot character (the "Spark Squad"), then learn Math, Reading/ELA, and Science through Socratic AI conversations. Parents receive automatic session summaries after each session.
 
 **v1 (shipped):** K-1 chat, RAG, parent dashboard, MCP math problems — live at https://spark-tutor-app.vercel.app  
-**v2 (in progress):** AI Intelligence Layer — grade-band prompts (K–3), agentic learning path, evaluator agent, parent topic approval.
+**v2 Phase 1 (shipped):** AI Intelligence Layer — grade-band prompts (K–3), agentic learning path, evaluator agent, parent topic approval.  
+**v2 Phase 2 (complete on local `dev`; production cutover when asked):** 8 Spark Squad characters, reading quiz + spelling MCP, Science subject + K–3 corpus, parent-gated voice (Web Speech + ElevenLabs).
 
 ## Core Requirements
 - Children (K–3) interact with a named mascot via a chat UI
@@ -18,7 +19,7 @@ Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. 
 | User | What They Do |
 |---|---|
 | Child (K–3) | Picks a character, names it, chats to learn Math, Reading, or Science |
-| Parent | Creates account, views dashboard, reads session summaries, sees a live session card while one is open, can approve or keep the current topic, and can open a learning-path timeline of scores |
+| Parent | Creates account, views dashboard, reads session summaries, sees a live session card while one is open, can approve or keep the current topic, can open a learning-path timeline of scores, and can opt in to voice mode (mic + TTS playback in child chat when on) |
 
 ## COPPA Rules (Non-Negotiable)
 - Never collect child's real name, age, school, photo, or location
@@ -33,10 +34,16 @@ Spark Tutor is an AI tutoring app for children in Kindergarten through Grade 3. 
 4. App deployed live on Vercel with zero build errors
 5. Privacy policy page live
 
-## Success Criteria (v2 — in progress)
+## Success Criteria (v2 Phase 1 — met)
 1. Claude's voice and question complexity follow the selected grade band
 2. A learning path document exists per parent + subject in Firestore
 3. Parent can see and approve the AI-suggested next topic
+
+## Success Criteria (v2 Phase 2 — met on local `dev`)
+1. Eight Spark Squad characters with SVG avatars and distinct ElevenLabs voices
+2. Reading quiz and spelling MCP tools keep answers server-side
+3. Science is a first-class subject with K–3 RAG chunks
+4. Parent-gated voice: Web Speech input + ElevenLabs TTS, off by default
 
 ## Repository
 - GitHub: https://github.com/CGalentin/spark-tutor

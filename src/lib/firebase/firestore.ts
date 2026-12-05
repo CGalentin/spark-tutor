@@ -4,17 +4,27 @@
 import {
   doc,
   getDoc,
+  setDoc,
   collection,
   query,
   orderBy,
   onSnapshot,
   getDocs,
   type DocumentData,
+  type Timestamp,
   type Unsubscribe,
 } from 'firebase/firestore';
 import { db } from './config';
 import { isGradeBand } from '@/constants/gradeBands';
-import type { DifficultyHint, EvaluationResult, LearningPath, Session, Subject } from '@/types';
+import {
+  DEFAULT_SPEECH_RATE,
+  type DifficultyHint,
+  type EvaluationResult,
+  type LearningPath,
+  type Session,
+  type Subject,
+  type VoiceSettings,
+} from '@/types';
 
 /** Reads evaluator scores saved on a session. Skips any entry that is not a real score. */
 function readEvaluations(value: unknown): EvaluationResult[] {
@@ -179,4 +189,74 @@ export function subscribeToLearningPath(
     },
     (error) => onError(error),
   );
+}
+
+/** Keeps speechRate inside the allowed 0.8–1.2 range; falls back to the default. */
+function readSpeechRate(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return DEFAULT_SPEECH_RATE;
+  }
+
+  if (value < 0.8 || value > 1.2) {
+    return DEFAULT_SPEECH_RATE;
+  }
+
+  return value;
+}
+
+/** Reads consent time from Firestore. Missing or invalid values become null. */
+function readVoiceConsentAt(value: unknown): Timestamp | null {
+  if (
+    typeof value === 'object' &&
+    value !== null &&
+    'toDate' in value &&
+    typeof (value as { toDate: unknown }).toDate === 'function'
+  ) {
+    return value as Timestamp;
+  }
+
+  return null;
+}
+
+/**
+ * Fetches the parent's voice settings document.
+ * Path: users/{parentUID}/settings/voice
+ * Returns null when the document does not exist yet (voice stays off).
+ */
+export async function getVoiceSettings(parentUID: string): Promise<VoiceSettings | null> {
+  try {
+    const settingsRef = doc(db, 'users', parentUID, 'settings', 'voice');
+    const settingsSnap = await getDoc(settingsRef);
+
+    if (!settingsSnap.exists()) {
+      return null;
+    }
+
+    const data = settingsSnap.data() as DocumentData;
+
+    return {
+      voiceEnabled: data['voiceEnabled'] === true,
+      voiceConsentAt: readVoiceConsentAt(data['voiceConsentAt']),
+      speechRate: readSpeechRate(data['speechRate']),
+    };
+  } catch (error) {
+    throw error;
+  }
+}
+
+/**
+ * Creates or merges fields on the parent's voice settings document.
+ * Path: users/{parentUID}/settings/voice
+ * Partial updates leave other fields unchanged (setDoc merge).
+ */
+export async function updateVoiceSettings(
+  parentUID: string,
+  settings: Partial<VoiceSettings>,
+): Promise<void> {
+  try {
+    const settingsRef = doc(db, 'users', parentUID, 'settings', 'voice');
+    await setDoc(settingsRef, settings, { merge: true });
+  } catch (error) {
+    throw error;
+  }
 }

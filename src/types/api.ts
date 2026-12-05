@@ -286,3 +286,27 @@ export interface RejectTopicRequest {
 export interface RejectTopicResponse {
   rejected: true;
 }
+
+/** Request body sent to POST /api/settings/voice. Parent dashboard only. */
+export interface VoiceSettingsRequest {
+  /** True when the parent is turning voice mode on. */
+  voiceEnabled: boolean;
+  /**
+   * ISO timestamp from when the COPPA disclosure modal was confirmed.
+   * Required when voiceEnabled is true — proves the modal was shown.
+   */
+  consentTimestamp?: string;
+}
+
+/** Successful response from POST /api/settings/voice. */
+export interface VoiceSettingsResponse {
+  voiceEnabled: boolean;
+}
+
+/** Request body sent to POST /api/tts. Character voice ID is looked up server-side. */
+export interface TtsRequest {
+  /** Mascot reply text to speak — sanitized and capped at 500 characters on the server. */
+  text: string;
+  /** Spark Squad character id — used to look up elevenlabsVoiceId from constants. */
+  characterId: string;
+}

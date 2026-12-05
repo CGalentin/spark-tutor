@@ -4,67 +4,61 @@ Stop. Do not start this prompt's work in the same chat that wrote it.
 
 ## Where the last session stopped
 
-Date: 26 Nov 2026. PR 3-21 **complete and live**. Merge on `main` is `16948c2`. Production https://spark-tutor-app.vercel.app.
+Date: 5 Dec 2026. **PR 3-30 done** (docs + quality gates). Commit `ea67e79` on local `dev`. Phase 2 app work is complete. Deploy, live smoke, and `dev` → `main` were **not** run — left open until you ask in that message. Sprint 3 remains live at https://spark-tutor-app.vercel.app (main merge `16948c2`).
 
-**Sprint 3 status — done**
-- Done: 3-13 → 3-21 (curriculum, Science, grades 2–3, promote, badge, test, deploy, merge)
-- Next chat is **Sprint 4 / PR 3-22 only** (ElevenLabs account + voice assignment)
+**Phase 2 status**
+- Done: PRs 3-01 through 3-30 (3-30 deploy/smoke/merge boxes still open until asked)
+- Do not start Phase 3 unless this prompt says so
 
 Git / corpus facts:
-- Confirm: `git merge-base --is-ancestor b668464 HEAD` and `git merge-base --is-ancestor 16948c2 origin/main`
+- Confirm: `git merge-base --is-ancestor ea67e79 HEAD`
+- Confirm: `git merge-base --is-ancestor 674c311 HEAD` (PR 3-29)
+- Confirm: `git merge-base --is-ancestor f4f2215 HEAD` (PR 3-28)
+- Confirm: `git merge-base --is-ancestor 16948c2 origin/main` (Sprint 3 feature merge)
+- Local `dev` tip should include `ea67e79`. `main` tip differs because `main` has merge commits — that is OK
 - Corpus **6570** (math 264, reading 3543, science 2763)
-- `origin/main` has Sprint 3 merge `16948c2` (still contains older `cba97ab` / `0b3db03` / `c0576bd`)
 - Math path unchanged: Counting to 20, suggestion Shapes, `parentApproved` false, history 100 / 40 / 30 / 92
 - 26 Sep Blip session still open — do not end it
-- Science path on the test parent may be grade 2 / Weather patterns after the 3-21 promote/safety checks (Math must stay as above)
+- Science path on the test parent may still be grade 2 / Weather patterns from the 3-21 promote/safety checks (Math must stay as above)
+- Voice left OFF after 3-29. `ELEVENLABS_API_KEY` is in `.env.local`, empty in `.env.example`, and on Vercel Production + Development. Do not print the key.
 
 `AGENTS.md` and `spark_tutor_build_bible_2.docx` stay dirty on purpose unless I say otherwise in that chat.
+
+---
 
 Copy everything below the line.
 
 ---
 
-I'm building Spark Tutor v2 Phase 2. Read these files before you touch anything. Do not edit, commit, or create a branch until they are read:
+I'm building Spark Tutor. Read these files before you touch anything. Do not edit, commit, or create a branch until they are read:
 
-- Every file in `memory-bank/`, including `README.md`, `next-session-prompt.md`, `activeContext.md`, `progress.md`, `productContext.md`, `systemPatterns.md`, `techContext.md`, and `projectbrief.md`
-- Follow the close-out process in `memory-bank/README.md` after the PR (update memory bank + roadmap, then refresh this prompt)
+- Every file in `memory-bank/`, including `README.md`, `next-session-prompt.md`, `activeContext.md`, `progress.md`, `productContext.md`, `systemPatterns.md`, and `techContext.md`, and `projectbrief.md`
+- Follow the close-out process in `memory-bank/README.md` after the work (update memory bank + roadmap, then refresh this prompt)
 - `.cursorrules` in the parent `TutorApp` folder (`C:\Users\GauntletAI\Desktop\GauntletAI\TutorApp\.cursorrules`)
 - `CLAUDE.md`
 - `ROADMAP-v2_1.md` (Phase 1; already shipped — do not check off Phase 2 work there)
-- `ROADMAP-v2-phase2.md` — Sprint 4 intro, then **PR 3-22 only** (also skim PR 3-23 so you know what comes next, but do not implement it)
+- `ROADMAP-v2-phase2.md` — Phase 2 is complete on local `dev`; open boxes are deploy / smoke / `main` merge only
 
 If those files disagree with this message, follow this message.
 
 Confirm git before editing. Shell is PowerShell. Use `;` between commands. Do not use `&&`. `git commit -m "message"` is fine.
 
-`origin/main` should contain merge `cba97ab` and should still contain `0b3db03` and `c0576bd`. Local `dev` must contain `b668464` (`git merge-base --is-ancestor b668464 HEAD`). `dev` and `main` are not the same hash because `main` has merge commits. Local `dev` is ahead of `origin/dev` — that is expected. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
+`origin/main` should contain merge `16948c2` (Sprint 3) and should still contain `cba97ab`, `0b3db03`, and `c0576bd`. Local `dev` must contain `ea67e79`, `674c311`, `f4f2215`, `9f8ea7d`, `1a4b67d`, `46d4a27`, `6c2b6bf`, `12c15f1`, `f9c2c8f`, and `b668464`. `dev` and `main` are not the same hash because `main` has merge commits. If those commits are missing, stop and tell me. Do not force-push. Do not merge to `main` unless I explicitly say to merge in that same message. Do not push unless I explicitly say to push in that same message. Do not run `vercel --prod` unless I explicitly say to deploy in that same message.
 
-This session is **PR 3-22 only** from `ROADMAP-v2-phase2.md`. Work on a feature branch off local `dev`. Do not start PR 3-23.
+**Phase 2 is complete on local `dev`.** This chat is only for cutover when I ask, or for clarifying questions — not for Phase 3 build work.
 
-v1 Week 2 PRs 2-01 through 2-10, and v1 Week 3 PRs 3-01 through 3-06, are already done. Phase 2 work uses the numbers in `ROADMAP-v2-phase2.md`. Do not mix them up. Do not redo PRs 2-28 or Phase 2 PRs 3-01 through 3-21.
+If I ask to deploy / merge / smoke-test Phase 2:
 
-PR 3-22 · ElevenLabs Account + Voice Assignment
+- Deploy: `vercel --prod` — **only if I explicitly say to deploy in that same message**
+- Smoke test live URL (after deploy, when asked):
+  - New character select screen (8 cards)
+  - Reading quiz button → quiz appears
+  - Science subject → session starts
+  - Voice opt-in → mic appears → speech → mascot speaks back
+- Merge `dev` → `main` — **only if I explicitly say to merge in that same message**
+- Then check off the remaining PR 3-30 boxes in `ROADMAP-v2-phase2.md` and refresh the memory bank
 
-I am newer to coding. Before you edit a file, tell me in plain language what you are about to change and why. After the edits, list each file, what changed, and why.
-
-Follow the checklist in `ROADMAP-v2-phase2.md` for PR 3-22:
-
-- Create an ElevenLabs account (free tier is fine) if not already done
-- Pick one voice per Spark Squad character that fits personality — all 8
-- Copy each Voice ID into a private note (do NOT commit secrets)
-- Confirm `elevenlabsVoiceId` exists on `CharacterConfig` (may already be present as `''`)
-- Fill voice IDs for all 8 characters in `src/constants/characters.ts`
-- Add `ELEVENLABS_API_KEY=` to `.env.local` (your key) and empty `ELEVENLABS_API_KEY=` to `.env.example`
-- Run: `npx tsc --noEmit` — zero errors
-- Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs`
-
-After the work, follow `memory-bank/README.md` before you stop:
-
-- Update `activeContext.md` and `progress.md`
-- Check off PR 3-22 in `ROADMAP-v2-phase2.md` (not `ROADMAP-v2_1.md`)
-- If architecture changed, update `systemPatterns.md` and `techContext.md` in the docs commit
-- If product wording is stale, update `productContext.md` / `projectbrief.md`
-- Refresh `next-session-prompt.md` for PR 3-23, then make a separate docs commit
+Do not rebuild voice features. Do not print or commit API keys. Do not commit `.env.local`.
 
 Do not end the 26 Sep Blip session. Do not end older unended sessions. Do not reset the Math path permanently. Do not change Science / Math / Reading topic names in `TOPIC_MAP` except if a typo blocks grade lookup (ask first).
 
@@ -78,21 +72,12 @@ Decisions already made. Do not undo them:
 - Do not run a six-message lesson to force a star. The chat celebrate check stays open.
 - The name question still uses the character emoji, as in "What will you name your 🐻?". Leave that sentence.
 
-Character facts already in the code:
-
-- Bram: id `bram`, type `bear`, card `bg-amber-500` / `text-amber-800`, emoji 🐻, SVG in `BramAvatar.tsx`, `viewBox="0 0 120 120"`
-- Stella: id `stella`, type `starfish`, card `bg-rose-400` / `text-rose-600`, emoji ⭐, SVG in `StellaAvatar.tsx`, same 120 viewBox
-- The live avatars use 120, not the roadmap's 150. Keep it that way.
-- Before PR 3-22, `elevenlabsVoiceId` is `''` on all 8 characters — fill them in this PR
-
 Leave the Shapes suggestion in place. Math stays on Counting to 20. `suggestedNextTopic` is Shapes. `parentApproved` is false. `topicsCompleted` is still only Counting to 10. History in saved order: Counting to 10 score 100 at `2026-09-26T17:55:51.558Z`, Counting to 20 score 40 and score 30 both at `2026-09-26T17:56:08.773Z`, then Counting to 20 score 92 at `2026-10-10T23:03:46.508Z`. The last two scores are 30 and 92, so the next Math chat uses the normal hint. Do not reset the path.
 
 One PR 2-25 checkbox is still open: "Verify all new endpoints return 429 with plain-English message on limit hit." Do not redo 2-25 to close that box.
 
 Three PR 2-26 boxes stay open on purpose. The Phase 1 "Zero ESLint warnings" box stays open. The PR 3-04 phone celebrate box stays open.
 
-PR 3-21 note: Sprint 3 live 26 Nov 2026. Science evaluate score 95. Promote Ecosystems → grade 2; same-grade Weather patterns left grade unchanged. Math path untouched. Merge `16948c2` on `main`.
-
-After 3-22, next is PR 3-23 (voice settings Firestore). Do not do 3-23 in this chat unless the prompt is for 3-23.
+Phase 3 ideas in the roadmap (siblings, teacher dashboard, streaks, freemium) are planning only. Do not start them unless I paste a Phase 3 prompt.
 
 Live site: https://spark-tutor-app.vercel.app

@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 3 complete and live.** 3-13–3-21 done. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: Sprint 4 / PR 3-22.
+**Phase 2 complete on local `dev` (docs + quality gates).** PR 3-30 done (`ea67e79`). Deploy / live smoke / `dev` → `main` still open until asked. Voice stack PRs 3-22–3-29 remain on `dev`. Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: deploy + merge when asked, or Phase 3 planning only.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -85,6 +85,20 @@
 | 3-20 | Grade + Subject Badge in Child UI | `feature/grade-subject-badge` | ✅ Commit `b668464`. Read-only "Math · Kindergarten" under avatar |
 | 3-21 | Sprint 3 Test + Deploy | `dev` | ✅ Live. Merge `16948c2` on `main` |
 
+## Phase 2 Sprint 4 — PR Checklist
+
+| PR | Title | Branch | Status |
+|---|---|---|---|
+| 3-22 | ElevenLabs Account + Voice Assignment | `feature/elevenlabs-setup` | ✅ Commit `f9c2c8f`. Merged to local `dev` |
+| 3-23 | Voice Settings Firestore + Types | `feature/voice-settings-firestore` | ✅ Commit `12c15f1`. Merged to local `dev` |
+| 3-24 | Parent Voice Opt-In UI | `feature/parent-voice-settings` | ✅ Commit `6c2b6bf`. Merged to local `dev` |
+| 3-25 | ElevenLabs TTS API Route | `feature/elevenlabs-tts-route` | ✅ Commit `46d4a27`. Merged to local `dev` |
+| 3-26 | Web Speech API Input Hook | `feature/web-speech-input` | ✅ Commit `1a4b67d`. Merged to local `dev` |
+| 3-27 | Microphone Button in Child UI | `feature/microphone-button` | ✅ Commit `9f8ea7d`. Merged to local `dev` |
+| 3-28 | TTS Playback After Mascot Response | `feature/tts-playback` | ✅ Commit `f4f2215`. Merged to local `dev` |
+| 3-29 | Voice Mode End-to-End Test | `feature/voice-e2e-test` | ✅ Commit `674c311` (allow-empty). Merged to local `dev` |
+| 3-30 | Sprint 4 Deploy + Phase 2 README | `dev` | ✅ Commit `ea67e79`. Docs + tsc/eslint/build. Deploy / smoke / `main` merge still open until asked |
+
 ---
 
 ## v2 Sprint 1 — What Works / What's Left
@@ -138,16 +152,27 @@
 - PR 3-19: Approve promotes `currentGrade` when the approved topic is in a different TOPIC_MAP grade; same-grade (Shapes on K) does not promote. Response includes `gradeChanged` / `newGrade`
 - PR 3-20: Child chat header shows a read-only grade/subject badge (`GradeSubjectBadge`) from the session store — e.g. "Math · Kindergarten"
 - PR 3-21 local: Science K path + 6 chats + evaluate score 95 + mastery entry; grade-2 Math voice longer then reset to K; Science Ecosystems promote → grade 2; same-grade Weather patterns → grade unchanged; Math path + old opens untouched; `tsc` + build clean
+- PR 3-22: all 8 characters have ElevenLabs Voice IDs in `characters.ts`; empty `ELEVENLABS_API_KEY=` in `.env.example`; real key stays in `.env.local`
+- PR 3-23: `VoiceSettings` type; `getVoiceSettings` / `updateVoiceSettings` at `users/{parentUID}/settings/voice`; `voiceEnabled` on `useChildStore` (default false; dashboard loads it)
+- PR 3-24: `VoiceSettingsCard` on parent dashboard (COPPA disclosure modal); `POST /api/settings/voice` (auth, 20/hr, Admin SDK write); Shadcn Switch + Dialog
+- PR 3-25: `POST /api/tts` streams ElevenLabs `audio/mpeg`; auth + `voiceEnabled` gate + 60/hr; voice ID from character constants; key on Vercel Production + Development
+- PR 3-26: `useSpeechInput` wraps Web Speech API (en-US, 8s silence, child-safe errors)
+- PR 3-27: `MicrophoneButton` in child chat — only when voice enabled + speech supported; transcript auto-submits
+- PR 3-28: `useTTSPlayback` + chat wiring — speaks mascot replies when voice on; tap avatar to stop
+- PR 3-29: Voice e2e passed — COPPA opt-in, mic + TTS path, voice-off/unsupported fallbacks, TTS 401/403, no key leak. Voice left OFF. Math path untouched
+- PR 3-30: README + CLAUDE Phase 2 docs; `tsc` / eslint / build clean; commit `ea67e79` on local `dev`. Deploy, live smoke, and `dev` → `main` wait for an explicit ask
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Sprint 4 / PR 3-22: ElevenLabs account + voice IDs on all 8 characters
-- Merge leftover docs notes only when the user asks
+- Phase 2 production cutover: `vercel --prod` + live smoke + merge `dev` → `main` when asked
+- Phase 3 (planning only): sibling profiles, teacher dashboard, streaks, freemium
+- Merge leftover docs notes (`AGENTS.md`, bible docx) only when the user asks
 
 **Live in production**
 - Sprint 3 at https://spark-tutor-app.vercel.app: K–3 Math/Reading/Science, Science button, grade promotion, grade/subject badge, reading quiz + spelling, learning path, evaluator
+- Voice stack + Phase 2 README are on local `dev` until deploy
 - RAG corpus in Firestore: **6570** (math 264, reading 3543, science 2763)
 
 ---

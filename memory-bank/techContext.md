@@ -34,11 +34,11 @@ ts-node                 ← run TypeScript scripts outside the Next.js bundler
 dotenv                  ← load .env.local in scripts
 husky@^9.1.7            ← pre-commit hook runner; "prepare": "husky" in scripts
 lint-staged@^16.4.0     ← runs formatters/linters only on staged files
+@types/web              ← browser Web Speech API typings helper (PR 3-26); hook still declares local SpeechRecognition shapes
 ```
 
 ## Environment Variables
-All stored in `.env.local` (gitignored, never committed). All 11 keys are filled.
-See `.env.example` for key names (committed, safe — no values).
+All stored in `.env.local` (gitignored, never committed). See `.env.example` for key names (committed, safe — no values).
 
 ```
 # Firebase Client (NEXT_PUBLIC_ = safe for browser)
@@ -57,6 +57,7 @@ FIREBASE_ADMIN_PRIVATE_KEY          ✅ filled
 # AI APIs (server-side only)
 ANTHROPIC_API_KEY                   ✅ filled
 GEMINI_API_KEY                      ✅ filled
+ELEVENLABS_API_KEY                  ✅ local (.env.local); Vercel Production + Development (Preview CLI needs branch flag)
 
 # Upstash Redis (server-side only — rate limiting)
 UPSTASH_REDIS_REST_URL              ✅ filled (Vercel: Production + Preview; local: .env.local)
@@ -81,7 +82,7 @@ UPSTASH_REDIS_REST_TOKEN            ✅ filled (Vercel: Production + Preview; lo
 src/lib/firebase/config.ts        ← Firebase singleton init, exports auth + db
 src/lib/firebase/admin.ts         ← Firebase Admin SDK init; exports adminAuth, adminDb, verifyAuthToken()
 src/lib/firebase/auth.ts          ← signIn, signUp, signOut, onAuthChange
-src/lib/firebase/firestore.ts     ← getSession, getSessions, subscribeToSessions(), subscribeToLearningPath() (client SDK)
+src/lib/firebase/firestore.ts     ← getSession, getSessions, subscribeToSessions(), subscribeToLearningPath(), getVoiceSettings(), updateVoiceSettings() (client SDK)
 src/lib/firebase/learningPath.ts  ← get/create/update/saveMastery (Admin SDK — API routes only)
 src/lib/firebase/vectorSearch.ts  ← saveChunk(), chunkExists(), queryByEmbedding(), countChunks()
 
@@ -109,6 +110,8 @@ src/app/api/mcp/spelling/verify/route.ts ← checks one attempt; praise or hint;
 src/app/api/evaluate/route.ts          ← Gemini Flash mastery score; saves evaluations[] + learning path; suggestNextTopic when mastered
 src/app/api/learning-path/approve/route.ts ← parent approves next topic; updates currentTopic, topicsCompleted, parentApproved; promotes currentGrade when topic crosses grade
 src/app/api/learning-path/reject/route.ts  ← parent clears suggestedNextTopic; currentTopic unchanged
+src/app/api/settings/voice/route.ts        ← parent voice opt-in; auth + 20/hr; Admin write to users/{uid}/settings/voice; consent required to enable
+src/app/api/tts/route.ts                   ← ElevenLabs TTS; auth + voiceEnabled gate + 60/hr; voice ID from character constants; streams audio/mpeg
 src/app/api/session/start/route.ts     ← reads or creates learning path first; teaches currentTopic while a suggestion waits; saves topic, grade, difficultyHint on the session; returns sessionId + learningPath summary
 src/app/api/session/star/route.ts      ← increments starsEarned in Firestore
 src/app/api/session/end/route.ts       ← writes endedAt; fire-and-forgets /api/summary
@@ -116,7 +119,7 @@ src/app/api/summary/route.ts           ← sends transcript and session evaluati
 
 # Types
 src/types/index.ts                ← central re-export for all shared types
-src/types/session.ts              ← Subject ('math'|'reading'|'science'), Message, Session, SessionSummary
+src/types/session.ts              ← Subject ('math'|'reading'|'science'), Message, Session, SessionSummary, VoiceSettings, DEFAULT_SPEECH_RATE
 src/types/rag.ts                  ← CurriculumChunk, RankedChunk, GradeBand ('K'|'1'|'2'|'3'|'K-1' — RAG chunk metadata)
 src/types/learningPath.ts         ← TopicMastery, LearningPath, EvaluationResult, LearningPathContext, MASTERED_SCORE (90)
 src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade), SessionStartRequest/Response
@@ -125,20 +128,22 @@ src/types/api.ts                  ← ApiResult<T>, ChatRequest (optional grade)
                                      EvaluateRequest/EvaluateResponse,
                                      ApproveTopicRequest/ApproveTopicResponse,
                                      RejectTopicRequest/RejectTopicResponse,
-                                     QuizQuestion, ReadingQuizRequest, ReadingQuizResponse,
+  VoiceSettingsRequest/VoiceSettingsResponse,
+  TtsRequest,
+  QuizQuestion, ReadingQuizRequest, ReadingQuizResponse,
                                      ReadingQuizVerifyRequest, ReadingQuizVerifyResponse,
                                      SpellingWord, SpellingRequest, SpellingResponse,
                                      SpellingVerifyRequest, SpellingVerifyResponse
 
 # Constants + State
 src/constants/index.ts            ← barrel: grade bands, prompts, topic map
-src/constants/characters.ts       ← all 6 Spark Squad character configs
+src/constants/characters.ts       ← all 8 Spark Squad character configs (each has elevenlabsVoiceId)
 src/constants/prompts.ts          ← BASE_TUTOR_RULES, SUMMARY_SYSTEM_PROMPT
 src/constants/gradeBands.ts       ← tutoring GradeBand 'K'|'1'|'2'|'3' + GRADE_BAND_CONFIGS
 src/constants/gradeBandPrompts.ts ← GRADE_BAND_PROMPT strings (Layer 4)
 src/constants/topicMap.ts         ← TOPIC_MAP + getTopics() (math/reading/science K–3; science has real topics)
 src/constants/subjects.ts         ← SUBJECTS, MAX_SESSION_STARS (legacy GRADE_BANDS still K|1 for RAG-era constants)
-src/store/useChildStore.ts        ← character selection state
+src/store/useChildStore.ts        ← character selection state + voiceEnabled (default false; set from dashboard)
 src/store/useSessionStore.ts      ← active session state (sessionId, subject, currentTopic, currentGrade, stars, messageCount, topicMessageCount)
 src/store/useAuthStore.ts         ← auth state mirror (parentUID, isAuthenticated)
 
@@ -148,6 +153,8 @@ src/hooks/useStars.ts             ← awardStar() — updates store + syncs to F
 src/hooks/useSessionHistory.ts    ← onSnapshot subscription to parent's session list
 src/hooks/useLiveSession.ts       ← newest session with no endedAt, plus the latest evaluation score
 src/hooks/useLearningPath.ts      ← one subject's learning path, plus approve and reject API calls
+src/hooks/useSpeechInput.ts       ← Web Speech API wrapper (en-US, 8s silence); used by MicrophoneButton
+src/hooks/useTTSPlayback.ts       ← fetches /api/tts, plays audio blob; used by child chat when voice on
 
 # Child UI components
 src/components/child/StarBurst.tsx               ← CSS keyframe pop animation overlay
@@ -157,6 +164,8 @@ src/components/child/WellDoneScreen.tsx          ← post-session celebration sc
 src/components/child/AnimatedAvatar.tsx          ← SVG avatar wrapper with idle/thinking/celebrating states
 src/components/child/ActivityButtons.tsx         ← math/reading/spelling shortcuts above ChatInput; same handleSend path
 src/components/child/GradeSubjectBadge.tsx       ← read-only "Math · Kindergarten" under mascot; from useSessionStore
+src/components/child/MicrophoneButton.tsx        ← mic left of Send; only when voiceEnabled + speech supported
+src/components/child/MascotAvatar.tsx            ← header avatar; pulsing border + tap-to-stop while TTS plays
 src/components/child/avatars/                    ← 8 SVG avatar components + index.ts with getAvatarComponent()
 src/components/ui/                               ← Shadcn components (do not edit)
 
@@ -175,7 +184,10 @@ src/components/parent/TopicSuggestionCard.tsx ← approve or keep the current to
 src/components/parent/LearningPathHistory.tsx ← timeline card below session history
 src/components/parent/LearningPathSubjectSection.tsx ← Math or Reading scores, newest five visible
 src/components/parent/LearningPathScoreList.tsx ← one score row: topic, grade, band, date
+src/components/parent/VoiceSettingsCard.tsx ← voice mode switch + COPPA Dialog; posts to /api/settings/voice
 src/components/ui/collapsible.tsx ← Shadcn collapsible (Base UI). Do not hand-edit
+src/components/ui/switch.tsx ← Shadcn switch (Base UI). Do not hand-edit
+src/components/ui/dialog.tsx ← Shadcn dialog (Base UI). Do not hand-edit
 
 # Scripts (ts-node, not bundled)
 tsconfig.scripts.json             ← CommonJS tsconfig for ts-node scripts

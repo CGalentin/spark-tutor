@@ -30,7 +30,7 @@
 - [ ] Sprint 1 — New Spark Squad Characters
 - [x] Sprint 2 — Reading Quiz + Spelling MCP Tools
 - [x] Sprint 3 — Grades 2-3 + Science Curriculum
-- [ ] Sprint 4 — Voice Input + ElevenLabs TTS
+- [x] Sprint 4 — Voice Input + ElevenLabs TTS
 
 ---
 
@@ -534,8 +534,8 @@
 
 > Manual setup step. Do this before writing any code.
 
-- [ ] Create an ElevenLabs account at elevenlabs.io (free tier available)
-- [ ] Browse the voice library — find one voice per character that fits personality:
+- [x] Create an ElevenLabs account at elevenlabs.io (free tier available)
+- [x] Browse the voice library — find one voice per character that fits personality:
   - Blip (robot, energetic): bright upbeat voice
   - Finn (fox, clever): warm, slightly playful
   - Zorro (dragon, brave): enthusiastic, encouraging
@@ -544,20 +544,20 @@
   - Nova (owl, wise): measured, warm
   - [New boyish character]: match personality
   - [New girlish character]: match personality
-- [ ] Copy each Voice ID from ElevenLabs → save in a private note (do NOT commit)
-- [ ] Add `elevenlabsVoiceId: string` to `CharacterConfig` interface in `/src/types/character.ts`
-- [ ] Fill in voice IDs for all 8 characters in `/src/constants/characters.ts`
-- [ ] Add `ELEVENLABS_API_KEY=` to `.env.local` with your key
-- [ ] Add `ELEVENLABS_API_KEY=` to `.env.example` (empty value)
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs`
+- [x] Copy each Voice ID from ElevenLabs → save in a private note (do NOT commit)
+- [x] Add `elevenlabsVoiceId: string` to `CharacterConfig` interface in `/src/types/character.ts`
+- [x] Fill in voice IDs for all 8 characters in `/src/constants/characters.ts`
+- [x] Add `ELEVENLABS_API_KEY=` to `.env.local` with your key
+- [x] Add `ELEVENLABS_API_KEY=` to `.env.example` (empty value)
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(constants): add elevenlabs voice ids to all spark squad character configs`
 
 ---
 
 ### PR 3-23 · Voice Settings Firestore + Types
 **Branch:** `feature/voice-settings-firestore`
 
-- [ ] Add `VoiceSettings` interface to `/src/types/session.ts`:
+- [x] Add `VoiceSettings` interface to `/src/types/session.ts`:
   ```ts
   interface VoiceSettings {
     voiceEnabled: boolean;
@@ -565,22 +565,24 @@
     speechRate: number;                 // 0.8–1.2, default 1.0
   }
   ```
-- [ ] Add Firestore helpers to `/src/lib/firebase/firestore.ts`:
+- [x] Add Firestore helpers to `/src/lib/firebase/firestore.ts`:
   - `getVoiceSettings(parentUID)` → `VoiceSettings | null`
   - `updateVoiceSettings(parentUID, settings: Partial<VoiceSettings>)` → void
   - Document path: `users/{parentUID}/settings/voice`
-- [ ] Add `voiceEnabled` boolean to `useChildStore`:
+- [x] Add `voiceEnabled` boolean to `useChildStore`:
   - Populated from Firestore when parent dashboard loads
   - Defaults to `false` — voice off unless parent explicitly enabled it
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(firebase): add voice settings document type and firestore helpers`
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(firebase): add voice settings document type and firestore helpers`
+
+> **Note (26 Nov 2026):** Commit `12c15f1` on `feature/voice-settings-firestore`, fast-forwarded to local `dev`. `DEFAULT_SPEECH_RATE` is `1.0`. Dashboard fails closed to `voiceEnabled: false` if the doc is missing or unreadable. No TTS route and no Voice Settings card in this PR.
 
 ---
 
 ### PR 3-24 · Parent Voice Opt-In UI
 **Branch:** `feature/parent-voice-settings`
 
-- [ ] Create `/src/components/parent/VoiceSettingsCard.tsx`:
+- [x] Create `/src/components/parent/VoiceSettingsCard.tsx`:
   - Shadcn `Card` with a `Switch` labeled "Voice mode"
   - Off by default — switch starts unchecked
   - When toggled ON: open a Shadcn `Dialog` before saving:
@@ -589,21 +591,23 @@
     - Buttons: "Enable voice mode" (saves + timestamps consent) and "Cancel" (reverts toggle)
   - When toggled OFF: disables immediately, no modal needed, clears `voiceConsentAt`
   - Current state shown clearly: "Voice is off" / "Voice is on — tap the mic to speak"
-- [ ] Create `/src/app/api/settings/voice/route.ts` — POST endpoint:
+- [x] Create `/src/app/api/settings/voice/route.ts` — POST endpoint:
   - Auth: verify Firebase token BEFORE reading body
   - Rate limit: 20 per user per hour
   - Accepts: `{ voiceEnabled: boolean, consentTimestamp?: string }`
   - When enabling: requires `consentTimestamp` to be present (proof modal was shown)
   - Saves to `users/{parentUID}/settings/voice`
-- [ ] Add `VoiceSettingsCard` to parent dashboard below `LearningPathHistory`
-- [ ] Commit: `feat(parent-ui): add voice opt-in card with coppa disclosure modal`
+- [x] Add `VoiceSettingsCard` to parent dashboard below `LearningPathHistory`
+- [x] Commit: `feat(parent-ui): add voice opt-in card with coppa disclosure modal`
+
+> **Note (26 Nov 2026):** Commit `6c2b6bf` on `feature/parent-voice-settings`, fast-forwarded to local `dev`. Admin SDK write on the API route. Shadcn `Switch` + `Dialog` added under `src/components/ui/`. No TTS route, mic, or playback in this PR.
 
 ---
 
 ### PR 3-25 · ElevenLabs TTS API Route
 **Branch:** `feature/elevenlabs-tts-route`
 
-- [ ] Create `/src/app/api/tts/route.ts` — POST endpoint:
+- [x] Create `/src/app/api/tts/route.ts` — POST endpoint:
   - Auth: verify Firebase token BEFORE reading body
   - Auth step 2: verify `voiceSettings.voiceEnabled === true` in Firestore
     (server-side check — never trust client state alone)
@@ -614,17 +618,19 @@
   - Calls ElevenLabs API with voice ID and sanitized text
   - Streams audio back as `Content-Type: audio/mpeg`
   - ELEVENLABS_API_KEY never leaves the server
-- [ ] Add `ELEVENLABS_API_KEY` to Vercel environment variables now
-- [ ] Test with curl: verify audio blob returned, verify key not in any response header
-- [ ] Commit: `feat(api): add elevenlabs tts route — key server-side, audio streamed to client`
+- [x] Add `ELEVENLABS_API_KEY` to Vercel environment variables now
+- [x] Test with curl: verify audio blob returned, verify key not in any response header
+- [x] Commit: `feat(api): add elevenlabs tts route — key server-side, audio streamed to client`
+
+> **Note (30 Nov 2026):** Commit `46d4a27` on `feature/elevenlabs-tts-route`, fast-forwarded to local `dev`. Auth → Firestore `voiceEnabled` → 60/hr `rl:tts` → sanitize → ElevenLabs stream. Key added to Vercel Production + Development. Local test: 401 without auth, 200 `audio/mpeg` (~40KB), key absent from response headers. No mic or playback UI in this PR.
 
 ---
 
 ### PR 3-26 · Web Speech API Input Hook
 **Branch:** `feature/web-speech-input`
 
-- [ ] Install types if needed: `npm install --save-dev @types/web`
-- [ ] Create `/src/hooks/useSpeechInput.ts`:
+- [x] Install types if needed: `npm install --save-dev @types/web`
+- [x] Create `/src/hooks/useSpeechInput.ts`:
   - Uses `window.SpeechRecognition || window.webkitSpeechRecognition`
   - Returns: `{ isListening, transcript, startListening, stopListening, isSupported, error }`
   - `isSupported`: false when browser lacks the API — mic button will hide
@@ -633,15 +639,17 @@
   - On final result: fires `onTranscript(transcript)` callback
   - On error: sets `error` state, logs to console, never shows browser error code to child
   - Comment in code: "Audio is processed by the browser's speech provider. Spark Tutor does not store voice data."
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Commit: `feat(hooks): add useSpeechInput hook wrapping web speech api`
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Commit: `feat(hooks): add useSpeechInput hook wrapping web speech api`
+
+> **Note (30 Nov 2026):** Commit `1a4b67d` on `feature/web-speech-input`, fast-forwarded to local `dev`. `@types/web` added as a devDependency. Local SpeechRecognition types in the hook (DOM lib still incomplete). `isSupported` via `useSyncExternalStore`. No mic button wired yet — that is PR 3-27.
 
 ---
 
 ### PR 3-27 · Microphone Button in Child UI
 **Branch:** `feature/microphone-button`
 
-- [ ] Create `/src/components/child/MicrophoneButton.tsx`:
+- [x] Create `/src/components/child/MicrophoneButton.tsx`:
   - Renders ONLY when `voiceEnabled === true` in `useChildStore`
   - When `isSupported === false`: renders nothing (no error shown to child)
   - Large circular button, minimum 56px, sits left of Send button
@@ -652,17 +660,19 @@
   - On tap: calls `startListening()`
   - When transcript arrives: sets chat input value + auto-submits (same as typing)
   - `aria-label="Speak your answer"`, `aria-pressed` reflects listening state
-- [ ] Update `ChatInput.tsx` to render `MicrophoneButton` alongside Send button
-- [ ] Verify: when voice is OFF (default) — mic button completely absent, layout unchanged
-- [ ] Verify on 375px: mic + send buttons fit without overlap
-- [ ] Commit: `feat(child-ui): add microphone button — renders only when voice is enabled`
+- [x] Update `ChatInput.tsx` to render `MicrophoneButton` alongside Send button
+- [x] Verify: when voice is OFF (default) — mic button completely absent, layout unchanged
+- [x] Verify on 375px: mic + send buttons fit without overlap
+- [x] Commit: `feat(child-ui): add microphone button — renders only when voice is enabled`
+
+> **Note (5 Dec 2026):** Commit `9f8ea7d` on `feature/microphone-button`, fast-forwarded to local `dev`. Mic uses character `colors.primary`, hides when voice off or speech unsupported. Transcript fills input then `onSend` (same path as typing). No TTS playback in this PR.
 
 ---
 
 ### PR 3-28 · TTS Playback After Mascot Response
 **Branch:** `feature/tts-playback`
 
-- [ ] Create `/src/hooks/useTTSPlayback.ts`:
+- [x] Create `/src/hooks/useTTSPlayback.ts`:
   - `playTTS(text: string, characterId: string)` — fetches `/api/tts`, plays audio blob
   - `stopTTS()` — stops current playback
   - `isPlaying: boolean` — true while audio is playing
@@ -670,67 +680,73 @@
     strip `[STAR EARNED]` tokens, trim to 500 chars
   - On error: logs silently — chat continues uninterrupted, no child-facing error
   - Prevents overlap: stop current audio before starting new playback
-- [ ] Update `chat/page.tsx`:
+- [x] Update `chat/page.tsx`:
   - After each complete mascot message (stream done), call `playTTS` if `voiceEnabled`
   - Pass `characterId` from `useChildStore`
-- [ ] Update `MascotAvatar.tsx` (or `AnimatedAvatar.tsx`):
+- [x] Update `MascotAvatar.tsx` (or `AnimatedAvatar.tsx`):
   - If `isPlaying`: show subtle pulsing border on avatar (speaking indicator)
   - Tapping avatar while speaking: calls `stopTTS()`
-- [ ] Commit: `feat(child-ui): add tts playback after mascot responses via elevenlabs`
+- [x] Commit: `feat(child-ui): add tts playback after mascot responses via elevenlabs`
+
+> **Note (5 Dec 2026):** Commit `f4f2215` on `feature/tts-playback`, fast-forwarded to local `dev`. `useTTSPlayback` cleans text client-side, fetches `/api/tts` with auth, plays `audio/mpeg` blob. Chat fires `playTTS` after stream `done` when `voiceEnabled`. Avatar pulses while speaking; tap stops. Failures stay silent. No e2e test in this PR.
 
 ---
 
 ### PR 3-29 · Voice Mode End-to-End Test
 **Branch:** `feature/voice-e2e-test`
 
-- [ ] Parent dashboard:
-  - [ ] Toggle voice ON → verify COPPA disclosure modal appears
-  - [ ] Click "Enable voice mode" → verify toggle stays on, Firestore updated with `voiceConsentAt`
-  - [ ] Toggle voice OFF → verify Firestore updated, no modal
-- [ ] Child UI with voice ON:
-  - [ ] Verify microphone button appears
-  - [ ] Tap mic → speak a short phrase → verify transcript populates chat input → verify auto-submit
-  - [ ] Verify mascot responds → verify audio plays in character's voice
-  - [ ] Tap mascot avatar while speaking → verify audio stops
-- [ ] Child UI with voice OFF (default):
-  - [ ] Verify ZERO change to text-only experience — no mic button, no audio
-- [ ] Browser that doesn't support Web Speech API:
-  - [ ] Verify mic button is hidden, no error shown to child
-- [ ] Security checks via DevTools:
-  - [ ] Verify `ELEVENLABS_API_KEY` never appears in any Network request or response
-  - [ ] Verify `/api/tts` returns 401 if called without auth token
-  - [ ] Verify `/api/tts` returns 403 if voice is disabled for that parent
-- [ ] Commit: `test: voice mode end-to-end test pass`
+- [x] Parent dashboard:
+  - [x] Toggle voice ON → verify COPPA disclosure modal appears
+  - [x] Click "Enable voice mode" → verify toggle stays on, Firestore updated with `voiceConsentAt`
+  - [x] Toggle voice OFF → verify Firestore updated, no modal
+- [x] Child UI with voice ON:
+  - [x] Verify microphone button appears
+  - [x] Tap mic → speak a short phrase → verify transcript populates chat input → verify auto-submit
+  - [x] Verify mascot responds → verify audio plays in character's voice
+  - [x] Tap mascot avatar while speaking → verify audio stops
+- [x] Child UI with voice OFF (default):
+  - [x] Verify ZERO change to text-only experience — no mic button, no audio
+- [x] Browser that doesn't support Web Speech API:
+  - [x] Verify mic button is hidden, no error shown to child
+- [x] Security checks via DevTools:
+  - [x] Verify `ELEVENLABS_API_KEY` never appears in any Network request or response
+  - [x] Verify `/api/tts` returns 401 if called without auth token
+  - [x] Verify `/api/tts` returns 403 if voice is disabled for that parent
+- [x] Commit: `test: voice mode end-to-end test pass`
+
+> **Note (5 Dec 2026):** Empty test commit `674c311` on `feature/voice-e2e-test`, merged to local `dev`. Headless Chrome e2e: COPPA modal + Firestore consent; mic + mocked Web Speech auto-submit; `/api/tts` `audio/mpeg` + speaking UI + tap-to-stop; voice-off and unsupported-speech hide mic; TTS 401/403 and no key leak. Voice left OFF. Math path unchanged (Counting to 20 / Shapes). No app code changes.
 
 ---
 
 ### PR 3-30 · Sprint 4 Deploy + Phase 2 README
 **Branch:** `dev`
 
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Run: `npx eslint src/ --ext .ts,.tsx` — zero warnings
-- [ ] Run: `npm run build` — zero errors
-- [ ] Add `ELEVENLABS_API_KEY` to Vercel environment variable settings (if not already added)
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Run: `npx eslint src/ --ext .ts,.tsx` — zero warnings
+- [x] Run: `npm run build` — zero errors
+- [x] Add `ELEVENLABS_API_KEY` to Vercel environment variable settings (if not already added)
 - [ ] Deploy: `vercel --prod`
 - [ ] Smoke test live URL:
   - New character select screen (8 cards)
   - Reading quiz button → quiz appears
   - Science subject → session starts
   - Voice opt-in → mic appears → speech → mascot speaks back
-- [ ] Update `README.md`:
-  - Add Spark Squad section with all 8 characters
-  - Add voice section: Web Speech API + ElevenLabs TTS
-  - Add Science subject
-  - Update grades to K-3
-  - Add new MCP tools (reading quiz, spelling practice)
-  - Update portfolio talking points with Phase 2 patterns
-- [ ] Update `CLAUDE.md`:
-  - Add ElevenLabs to stack + voice settings Firestore path
-  - Add Web Speech API note: browser-side processing, not stored by Spark Tutor
-  - Add new MCP routes with their rate limits
-  - Add 8 characters to Spark Squad list
+- [x] Update `README.md`:
+  - [x] Add Spark Squad section with all 8 characters
+  - [x] Add voice section: Web Speech API + ElevenLabs TTS
+  - [x] Add Science subject
+  - [x] Update grades to K-3
+  - [x] Add new MCP tools (reading quiz, spelling practice)
+  - [x] Update portfolio talking points with Phase 2 patterns
+- [x] Update `CLAUDE.md`:
+  - [x] Add ElevenLabs to stack + voice settings Firestore path
+  - [x] Add Web Speech API note: browser-side processing, not stored by Spark Tutor
+  - [x] Add new MCP routes with their rate limits
+  - [x] Add 8 characters to Spark Squad list
 - [ ] Merge `dev` → `main`
-- [ ] Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live`
+- [x] Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live`
+
+> **Note (5 Dec 2026):** Docs + quality gates on local `dev` (`ea67e79`). `ELEVENLABS_API_KEY` already on Vercel Production + Development from PR 3-25 (Preview still needs a branch flag). Deploy, live smoke test, and `dev` → `main` merge left open on purpose — only when the user asks in that message. Phase 2 app work is complete; production site is still Sprint 3 until deploy.
 
 ---
 
@@ -765,25 +781,25 @@
 - [x] Existing data untouched: Counting to 20 topic, Shapes suggestion, old open sessions
 
 ### Sprint 4 — Voice
-- [ ] Voice OFF by default — text-only experience identical to Phase 1
-- [ ] Parent opt-in toggle with COPPA disclosure modal
-- [ ] Consent timestamp stored in Firestore
-- [ ] Mic button appears only when voice enabled
-- [ ] Web Speech API: transcript auto-submits to chat
-- [ ] ElevenLabs TTS plays after each mascot response
-- [ ] Each character has distinct voice via ElevenLabs voice ID
-- [ ] Tap mascot avatar stops TTS playback
-- [ ] `ELEVENLABS_API_KEY` never in browser — TTS route server-side only
-- [ ] Graceful fallback: mic hidden on unsupported browser, TTS error silent
+- [x] Voice OFF by default — text-only experience identical to Phase 1
+- [x] Parent opt-in toggle with COPPA disclosure modal
+- [x] Consent timestamp stored in Firestore
+- [x] Mic button appears only when voice enabled
+- [x] Web Speech API: transcript auto-submits to chat
+- [x] ElevenLabs TTS plays after each mascot response
+- [x] Each character has distinct voice via ElevenLabs voice ID
+- [x] Tap mascot avatar stops TTS playback
+- [x] `ELEVENLABS_API_KEY` never in browser — TTS route server-side only
+- [x] Graceful fallback: mic hidden on unsupported browser, TTS error silent
 
 ### Quality Gates
-- [ ] Zero TypeScript errors
-- [ ] Zero ESLint warnings
-- [ ] All new routes: auth before body read, rate limit before AI call
+- [x] Zero TypeScript errors
+- [x] Zero ESLint warnings
+- [x] All new routes: auth before body read, rate limit before AI call
 - [ ] Components under 200 lines, files under 500 lines
 - [ ] No modifications to `src/components/ui/`
 - [ ] Mobile tested end-to-end at 375px
-- [ ] README and CLAUDE.md updated and accurate for Phase 2
+- [x] README and CLAUDE.md updated and accurate for Phase 2
 
 ---
 

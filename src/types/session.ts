@@ -1,6 +1,7 @@
 // Types for tutoring sessions, messages, and session summaries.
 // All session data is stored under the parent UID in Firestore (COPPA compliance).
 
+import type { Timestamp } from 'firebase/firestore';
 import type { GradeBand } from '@/constants/gradeBands';
 import type { DifficultyHint, EvaluationResult } from './learningPath';
 
@@ -9,6 +10,22 @@ import type { DifficultyHint, EvaluationResult } from './learningPath';
  * Science is in the type for RAG ingest; the child subject button comes in a later PR.
  */
 export type Subject = 'math' | 'reading' | 'science';
+
+/**
+ * Parent voice preferences for Web Speech input and ElevenLabs TTS.
+ * Lives at: users/{parentUID}/settings/voice
+ * Off by default — parent must opt in (COPPA disclosure comes in a later PR).
+ */
+export interface VoiceSettings {
+  voiceEnabled: boolean;
+  /** When the parent confirmed the COPPA disclosure. Null while voice is off. */
+  voiceConsentAt: Timestamp | null;
+  /** Playback speed for mascot speech. Allowed range 0.8–1.2; default 1.0. */
+  speechRate: number;
+}
+
+/** Default speech rate when the voice settings document omits or has an invalid value. */
+export const DEFAULT_SPEECH_RATE = 1.0;
 
 /** Who sent a message — the child or the mascot. */
 export type MessageRole = 'child' | 'mascot';

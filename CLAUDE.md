@@ -1,18 +1,36 @@
 @AGENTS.md
 "Key Files to Read"
-- ROADMAP-v2.md     — 28 PRs across 4 sprints for the AI Intelligence Layer
+- ROADMAP-v2.md — 28 PRs across 4 sprints for the AI Intelligence Layer
+- ROADMAP-v2-phase2.md — Phase 2 (characters, MCP tools, Science, voice)
 - spark_tutor_build_bible_v2.docx — v2 architecture decisions and data model
 
 ## Stack
 - Teacher Agent: Claude Haiku (`claude-haiku-4-5-20251001`) — mascot voice and Socratic chat
 - Evaluator Agent: Gemini Flash (`gemini-3.5-flash`) — silent mastery scoring. `gemini-2.0-flash` shut down 1 Jun 2026
 - Embeddings: Gemini `gemini-embedding-001` — RAG only, never child-facing text
+- TTS: ElevenLabs via `POST /api/tts` — server-side key only; streams `audio/mpeg` when parent voice opt-in is on
+- Speech input: Web Speech API in the browser (`useSpeechInput`) — processed by the browser provider; Spark Tutor does not record or store voice data
+- Voice settings Firestore path: `users/{parentUID}/settings/voice` (`voiceEnabled`, `voiceConsentAt`, `speechRate`)
+
+## Spark Squad (8 characters)
+| id | emoji | type | ElevenLabs voice |
+|---|---|---|---|
+| blip | 🤖 | robot | Veda Sky |
+| finn | 🦊 | fox | Belle B |
+| zorro | 🐲 | dragon | Valf |
+| luna | 🐰 | bunny | Lila |
+| pip | 🧚 | fairy | Sparkles |
+| nova | 🦉 | owl | Vexa |
+| bram | 🐻 | bear | Oxley |
+| stella | ⭐ | starfish | Minnie |
+
+Live SVG avatars use `viewBox="0 0 120 120"` (not 150). All eight `elevenlabsVoiceId` values are filled in `characters.ts`.
 
 ## Prompt layers
 The Teacher system prompt has 7 layers. The original project notes described 3.
 1. `BASE_TUTOR_RULES`
 2. `CHARACTER_VOICE`
-3. `SUBJECT_CONTEXT`
+3. `SUBJECT_CONTEXT` — math / reading / science
 4. `GRADE_BAND`
 5. `LEARNING_PATH`
 6. `RAG_CONTEXT`
@@ -24,6 +42,17 @@ The Teacher system prompt has 7 layers. The original project notes described 3.
 ## Two GradeBand types — do not mix them
 - Tutoring grades: `'K' | '1' | '2' | '3'` in `src/constants/gradeBands.ts`
 - RAG chunk grades: `'K' | '1' | '2' | '3' | 'K-1'` in `src/types/rag.ts`
+
+## MCP routes + rate limits
+| Route | Limit | Notes |
+|---|---|---|
+| `POST /api/mcp/math-problem` | (via chat) | Answer never returned to client |
+| `POST /api/mcp/reading-quiz` | 30/hr (`rl:reading-quiz`) | Choice indexes stored server-side only |
+| `POST /api/mcp/reading-quiz/verify` | 60/hr (`rl:reading-quiz-verify`) | Praise or hint; never returns the choice number |
+| `POST /api/mcp/spelling` | 30/hr (`rl:spelling`) | Spellings stored server-side only |
+| `POST /api/mcp/spelling/verify` | 60/hr (`rl:spelling-verify`) | Praise or hint; never returns the spelling |
+| `POST /api/settings/voice` | 20/hr (`rl:voice-settings`) | Parent opt-in; consent required to enable |
+| `POST /api/tts` | 60/hr (`rl:tts`) | Auth + `voiceEnabled` gate; voice ID from constants |
 
 ## Current Math path — do not reset
 Live Math path for the test parent. Leave it as it is.

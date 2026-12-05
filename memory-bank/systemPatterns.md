@@ -26,12 +26,18 @@ Browser (Child or Parent)
    │  /api/session/start|end → Firestore        │
    │  /api/learning-path/approve|reject       │
    │       → parent confirms next topic       │
+   │  /api/settings/voice → voice opt-in      │
+   │       (Admin write)                      │
+   │  /api/tts → ElevenLabs audio/mpeg stream │
+   │       (key server-side; voiceEnabled gate)│
    └────┬──────────────────────────────────────┘
         │
    ┌────▼──────────────────────────────────────┐
    │  External Services                         │
    │  Claude (Anthropic) — chat + summary       │
    │  Gemini (Google)    — embeddings + Flash evaluator (parent-only)      │
+   │  ElevenLabs         — TTS via /api/tts + useTTSPlayback in child chat │
+   │  Web Speech API     — browser mic via useSpeechInput + MicrophoneButton │
    │  Firebase Auth      — parent auth          │
    │  Firestore          — sessions + summaries │
    │  Firestore (curriculum_chunks) — RAG store  │
@@ -155,6 +161,11 @@ users/{parentUID}/
     parentApprovedAt: Timestamp | null
     lastEvaluatedAt: Timestamp | null
 
+  settings/voice                 ← client read: getVoiceSettings in firestore.ts; writes via POST /api/settings/voice (Admin)
+    voiceEnabled: boolean        ← default false; parent must opt in via VoiceSettingsCard
+    voiceConsentAt: Timestamp | null
+    speechRate: number           ← 0.8–1.2, default 1.0
+
 quiz_sessions/{sessionId}/activeQuiz/current   ← Admin SDK only; client rules deny this tree
   answers: number[]            ← 0, 1, or 2 for each of the 3 questions
   hints: string[]              ← one hint per question, returned only on a wrong check
@@ -196,6 +207,9 @@ type ApiResult<T> =
 - Server-side reads/writes go through `adminDb` in `/src/lib/firebase/admin.ts` (Admin SDK, API routes only)
 - Learning path CRUD for API routes: `src/lib/firebase/learningPath.ts` (Admin SDK — do not import from Client Components)
 - Learning path live dashboard: `subscribeToLearningPath()` in `firestore.ts` (client SDK `onSnapshot`)
+- Voice settings: client reads via `getVoiceSettings` in `firestore.ts`; parent toggles go through `POST /api/settings/voice` (Admin SDK write). Parent dashboard loads `voiceEnabled` into `useChildStore` on mount (fail closed → false). `VoiceSettingsCard` shows the COPPA disclosure before enabling
+- TTS: `POST /api/tts` verifies Firebase auth, then Admin-reads `users/{uid}/settings/voice` and refuses unless `voiceEnabled === true`. Rate limit 60/hr (`rl:tts`). Body is `{ text, characterId }`; `elevenlabsVoiceId` comes from `getCharacterById` — never from the client. Text is sanitized (HTML/markdown stripped, max 500 chars) then streamed from ElevenLabs as `audio/mpeg`. `ELEVENLABS_API_KEY` never leaves the server. Client playback: `useTTSPlayback` (PR 3-28) pre-cleans text, fetches the route with auth, plays the blob; chat calls it after stream `done` when `voiceEnabled`; `MascotAvatar` pulses while speaking and tap stops audio. Failures stay silent.
+- Speech input: `useSpeechInput` (`src/hooks/useSpeechInput.ts`) wraps `window.SpeechRecognition || window.webkitSpeechRecognition`. Language `en-US`. Auto-stops after 8s of silence. Final results fire `onTranscript`. Errors are logged with the browser code but the hook only exposes child-safe plain English. Audio stays in the browser speech provider — Spark Tutor does not store voice data. `MicrophoneButton` (PR 3-27) mounts in `ChatInput` only when `voiceEnabled` and `isSupported`; tap starts listening; transcript sets the input and auto-submits via the same `onSend` path as typing.
 - Real-time data (parent dashboard) uses `subscribeToSessions()` → `onSnapshot` with cleanup in `useEffect`
 
 ### 9. Error Handling Pattern
@@ -267,6 +281,9 @@ Parent opens dashboard:
   → LearningPathHistory below that list, one section per subject
   → newest mastery scores first; the latest score on currentTopic is marked In progress
   → more than five scores stay folded until "Show full history"
+  → VoiceSettingsCard below the learning-path card
+  → Switch off by default; turning on opens the COPPA Dialog before POST /api/settings/voice
+  → Turning off posts immediately and clears voiceConsentAt
 ```
 
 ### 11. Parent Topic Approval
