@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Phase 2 deployed.** PR 3-30 docs `ea67e79`; local `main` merge `6ca98f8`; `vercel --prod` aliased to https://spark-tutor-app.vercel.app. User smoke in progress. Push to `origin` still open until asked. Corpus **6570**. Next: finish smoke + push when asked, or Phase 3 planning only.
+**Phase 2 deployed and pushed.** PR 3-30 docs `ea67e79`; `main` merge `6ca98f8`; tip `d947810` on `origin/main` and `origin/dev`; `vercel --prod` aliased to https://spark-tutor-app.vercel.app. User smoke in progress. Corpus **6570**. Next: finish smoke, or Phase 3 planning only.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -97,7 +97,7 @@
 | 3-27 | Microphone Button in Child UI | `feature/microphone-button` | ✅ Commit `9f8ea7d`. Merged to local `dev` |
 | 3-28 | TTS Playback After Mascot Response | `feature/tts-playback` | ✅ Commit `f4f2215`. Merged to local `dev` |
 | 3-29 | Voice Mode End-to-End Test | `feature/voice-e2e-test` | ✅ Commit `674c311` (allow-empty). Merged to local `dev` |
-| 3-30 | Sprint 4 Deploy + Phase 2 README | `dev` | ✅ Docs `ea67e79`. Deployed. Local `main` merge `6ca98f8`. Smoke / push still open |
+| 3-30 | Sprint 4 Deploy + Phase 2 README | `dev` | ✅ Docs `ea67e79`. Deployed. Merge `6ca98f8`. Pushed `d947810`. Smoke still open |
 
 ---
 
@@ -160,13 +160,13 @@
 - PR 3-27: `MicrophoneButton` in child chat — only when voice enabled + speech supported; transcript auto-submits
 - PR 3-28: `useTTSPlayback` + chat wiring — speaks mascot replies when voice on; tap avatar to stop
 - PR 3-29: Voice e2e passed — COPPA opt-in, mic + TTS path, voice-off/unsupported fallbacks, TTS 401/403, no key leak. Voice left OFF. Math path untouched
-- PR 3-30: README + CLAUDE Phase 2 docs; `tsc` / eslint / build clean; `ea67e79`; `vercel --prod` live; local `main` merge `6ca98f8`. Smoke by user; push when asked
+- PR 3-30: README + CLAUDE Phase 2 docs; `tsc` / eslint / build clean; `ea67e79`; `vercel --prod` live; merge `6ca98f8`; pushed `d947810` to `origin/main` and `origin/dev`. Smoke by user
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Phase 2: user smoke test + push to `origin` when asked
+- Phase 2: user smoke test (if still unfinished)
 - Phase 3 (planning only): sibling profiles, teacher dashboard, streaks, freemium
 - Merge leftover docs notes (`AGENTS.md`, bible docx) only when the user asks
 

@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 deployed (5 Dec 2026).** PR 3-30 deploy + local `dev` → `main` merge done. Live at https://spark-tutor-app.vercel.app. User is running smoke tests. Local merge commit `6ca98f8`. Docs chore `ea67e79`. Push to `origin` still waiting unless asked. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged. Voice left OFF after the 3-29 e2e run.
+**Phase 2 deployed and pushed (5 Dec 2026).** PR 3-30 deploy + `dev` → `main` merge done. Live at https://spark-tutor-app.vercel.app. User is running smoke tests. Merge commit `6ca98f8`. Docs tip `d947810` on `origin/main` and `origin/dev`. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged. Voice left OFF after the 3-29 e2e run.
 
 Do not force-push. Do not push unless the user asks in that message.
 
@@ -15,12 +15,11 @@ v1 MVP (Weeks 1–4) is complete. Phase 2 is on production via Vercel CLI deploy
 
 - [x] `vercel --prod` — aliased https://spark-tutor-app.vercel.app
 - [x] Local merge `dev` → `main` (`6ca98f8`)
+- [x] Push `main` + `dev` to `origin` (`d947810`)
 - [ ] User smoke test (in progress by user)
-- [ ] Push to `origin` when asked
 
 ## Up Next
 - User smoke: 8 cards, reading quiz, Science, voice path
-- When asked: push `main` / `dev` to `origin`
 - Phase 3 is planning-only — do not start unless the prompt says so
 - The Shapes card stays. Do not click unless asked
 - Do not redo the 6-message Math star test
@@ -28,7 +27,7 @@ v1 MVP (Weeks 1–4) is complete. Phase 2 is on production via Vercel CLI deploy
 ---
 
 ## Active Branch
-Local `main` tip includes merge `6ca98f8` (ahead of `origin/main` until pushed). Confirm `git merge-base --is-ancestor ea67e79 HEAD`, `git merge-base --is-ancestor 6ca98f8 HEAD`, and prior Sprint 4 commits. Do not force-push.
+`origin/main` and `origin/dev` tip at `d947810` (includes merge `6ca98f8`). Confirm `git merge-base --is-ancestor ea67e79 HEAD`, `git merge-base --is-ancestor 6ca98f8 HEAD`, and prior Sprint 4 commits. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.

@@ -746,7 +746,7 @@
 - [x] Merge `dev` → `main`
 - [x] Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live`
 
-> **Note (5 Dec 2026):** Docs + quality gates on local `dev` (`ea67e79`). `ELEVENLABS_API_KEY` already on Vercel Production + Development from PR 3-25 (Preview still needs a branch flag). Deployed with `vercel --prod` (aliased to https://spark-tutor-app.vercel.app). Local merge `dev` → `main` is `6ca98f8`. Smoke test left for the user. Push to `origin` only when asked.
+> **Note (5 Dec 2026):** Docs + quality gates on local `dev` (`ea67e79`). `ELEVENLABS_API_KEY` already on Vercel Production + Development from PR 3-25 (Preview still needs a branch flag). Deployed with `vercel --prod` (aliased to https://spark-tutor-app.vercel.app). Merge `dev` → `main` is `6ca98f8`. Pushed `main` and `dev` to `origin` at `d947810`. Smoke test left for the user.
 
 ---
 

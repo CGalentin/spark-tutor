@@ -4,17 +4,17 @@ Stop. Do not start this prompt's work in the same chat that wrote it.
 
 ## Where the last session stopped
 
-Date: 5 Dec 2026. **Phase 2 deployed.** PR 3-30 docs `ea67e79`. `vercel --prod` aliased to https://spark-tutor-app.vercel.app. Local `dev` → `main` merge `6ca98f8`. User ran / is running smoke tests. **Push to `origin` was not done** unless a later message asked for it.
+Date: 5 Dec 2026. **Phase 2 deployed and pushed.** PR 3-30 docs `ea67e79`. `vercel --prod` aliased to https://spark-tutor-app.vercel.app. `dev` → `main` merge `6ca98f8`. `origin/main` and `origin/dev` tip at `d947810`. User ran / is running smoke tests.
 
 **Phase 2 status**
-- Done: PRs 3-01 through 3-30 (smoke box may still be open; push only when asked)
+- Done: PRs 3-01 through 3-30 (smoke box may still be open)
 - Do not start Phase 3 unless this prompt says so
 
 Git / corpus facts:
-- Confirm: `git merge-base --is-ancestor 6ca98f8 HEAD` (on local `main` or after merge)
+- Confirm: `git merge-base --is-ancestor 6ca98f8 HEAD`
 - Confirm: `git merge-base --is-ancestor ea67e79 HEAD`
-- Confirm: `git merge-base --is-ancestor 674c311 HEAD`
-- Local `main` may be ahead of `origin/main` until pushed
+- Confirm: `git merge-base --is-ancestor d947810 HEAD`
+- Confirm: `git merge-base --is-ancestor d947810 origin/main`
 - Corpus **6570** (math 264, reading 3543, science 2763)
 - Math path unchanged: Counting to 20, suggestion Shapes, `parentApproved` false, history 100 / 40 / 30 / 92
 - 26 Sep Blip session still open — do not end it
@@ -35,19 +35,15 @@ I'm building Spark Tutor. Read these files before you touch anything. Do not edi
 - `.cursorrules` in the parent `TutorApp` folder (`C:\Users\GauntletAI\Desktop\GauntletAI\TutorApp\.cursorrules`)
 - `CLAUDE.md`
 - `ROADMAP-v2_1.md` (Phase 1; already shipped)
-- `ROADMAP-v2-phase2.md` — Phase 2 deployed; open items are smoke (if unfinished) and push when asked
+- `ROADMAP-v2-phase2.md` — Phase 2 deployed and pushed; open item is smoke (if unfinished)
 
 If those files disagree with this message, follow this message.
 
 Confirm git before editing. Shell is PowerShell. Use `;` between commands. Do not use `&&`. `git commit -m "message"` is fine.
 
-Local `main` should contain merge `6ca98f8` and `ea67e79`. Do not force-push. Do not merge / push / `vercel --prod` unless I explicitly say so in that same message.
+`origin/main` should contain `d947810` (includes merge `6ca98f8` and `ea67e79`). Do not force-push. Do not merge / push / `vercel --prod` unless I explicitly say so in that same message.
 
-**Phase 2 is live.** This chat is for smoke follow-up, push when I ask, or clarifying questions — not Phase 3 build work.
-
-If I ask to push:
-- Push `main` and/or `dev` to `origin` as I specify
-- Then refresh the memory bank so `origin/main` facts match
+**Phase 2 is live.** This chat is for smoke follow-up or clarifying questions — not Phase 3 build work.
 
 If I finish smoke and say it passed:
 - Check off the PR 3-30 smoke boxes in `ROADMAP-v2-phase2.md`
