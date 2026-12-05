@@ -1,7 +1,7 @@
 # Active Context — Spark Tutor
 
 ## Current Status
-**Phase 2 Sprint 4 in progress (5 Dec 2026).** PR 3-29 done: voice mode end-to-end test passed (empty commit `674c311` on local `dev`). No app code changes. Next: **PR 3-30** (Sprint 4 deploy + Phase 2 README). Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged. Voice left OFF after the e2e run.
+**Phase 2 complete on local `dev` (5 Dec 2026), except production deploy / `main` merge.** PR 3-30 done for docs + quality gates (`ea67e79`). README and CLAUDE.md describe Phase 2 (8 characters, Science, K–3, voice, MCP quiz/spelling). Live site is still Sprint 3 until you ask to deploy / merge. Shapes card still waiting — do not click unless asked. Stella voice / emoji name / chat celebrate rules unchanged. Voice left OFF after the 3-29 e2e run.
 
 Do not force-push. Do not push / merge to `main` / `vercel --prod` unless the user asks in that message.
 
@@ -11,29 +11,29 @@ v1 MVP (Weeks 1–4) is complete. v2 phase 1 is now the production site at https
 
 ---
 
-## Completed This Session (5 Dec 2026) — PR 3-29
+## Completed This Session (5 Dec 2026) — PR 3-30
 
-- [x] PR 3-29 · Voice Mode End-to-End Test (`feature/voice-e2e-test` → local `dev`)
-  - Parent dashboard: COPPA modal on enable; Firestore `voiceConsentAt` set; OFF clears consent, no modal
-  - Child voice ON: mic visible; mocked Web Speech transcript auto-submits; `/api/tts` returns `audio/mpeg`; speaking UI + tap avatar stops
-  - Child voice OFF: no mic, no TTS; text chat unchanged
-  - Unsupported Web Speech: mic hidden, no child-facing error
-  - Security: no `ELEVENLABS_API_KEY` in network bodies; TTS 401 without auth; TTS 403 when voice disabled
-  - Math path unchanged; open-session count restored; voice left OFF
-  - Commit: `test: voice mode end-to-end test pass` (`674c311`, allow-empty)
-  - Merged feature branch to local `dev` (fast-forward)
+- [x] PR 3-30 · Sprint 4 Deploy + Phase 2 README (`dev`)
+  - `npx tsc --noEmit` — zero errors
+  - `npx eslint src/ --ext .ts,.tsx` — zero warnings
+  - `npm run build` — zero errors
+  - `ELEVENLABS_API_KEY` already on Vercel Production + Development (PR 3-25); Preview still needs a branch flag
+  - `README.md` — Spark Squad (8), voice, Science, K–3, MCP quiz/spelling, corpus 6570, Phase 2 talking points
+  - `CLAUDE.md` — ElevenLabs + voice path, Web Speech privacy note, MCP rate limits, 8 characters
+  - Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live` (`ea67e79`)
+  - Deploy / live smoke / `dev` → `main` left open until explicitly asked
 
 ## Up Next
-- Phase 2 Sprint 4 finishes at **PR 3-30** (deploy + Phase 2 README)
-- Branch for next chat: work on local `dev` (roadmap says `dev` for 3-30)
-- Do not start Phase 3. Do not force-push.
-- The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message.
-- Do not redo the 6-message Math star test.
+- When asked: `vercel --prod`, live smoke (8 cards, reading quiz, Science, voice), then merge `dev` → `main`
+- Phase 3 is planning-only in the roadmap (siblings, teacher dashboard, streaks, freemium) — do not start unless the prompt says so
+- Do not force-push
+- The Shapes card stays. Do not click "Yes, start this next" or "Keep practicing current topic" unless the user asks in that message
+- Do not redo the 6-message Math star test
 
 ---
 
 ## Active Branch
-Local `dev` tip includes `674c311` (PR 3-29). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, `git merge-base --is-ancestor 12c15f1 HEAD`, `git merge-base --is-ancestor 6c2b6bf HEAD`, `git merge-base --is-ancestor 46d4a27 HEAD`, `git merge-base --is-ancestor 1a4b67d HEAD`, `git merge-base --is-ancestor 9f8ea7d HEAD`, `git merge-base --is-ancestor f4f2215 HEAD`, `git merge-base --is-ancestor 674c311 HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
+Local `dev` tip includes `ea67e79` (PR 3-30). Sprint 3 remains on `main` at merge `16948c2`. Confirm `git merge-base --is-ancestor b668464 HEAD`, `git merge-base --is-ancestor f9c2c8f HEAD`, `git merge-base --is-ancestor 12c15f1 HEAD`, `git merge-base --is-ancestor 6c2b6bf HEAD`, `git merge-base --is-ancestor 46d4a27 HEAD`, `git merge-base --is-ancestor 1a4b67d HEAD`, `git merge-base --is-ancestor 9f8ea7d HEAD`, `git merge-base --is-ancestor f4f2215 HEAD`, `git merge-base --is-ancestor 674c311 HEAD`, `git merge-base --is-ancestor ea67e79 HEAD`, and `git merge-base --is-ancestor 16948c2 origin/main`. Do not force-push.
 
 ## Known Issues / Decisions
 - `MasteryIndicator` takes `topic` and `score` only. `useLiveSession` listens and passes the score in. Do not subscribe inside the ring.

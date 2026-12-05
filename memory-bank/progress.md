@@ -1,7 +1,7 @@
 # Progress — Spark Tutor
 
 ## Overall Status
-**Sprint 4 nearly done.** PR 3-29 done (voice e2e; `674c311` on local `dev`). PR 3-28 TTS playback remains on `dev` (`f4f2215`). PR 3-27 mic button remains on `dev` (`9f8ea7d`). PR 3-26 speech hook remains on `dev` (`1a4b67d`). PR 3-25 TTS route remains on `dev` (`46d4a27`). PR 3-24 opt-in UI remains on `dev` (`6c2b6bf`). PR 3-23 helpers remain on `dev` (`12c15f1`). PR 3-22 Voice IDs remain on `dev` (`f9c2c8f`). Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: PR 3-30.
+**Phase 2 complete on local `dev` (docs + quality gates).** PR 3-30 done (`ea67e79`). Deploy / live smoke / `dev` → `main` still open until asked. Voice stack PRs 3-22–3-29 remain on `dev`. Sprint 3 remains live. Corpus **6570**. Production https://spark-tutor-app.vercel.app. Merge on `main` is `16948c2`. Next: deploy + merge when asked, or Phase 3 planning only.
 
 ## v2 Sprint 1 — PR Checklist
 
@@ -97,7 +97,7 @@
 | 3-27 | Microphone Button in Child UI | `feature/microphone-button` | ✅ Commit `9f8ea7d`. Merged to local `dev` |
 | 3-28 | TTS Playback After Mascot Response | `feature/tts-playback` | ✅ Commit `f4f2215`. Merged to local `dev` |
 | 3-29 | Voice Mode End-to-End Test | `feature/voice-e2e-test` | ✅ Commit `674c311` (allow-empty). Merged to local `dev` |
-| 3-30 | Sprint 4 Deploy + Phase 2 README | `dev` | ⏳ Next |
+| 3-30 | Sprint 4 Deploy + Phase 2 README | `dev` | ✅ Commit `ea67e79`. Docs + tsc/eslint/build. Deploy / smoke / `main` merge still open until asked |
 
 ---
 
@@ -160,16 +160,19 @@
 - PR 3-27: `MicrophoneButton` in child chat — only when voice enabled + speech supported; transcript auto-submits
 - PR 3-28: `useTTSPlayback` + chat wiring — speaks mascot replies when voice on; tap avatar to stop
 - PR 3-29: Voice e2e passed — COPPA opt-in, mic + TTS path, voice-off/unsupported fallbacks, TTS 401/403, no key leak. Voice left OFF. Math path untouched
+- PR 3-30: README + CLAUDE Phase 2 docs; `tsc` / eslint / build clean; commit `ea67e79` on local `dev`. Deploy, live smoke, and `dev` → `main` wait for an explicit ask
 
 **Not built yet**
 - Parent decision on the waiting Shapes suggestion. Do not click it unless asked
 - Watch celebrate in chat when Bram or Stella earns a star, at phone size. Idle and thinking were already watched. That PR 3-04 box stays open. Do not run six messages just to force a star
 - The name question still uses the character emoji. Leave it
-- Sprint 4 / PR 3-30: Deploy + Phase 2 README
-- Merge leftover docs notes only when the user asks
+- Phase 2 production cutover: `vercel --prod` + live smoke + merge `dev` → `main` when asked
+- Phase 3 (planning only): sibling profiles, teacher dashboard, streaks, freemium
+- Merge leftover docs notes (`AGENTS.md`, bible docx) only when the user asks
 
 **Live in production**
 - Sprint 3 at https://spark-tutor-app.vercel.app: K–3 Math/Reading/Science, Science button, grade promotion, grade/subject badge, reading quiz + spelling, learning path, evaluator
+- Voice stack + Phase 2 README are on local `dev` until deploy
 - RAG corpus in Firestore: **6570** (math 264, reading 3543, science 2763)
 
 ---

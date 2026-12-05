@@ -30,7 +30,7 @@
 - [ ] Sprint 1 — New Spark Squad Characters
 - [x] Sprint 2 — Reading Quiz + Spelling MCP Tools
 - [x] Sprint 3 — Grades 2-3 + Science Curriculum
-- [ ] Sprint 4 — Voice Input + ElevenLabs TTS
+- [x] Sprint 4 — Voice Input + ElevenLabs TTS
 
 ---
 
@@ -721,30 +721,32 @@
 ### PR 3-30 · Sprint 4 Deploy + Phase 2 README
 **Branch:** `dev`
 
-- [ ] Run: `npx tsc --noEmit` — zero errors
-- [ ] Run: `npx eslint src/ --ext .ts,.tsx` — zero warnings
-- [ ] Run: `npm run build` — zero errors
-- [ ] Add `ELEVENLABS_API_KEY` to Vercel environment variable settings (if not already added)
+- [x] Run: `npx tsc --noEmit` — zero errors
+- [x] Run: `npx eslint src/ --ext .ts,.tsx` — zero warnings
+- [x] Run: `npm run build` — zero errors
+- [x] Add `ELEVENLABS_API_KEY` to Vercel environment variable settings (if not already added)
 - [ ] Deploy: `vercel --prod`
 - [ ] Smoke test live URL:
   - New character select screen (8 cards)
   - Reading quiz button → quiz appears
   - Science subject → session starts
   - Voice opt-in → mic appears → speech → mascot speaks back
-- [ ] Update `README.md`:
-  - Add Spark Squad section with all 8 characters
-  - Add voice section: Web Speech API + ElevenLabs TTS
-  - Add Science subject
-  - Update grades to K-3
-  - Add new MCP tools (reading quiz, spelling practice)
-  - Update portfolio talking points with Phase 2 patterns
-- [ ] Update `CLAUDE.md`:
-  - Add ElevenLabs to stack + voice settings Firestore path
-  - Add Web Speech API note: browser-side processing, not stored by Spark Tutor
-  - Add new MCP routes with their rate limits
-  - Add 8 characters to Spark Squad list
+- [x] Update `README.md`:
+  - [x] Add Spark Squad section with all 8 characters
+  - [x] Add voice section: Web Speech API + ElevenLabs TTS
+  - [x] Add Science subject
+  - [x] Update grades to K-3
+  - [x] Add new MCP tools (reading quiz, spelling practice)
+  - [x] Update portfolio talking points with Phase 2 patterns
+- [x] Update `CLAUDE.md`:
+  - [x] Add ElevenLabs to stack + voice settings Firestore path
+  - [x] Add Web Speech API note: browser-side processing, not stored by Spark Tutor
+  - [x] Add new MCP routes with their rate limits
+  - [x] Add 8 characters to Spark Squad list
 - [ ] Merge `dev` → `main`
-- [ ] Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live`
+- [x] Commit: `chore: phase 2 complete — voice, science, grades 2-3, new characters, new mcp tools live`
+
+> **Note (5 Dec 2026):** Docs + quality gates on local `dev` (`ea67e79`). `ELEVENLABS_API_KEY` already on Vercel Production + Development from PR 3-25 (Preview still needs a branch flag). Deploy, live smoke test, and `dev` → `main` merge left open on purpose — only when the user asks in that message. Phase 2 app work is complete; production site is still Sprint 3 until deploy.
 
 ---
 
@@ -791,13 +793,13 @@
 - [x] Graceful fallback: mic hidden on unsupported browser, TTS error silent
 
 ### Quality Gates
-- [ ] Zero TypeScript errors
-- [ ] Zero ESLint warnings
-- [ ] All new routes: auth before body read, rate limit before AI call
+- [x] Zero TypeScript errors
+- [x] Zero ESLint warnings
+- [x] All new routes: auth before body read, rate limit before AI call
 - [ ] Components under 200 lines, files under 500 lines
 - [ ] No modifications to `src/components/ui/`
 - [ ] Mobile tested end-to-end at 375px
-- [ ] README and CLAUDE.md updated and accurate for Phase 2
+- [x] README and CLAUDE.md updated and accurate for Phase 2
 
 ---
 
