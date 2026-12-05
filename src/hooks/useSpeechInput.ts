@@ -1,6 +1,6 @@
 // useSpeechInput — wraps the browser Web Speech API for child voice input.
 // Audio is processed by the browser's speech provider. Spark Tutor does not store voice data.
-// Not wired into the chat UI yet — PR 3-27 adds the microphone button.
+// Wired into MicrophoneButton in the child chat UI (PR 3-27).
 
 'use client';
 
