@@ -3,6 +3,8 @@
 
 export type { CharacterConfig, CharacterVoice } from './character';
 
+export type { ChildProfile, ChildSessionContext } from './child';
+
 export type {
   Subject,
   MessageRole,

@@ -8,6 +8,13 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
 
+    // v3 multi-child profiles — explicit path for clarity.
+    // Only the signed-in parent may read/write their own children docs.
+    // There are no child Firebase Auth accounts, so one child cannot read another.
+    match /users/{parentUID}/children/{childId} {
+      allow read, write: if request.auth != null && request.auth.uid == parentUID;
+    }
+
     // curriculum_chunks are written exclusively by the Admin SDK ingestion scripts.
     // The client never reads them directly — retrieval goes through /api/rag server-side.
     match /curriculum_chunks/{document=**} {

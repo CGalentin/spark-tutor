@@ -90,7 +90,7 @@ export default function ChatPage() {
   // ── Character (from store) ────────────────────────────────────────────────
   const selectedCharacterId = useChildStore((s) => s.selectedCharacterId);
   const characterName = useChildStore((s) => s.characterName);
-  const voiceEnabled = useChildStore((s) => s.voiceEnabled);
+  // voiceEnabled is hydrated in (child)/layout from Firestore; read via getState at TTS time
 
   // ── Session (from store) ──────────────────────────────────────────────────
   const sessionId = useSessionStore((s) => s.sessionId);
@@ -111,7 +111,14 @@ export default function ChatPage() {
   const { starsEarned, awardStar } = useStars();
 
   // ── TTS playback (only used when parent has opted into voice mode) ────────
-  const { playTTS, stopTTS, isPlaying: isSpeaking } = useTTSPlayback();
+  const {
+    playTTS,
+    stopTTS,
+    unlockAudio,
+    isPlaying: isSpeaking,
+    needsGestureToPlay,
+    playPending,
+  } = useTTSPlayback();
 
   // ── Local state ───────────────────────────────────────────────────────────
   const [messages, setMessages] = useState<Message[]>([]);
@@ -237,6 +244,8 @@ export default function ChatPage() {
     setChatError(null);
     // Stop any mascot audio so a new turn does not overlap speech
     stopTTS();
+    // User gesture — unlock browser audio so TTS can play after the SSE stream
+    unlockAudio();
 
     // Snapshot history before adding the new child message —
     // the API expects prior history; it appends the current message itself
@@ -344,8 +353,9 @@ export default function ChatPage() {
               await awardStar();
             }
 
-            // Voice on: speak the finished reply (fire-and-forget; failures stay silent)
-            if (voiceEnabled) {
+            // Voice on: speak the finished reply (fire-and-forget; failures stay silent).
+            // Read store at call time so a late Firestore hydrate still enables TTS.
+            if (useChildStore.getState().voiceEnabled) {
               void playTTS(accumulatedText, character.id);
             }
             break streamLoop;
@@ -381,7 +391,11 @@ export default function ChatPage() {
           mascotName={mascotName}
           animationState={avatarState}
           isSpeaking={isSpeaking}
+          needsGestureToPlay={needsGestureToPlay}
           onStopSpeaking={stopTTS}
+          onPlayPending={() => {
+            void playPending();
+          }}
         />
 
         {/* Stars row — only visible after the first star is earned */}
